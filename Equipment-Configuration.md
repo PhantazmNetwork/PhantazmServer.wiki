@@ -52,7 +52,8 @@ Every object has a serialKey that specifies the type of the object.
 The name of the TOML table is considered its Key. When referencing other objects, use the name of the corresponding TOML table.
 The format of a Key is `namespace:value`. If you leave `namespace:` blank, the namespace will be set to `phantazm` by default. Serial keys listed in the objects implicitly have the namespace `phantazm` if no namespace is specified.  
 
-### Gun Level Data
+### General
+#### Gun Level Data
 General data for a gun level.
 Serial Key: `gun.level`  
 `order`: The numerical level of the gun. Each gun file should have a different numerical level. Levels start at 0. These levels must be continuous or the config will not be parsed.  
@@ -66,7 +67,7 @@ Serial Key: `gun.level`
 `tickEffects`: An array of effects to execute every gun tick. While other effects may be updated by ticks, these effects should be specifically executed on ticks. Certain effects lend themselves to being tick effects.  
 `emptyClipEffects`: An array of effects to execute when a gun has no more ammo.  
 
-### Gun Stats
+#### Gun Stats
 General stats for a gun.  
 Serial Key: `gun.stats`  
 `shootSpeed`: The number of ticks between shots. A gun may fire multiple times per shot.  
@@ -76,70 +77,83 @@ Serial Key: `gun.stats`
 `shots`: The number of shots to fire each time the gun shoots.  
 `shotInterval`: The number of ticks between individual shots every time a gun shoots. If the shotInterval is greater than the shootSpeed, a gun will not shoot again until the shotInterval time has elapsed. For guns that shoot only one bullet per shot, make sure shotInterval is sufficiently low.  
 
-### Ammo Level Effect
+### Effects
+#### Ammo Level Effect
 Sets the player's level according to remaining ammo in a gun. This should typically be a tick effect.  
 Serial Key: `gun.effect.level.ammo`
 
-### Play Sound Effect
+#### Play Sound Effect
 Plays a sound to the player.
 Serial Key: `gun.effect.play_sound`
 
-### Reload Action Bar Effect
+#### Reload Action Bar Effect
 Displays an action bar to the player as they reload. This should typically be a tick effect.  
 Serial Key: `gun.effect.action_bar.reload`  
 `statsKey`: A Key to the gun's stats.  
 `reloadTesterKey`: A Key to the gun's reload tester.  
 `reloadActionBarChooserKey`: A Key to this effect's reloadActionBarChooser. 
 
-### Send Message Effect
+#### Send Message Effect
 Sends a message to the player.  
 Serial Key: `gun.effect.send_message`  
 `message`: The message to send.  
 
-### Shoot Exp Effect
+#### Shoot Exp Effect
 Sets the player's exp according to the time before they are able to shoot again. This should typically be a tick effect.  
 Serial Key: `gun.effect.exp.shoot`  
 `statsKey`: A Key to the gun's stats.  
 
-### Gradient Action Bar Chooser
+### Reload Action Bar Choosers
+#### Gradient Action Bar Chooser
 Produces an action bar Component based on the progress of a gun's reload with a gradient over time.  
 Serial Key: `gun.action_bar.chooser.gradient`  
 `message`: The message to send in the action bar.  
 `from`: A hex string for the initial RGB color of the action bar.  
 `to`: A hex string for the final RGB color of the action bar.  
 
-### Static Action Bar Chooser
+#### Static Action Bar Chooser
 Produces a static action bar Component.  
 Serial Key: `gun.action_bar.chooser.static`  
 `message`: The message to send in the action bar.  
 
-### State Reload Tester
+### Reload Testers
+#### State Reload Tester
 Tests for reload ability based on state.
 Serial Key: `gun.reload_tester.state`  
 `statsKey`: A Key to the gun's stats.  
 
-### Basic Endpoint Selector
+### Shoot Testers
+#### State Shoot Tester
+Tests for shoot ability based on state.  
+Serial Key: `gun.shoot_tester.state`  
+`statsKey`: A Key to the gun's stats.  
+`reloadTesterKey`: A Key to the gun's reload tester.  
+
+### Endpoint Selectors
+#### Basic Endpoint Selector
 Finds the endpoint of a shot.  
 Serial Key: `gun.end_selector.basic`  
 `blockIterationKey`: A Key to the selector's block iteration method.  
 `maxDistance`: The maximum distance that a shot may travel.  
 
-### Ray Trace Block Iteration
+### Block Iterations
+#### Ray Trace Block Iteration
 Iterates blocks using raytracing.  
 Serial Key: `gun.block_iteration.ray_trace`  
 
-### Wallshot Block Iteration
+#### Wallshot Block Iteration
 Similar to ray trace block iteration, but if the shot passes through a partial block, it accepts all later blocks. This concept can be used for a technique called wallshooting.  
 Serial Key: `gun.block_iteration.wallshot`
 
-### Hit Scan Firer
+### Firers
+#### Hit Scan Firer
 Firer that uses hit scan to shoot.  
 Serial Key: `gun.firer.hit_scan`  
 `endSelectorKey`: A Key to the firer's endpoint selector.  
 `targetFinderKey`: A Key to the firer's target finder.  
 `shotHandlerKeys`: An array of the firer's shot handlers.  
 
-### Projectile Firer
+#### Projectile Firer
 Firer that uses a projectile to shoot.  
 Serial Key: `gun.firer.projectile`  
 `endSelectorKey`: A Key to the firer's endpoint selector.  
@@ -151,13 +165,14 @@ Serial Key: `gun.firer.projectile`
 `hasGravity`: Whether the projectile should have gravity as it travels.  
 `maxAliveTime`: The time after which the projectile should self-destruct if it has not collided.  
 
-### Spread Firer
+#### Spread Firer
 Firer that fires multiple firers.  
 Serial Key: `gun.firer.spread`  
 `subFirerKeys`: An array of Keys to the firer's sub-firers.  
 `angleVariance`: Variance in the angle of the firer's from the direction of the shot.  
 
-### Chain Shot Handler
+### Shot Handlers
+#### Chain Shot Handler
 A shot handler that fires a new shot.  
 Serial Key: `gun.shot_handler.chain`  
 `finderKey`: A Key to the shot handler's **positional** target finder. The firer will shoot in the direction of these targets.  
@@ -165,42 +180,42 @@ Serial Key: `gun.shot_handler.chain`
 `ignorePreviousHits`: Whether the shot handler should fire in the direction of previously hit targets.  
 `fireAttempts`: The number times the shot handler should attempt to fire at a new target.  
 
-### Damage Shot Handler
+#### Damage Shot Handler
 Damages targets.  
 Serial Key: `gun.shot_handler.damage`  
 `damage`: Damage for regular targets.  
 `headshotTarget`: Damage for headshots.  
 
-### Explosion Shot Handler
+#### Explosion Shot Handler
 Makes an explosion at the endpoint of the shot.  
 Serial Key: `gun.shot_handler.explosion`  
 `radius`: The radius of the explosion.  
 
-### Feedback Shot Handler
+#### Feedback Shot Handler
 Sends a message to the player.
 Serial Key: `gun.shot_handler.feedback`  
 `message`: The message to send for regular hits.  
 `headshotMessage`: The message to send for headshots.  
 
-### Guardian Beam Shot Handler
+#### Guardian Beam Shot Handler
 Sends a guardian beam in the direction of the shot.
 Serial Key: `gun.shot_handler.guardian_beam`  
 `isElder`: Whether the beam should be from an elder guardian.  
 `beamTime`: The duration of the beam in ticks.  
 
-### Ignite Shot Handler
+#### Ignite Shot Handler
 Sets targets on fire.  
 Serial Key: `gun.shot_handler.ignite`  
 `duration`: The duration of the fire for regular hits.  
 `headshotDuration`: The duration of the fire for headshots.  
 
-### Knockback Shot Handler
+#### Knockback Shot Handler
 Applies knockbacks to targets.  
 Serial Key: `gun.shot_handler.knockback`  
 `knockback`: Knockback for regular hits.  
 `headshotKnockback`: Knockback for headshots.  
 
-### Particle Trail Shot Handler
+#### Particle Trail Shot Handler
 Sends a trail of particles in the direction of the shot.  
 Serial Key: `gun.shot_handler.particle_trail`  
 `particle`: A key of the particle type. This is a Minecraft key.  
@@ -212,55 +227,54 @@ Serial Key: `gun.shot_handler.particle_trail`
 `count`: idk check a Minecraft wiki  
 `trailCount`: The number of particles to send in the trail.  
 
-### Potion Shot Handler
+#### Potion Shot Handler
 Applies a potion effect to a target.  
 Serial Key: `gun.shot_handler.potion`  
 `potion`: The potion to apply to regular targets.  
 `headshotPotion`: The potion to apply to headshots.  
 
-### Sound Shot Handler
+#### Sound Shot Handler
 Plays a sound. As opposed to the play sound effect, this would typically be used to play a sound indicating headshot status.  
 Serial Key: `gun.shot_handler.sound`  
 `sound`: The sound to play for regular targets.  
 `headshotSound`: The sound to play for headshots.  
 
-### State Shoot Tester
-Tests for shoot ability based on state.  
-Serial Key: `gun.shoot_tester.state`  
-`statsKey`: A Key to the gun's stats.  
-`reloadTesterKey`: A Key to the gun's reload tester.  
-
-### Around End Directional Entity Finder
+### Directional Entity Finders
+#### Around End Directional Entity Finder
 Finds entities around the end of a shot.  
 Serial Key: `gun.entity_finder.directional.around_end`  
 `range`: The range to find entities  
 
-### Between Points Directional Entity Finder
+#### Between Points Directional Entity Finder
 Finds entities between the start and the end of a shot.
 Serial Key: `gun.entity_finder.directional.between_points`  
 
-### Nearby Phantazm Mob Positional Entity Finder
+### Positional Entity Finders
+#### Nearby Phantazm Mob Positional Entity Finder
 Finds nearby Phantazm mobs.  
 Serial Key: `gun.target.entity_finder.positional.nearby_phantazm_mob`  
 
-### Eye Height Headshot Tester
+### Headshot Testers
+#### Eye Height Headshot Tester
 Tests for headshots based on whether a shot pierced a target above its eye height.  
 Serial Key: `gun.headshot_tester.eye_height`  
 
-### Static Headshot Tester
+#### Static Headshot Tester
 A headshot tester that always headshots or always does not headshot.  
 Serial Key: `gun.headshot_tester.static`  
 `shouldHeadshot`: Whether targets should be headshotted.  
 
-### Ray Trace Target Tester
+### Target Testers
+#### Ray Trace Target Tester
 A target tester that shoots a given target based on raytracing.  
 Serial Key: `gun.target_tester.ray_trace`  
 
-### Static Target Tester
+#### Static Target Tester
 A target tester that always shoots a given target.  
 Serial Key: `gun.target_tester.static`  
 
-### Basic Target Finder
+### Target Finders
+#### Basic Target Finder
 Finds targets for a Firer to shoot.  
 Serial Key: `gun.target_finder.basic`  
 `finderKey`: A Key to the target finder's **directional** entity finder.  
@@ -269,12 +283,13 @@ Serial Key: `gun.target_finder.basic`
 `ignorePreviousHits`: Whether the target finder should ignore previously hit targets.  
 `maxTargets`: The maximum number of targets to select. Targets are sorted by distance, and closer targets are prioritized.  
 
-### Clip Stack Mapper
+### Stack Mappers
+#### Clip Stack Mapper
 Sets the amount of a gun's item stack based on the gun's clip.  
 Serial Key: `gun.stack_mapper.clip.stack_count`  
 `reloadTesterKey`: A Key to the stack mapper's reload tester.  
 
-### Reload Stack Mapper
+#### Reload Stack Mapper
 Sets the durability of a gun's item stack based on the gun's reload status.
 Serial Key: `gun.stack_mapper.reload.durability`  
 `statsKey`: A Key to the gun's stats  
