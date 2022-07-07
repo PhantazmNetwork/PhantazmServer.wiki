@@ -92,7 +92,7 @@ Sets the player's level according to remaining ammo in a gun. This should typica
 Serial Key: `gun.effect.level.ammo`
 
 #### Play Sound Effect
-Plays a sound to the player.
+Plays a sound to the player.  
 Serial Key: `gun.effect.play_sound`  
 `audienceProviderKey`: A Key to the effect's audience provider  
 `sound`: The sound to play  
