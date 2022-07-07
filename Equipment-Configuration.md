@@ -30,26 +30,26 @@ Each folder in this directory is a gun.
 The structure of the folder looks like:  
 ```
 \---Gun Folder
-    |   info.toml
+    |   info.yaml
     |
     \---levels
-            level0.toml
-            level1.toml
+            level0.yaml
+            level1.yaml
             ...
 ```
 
-## info.toml
-info.toml should contain a Key called `name` which represents the unique name for the gun.
+## info.yaml
+info.yaml should contain a Key called `name` which represents the unique name for the gun.
 
 ## Levels
-Gun level files should be inside the `levels` directory. These files may have any name but should end in `.toml`  
+Gun level files should be inside the `levels` directory. These files may have any name but should end in `.yaml`  
 The level file should contain a Key called `mainKey` which represents the key for the gun level. Gun level keys should not clash with each other.  
 The level file should then contain a table for each of the objects related to the gun level. One table should be the gun level data table. The name of the table should be the same as the `mainKey` defined at the top of the file.  
 
 ## Objects
-Every object is in the format of a TOML table.
+Every object is in the format of a YAML object.
 Every object has a serialKey that specifies the type of the object.
-The name of the TOML table is considered its Key. When referencing other objects, use the name of the corresponding TOML table.
+The name of the YAML object is considered its Key. When referencing other objects, use the name of the corresponding YAML table.
 The format of a Key is `namespace:value`. If you leave `namespace:` blank, the namespace will be set to `phantazm` by default. Serial keys listed in the objects implicitly have the namespace `phantazm` if no namespace is specified.  
 
 ### General
@@ -65,7 +65,7 @@ Serial Key: `gun.level`
 `shootEffects`: An array of effects to execute when a gun is shot.  
 `reloadEffects`: An array of effects to execute when a gun is reloaded.  
 `tickEffects`: An array of effects to execute every gun tick. While other effects may be updated by ticks, these effects should be specifically executed on ticks. Certain effects lend themselves to being tick effects.  
-`emptyClipEffects`: An array of effects to execute when a gun has no more ammo.  
+`noAmmoEffects`: An array of effects to execute when a gun has no more ammo.  
 
 #### Gun Stats
 General stats for a gun.  
@@ -77,6 +77,15 @@ Serial Key: `gun.stats`
 `shots`: The number of shots to fire each time the gun shoots.  
 `shotInterval`: The number of ticks between individual shots every time a gun shoots. If the shotInterval is greater than the shootSpeed, a gun will not shoot again until the shotInterval time has elapsed. For guns that shoot only one bullet per shot, make sure shotInterval is sufficiently low.  
 
+### Audience Providers
+### Entity Audience Provider
+Provides the shooter itself.  
+Serial Key: `gun.audience_provider.entity`  
+
+#### Entity Instance Audience Provider
+Provides the instance of the shooter. Use this if you want to play the sound to an entire world.  
+Serial Key: `gun.audience_provider.entity_instance`  
+
 ### Effects
 #### Ammo Level Effect
 Sets the player's level according to remaining ammo in a gun. This should typically be a tick effect.  
@@ -84,7 +93,9 @@ Serial Key: `gun.effect.level.ammo`
 
 #### Play Sound Effect
 Plays a sound to the player.
-Serial Key: `gun.effect.play_sound`
+Serial Key: `gun.effect.play_sound`  
+`audienceProviderKey`: A Key to the effect's audience provider  
+`sound`: The sound to play  
 
 #### Reload Action Bar Effect
 Displays an action bar to the player as they reload. This should typically be a tick effect.  
@@ -158,6 +169,7 @@ Firer that uses a projectile to shoot.
 Serial Key: `gun.firer.projectile`  
 `endSelectorKey`: A Key to the firer's endpoint selector.  
 `targetFinderKey`: A Key to the firer's target finder.  
+`collisionFilter`: A Key to the firer's collision filter.  
 `shotHandlerKeys`: An array of Keys to the firer's shot handlers.  
 `entityType`: A Minecraft Key of the entity type of the projectile.  
 `power`: A multiplier on the projectile's velocity.  
@@ -170,6 +182,11 @@ Firer that fires multiple firers.
 Serial Key: `gun.firer.spread`  
 `subFirerKeys`: An array of Keys to the firer's sub-firers.  
 `angleVariance`: Variance in the angle of the firer's from the direction of the shot.  
+
+### Projectile Collision Filters
+#### Phantazm Projectile Collision Filter
+A filter that only explodes when it comes into contact with an Entity if the entity is a Phantazm mob.  
+Serial Key: `gun.firer.projectile.collision_filter.phantazm`  
 
 ### Shot Handlers
 #### Chain Shot Handler
@@ -236,6 +253,7 @@ Serial Key: `gun.shot_handler.potion`
 #### Sound Shot Handler
 Plays a sound. As opposed to the play sound effect, this would typically be used to play a sound indicating headshot status.  
 Serial Key: `gun.shot_handler.sound`  
+`audienceProviderKey`: A key to the handler's audience provider.  
 `sound`: The sound to play for regular targets.  
 `headshotSound`: The sound to play for headshots.  
 
@@ -250,9 +268,9 @@ Finds entities between the start and the end of a shot.
 Serial Key: `gun.entity_finder.directional.between_points`  
 
 ### Positional Entity Finders
-#### Nearby Phantazm Mob Positional Entity Finder
-Finds nearby Phantazm mobs.  
-Serial Key: `gun.target.entity_finder.positional.nearby_phantazm_mob`  
+#### Nearby Entity Positional Entity Finder
+Finds nearby Entities.  
+Serial Key: `gun.target.entity_finder.positional.nearby_entity`  
 
 ### Headshot Testers
 #### Eye Height Headshot Tester
@@ -264,24 +282,37 @@ A headshot tester that always headshots or always does not headshot.
 Serial Key: `gun.headshot_tester.static`  
 `shouldHeadshot`: Whether targets should be headshotted.  
 
-### Target Testers
-#### Ray Trace Target Tester
-A target tester that shoots a given target based on raytracing.  
-Serial Key: `gun.target_tester.ray_trace`  
+### Intersection Finders
+#### Ray Trace Intersection Finder
+An intersection finder that conditionally finds an intersection with ray tracing.  
+Serial Key: `gun.intersection_finder.ray_trace`  
 
-#### Static Target Tester
-A target tester that always shoots a given target.  
-Serial Key: `gun.target_tester.static`  
+#### Static Intersection Finder
+An intersection finder that always shoots a given target through its center.  
+Serial Key: `gun.intersection_finder.static`  
+
+### Target Testers
+#### Phantazm Target Tester
+A target tester that filters for Phantazm mobs.  
+Serial Key: `gun.target_tester.phantazm`  
+`ignorePreviousHits`: Whether the target tester should ignore previously hit mobs.  
+
+### Target Limiters
+#### Distance Target Limiter
+A target limiter that chooses mobs to hit based on distance.  
+Serial Key: `gun.target_limiter.distance`  
+`targetLimit`: The maximum number of targets to hit.  
+`prioritizeClosest`: Whether closer targets should be prioritized (true) or farther targets should be prioritized (false).  
 
 ### Target Finders
 #### Basic Target Finder
 Finds targets for a Firer to shoot.  
 Serial Key: `gun.target_finder.basic`  
-`finderKey`: A Key to the target finder's **directional** entity finder.  
+`entityFinderKey`: A Key to the target finder's **directional** entity finder.  
 `targetTesterKey`: A Key to the target finder's target tester.  
+`intersectionTesterKey`: A Key to the target finder's intersection tester.  
 `headshotTesterKey`: A Key to the target finder's headshot tester.  
-`ignorePreviousHits`: Whether the target finder should ignore previously hit targets.  
-`maxTargets`: The maximum number of targets to select. Targets are sorted by distance, and closer targets are prioritized.  
+`targetLimiterKey`: A Key to the target finder's target limiter.   
 
 ### Stack Mappers
 #### Clip Stack Mapper
