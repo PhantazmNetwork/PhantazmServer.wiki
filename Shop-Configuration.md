@@ -106,7 +106,7 @@ types: [
 blacklist: false
 ```
 
-**Description**: This predicate succeeds only if the interaction type satisfies the filter. A shop that should only be activated by right-clicking on its trigger point would want to use this whitelist the `zombies.map.shop.interaction.right_click_block` interaction type.
+**Description**: This predicate succeeds only if the interaction type satisfies the filter. A shop that should only be activated by right-clicking on its trigger point would want to whitelist the `zombies.map.shop.interaction.right_click_block` interaction type.
 
 #### StaticCostPredicate 
 
