@@ -42,6 +42,12 @@ Displays define any visual effects a shop might need. This could include hologra
 
 Interactors define what a shop *does* once it is activated. This might include giving the player a new weapon, upgrading an existing weapon, activating power, displaying a GUI with more options, or something else entirely. There are two sets of interactors: those called on interaction failure, and those called on interaction success. Some useful interactions to call on failure might be playing a sound or sending a message to indicate that the shop wasn't activated, and why.
 
+Shops can be configured to accept a variety of different interaction types. These include right-clicking, colliding, and inventory clicking. The latter is only useful for GUI-based shops. Interaction types have names. The predefined names (i.e. the ones used by Phantazm) are as follows:
+
+**Right-click:** `zombies.map.shop.interaction.right_click_block`\
+**Inventory click:** `zombies.map.shop.interaction.click_inventory`\
+**Collide:** `zombies.map.shop.interaction.collide`
+
 ### Predicates
 
 A shop's predicates are used to determine if a shop was successfully activated. A simple predicate would be only letting a player upgrade their weapon if they have enough gold to do so. If a shop's predicates "fail", the shop's failure interactors will be called; otherwise, the success interactors will be called.
@@ -66,4 +72,51 @@ data:
   ]
 ```
 
-Each individual predicate, interactor, or display is a comma-separated set of entries which include an identifying name and configuration data.
+Each individual predicate, interactor, or display is a comma-separated set of entries which include an identifying name and configuration data. Usable predicate/interactor/display types are described below.
+
+## Predicate Types
+
+#### UUIDPredicate
+
+**Name**: `zombies.map.shop.predicate.uuid`\
+**Fields**: `uuids` (string list), `blacklist` (boolean)\
+**Example**:
+```yml
+id: "zombies.map.shop.predicate.uuid"
+uuids: [
+  "6458e77a-f565-4374-9de7-c2a20be572f3",
+  "41d2c3c1-8003-48e5-86da-ff8899a58dcd"
+]
+blacklist: false
+```
+
+**Description**: This predicate will only succeed if the player satisfies the filter. The filter can act as a whitelist or a blacklist. If the filter is a whitelist (i.e. `blacklist` field is set to false), the UUID of the player activating the shop must be defined in the list. If the filter is a blacklist, the UUID of the player activating the shop must NOT be defined on the list. 
+
+#### TypePredicate 
+
+**Name**: `zombies.map.shop.predicate.type`\
+**Fields**: `types` (string list), `blacklist` (boolean)\
+**Example**:
+```yml
+id: "zombies.map.shop.predicate.type"
+types: [
+  "zombies.map.shop.interaction.right_click_block",
+  "zombies.map.shop.interaction.collide"
+]
+blacklist: false
+```
+
+**Description**: This predicate succeeds only if the interaction type satisfies the filter. A shop that should only be activated by right-clicking on its trigger point would want to use this whitelist the `zombies.map.shop.interaction.right_click_block` interaction type.
+
+#### StaticCostPredicate 
+
+**Name**: `zombies.map.shop.predicate.static_cost`\
+**Fields**: `cost` (integer), `modifierType` (string)\
+**Example**:
+```yml
+id: "zombies.map.shop.predicate.static_cost"
+cost: 1000
+modifierType: "zombies.map.modifier.global_shop"
+```
+
+**Description**: A predicate that requires the player to have enough coins to afford the given cost. The amount required may be dynamically modified according to `modifierType`. Dynamic cost modification is not currently implemented, but may be used at a later date. 
