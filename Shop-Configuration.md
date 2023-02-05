@@ -102,7 +102,7 @@ Each individual predicate, interactor, or display is a comma-separated set of en
 
 ## Predicate Types
 
-#### UUIDPredicate
+### UUIDPredicate
 
 **Name**: `zombies.map.shop.predicate.uuid`\
 **Fields**: `uuids` (string list), `blacklist` (boolean)\
@@ -118,7 +118,7 @@ blacklist: false
 
 **Description**: This predicate will only succeed if the player satisfies the filter. The filter can act as a whitelist or a blacklist. If the filter is a whitelist (i.e. `blacklist` field is set to false), the UUID of the player activating the shop must be defined in the list. If the filter is a blacklist, the UUID of the player activating the shop must NOT be defined on the list. 
 
-#### TypePredicate 
+### TypePredicate 
 
 **Name**: `zombies.map.shop.predicate.type`\
 **Fields**: `types` (string list), `blacklist` (boolean)\
@@ -134,7 +134,7 @@ blacklist: false
 
 **Description**: This predicate succeeds only if the interaction type satisfies the filter. A shop that should only be activated by right-clicking on its trigger point would want to whitelist the `zombies.map.shop.interaction.right_click_block` interaction type.
 
-#### StaticCostPredicate 
+### StaticCostPredicate 
 
 **Name**: `zombies.map.shop.predicate.static_cost`\
 **Fields**: `cost` (integer), `modifierType` (string)\
@@ -147,7 +147,7 @@ modifierType: coin_spend.shop
 
 **Description**: A predicate that requires the player to have enough coins to afford the given cost. The amount required may be dynamically modified according to `modifierType`. 
 
-#### PlayerStatePredicate
+### PlayerStatePredicate
 **Name**: `zombies.map.shop.predicate.player_state`\
 **Fields**: `states` (key list), `blacklist` (boolean)\
 **Example**:
@@ -166,7 +166,7 @@ blacklist: false
 
 Most shops will want to only activate for living players, by whitelisting `zombies.player.state.alive` (the `phantazm` prefix may be left off). 
 
-#### PlayerFlagPredicate
+### PlayerFlagPredicate
 **Name**: `zombies.map.shop.predicate.player_flag`\
 **Fields**: `flag` (key), `requireAbsent` (boolean)\
 **Example**:
@@ -180,7 +180,7 @@ requireAbsent: false
 
 Currently, there are no built-in flags. Custom, arbitrary flags may be set by shop interactors, powerups, or other conditions. 
 
-#### MapFlagPredicate
+### MapFlagPredicate
 **Name**: `zombies.map.shop.predicate.map_flag`\
 **Fields**: `flag` (key), `requireAbsent` (boolean)\
 **Example**:
@@ -192,7 +192,7 @@ requireAbsent: false
 
 **Description**: Works identically to `PlayerFlagPredicate`, except the map's flags are checked instead. Map flags apply map-wide and are not player specific.
 
-#### EquipmentSpacePredicate
+### EquipmentSpacePredicate
 **Name**: `zombies.map.shop.predicate.equipment_space`\
 **Fields**: `equipmentKey` (key), `groupKey` (key), `allowUpgrade` (boolean), `mustHoldItemToUpgrade` (boolean), `allowDuplicates` (boolean), `upgradePath` (string), `equipmentPredicatePath` (string)\
 **Example**:
@@ -237,7 +237,7 @@ The `allowDuplicates` field will cause the predicate to fail if no upgrades are 
 
 Finally, `equipmentPredicate` specifies an additional, special condition to be checked if it is determined by this predicate that the equipment seems to be obtainable. The example shows `zombies.map.shop.equipment_predicate.upgrade_cost`, which can be used to establish coin costs for upgrade (or base) levels of equipment. The predicate may only succeed if `equipmentPredicate` also succeeds. It is explained in detail below.
 
-#### EquipmentCostPredicate
+### EquipmentCostPredicate
 **Name**: `zombies.map.shop.equipment_predicate.upgrade_cost`\
 **Fields**: `types` (key list), `upgradeCosts` (map key -> int), `requireAbsent` (map key -> int), `modifier` (key)\
 **Example**:
@@ -257,3 +257,72 @@ modifier: coin_spend.shop
 `upgradeCosts` determines the cost of acquiring each level that should be obtainable from this shop via *upgrading* (that is, the player already has an equipment of that type, and is upgrading it). 
 
 `modifier` is the transaction modifier that should be applied to the transaction in order to determine affordability. 
+
+## Logic Predicates
+
+Logic predicates are special predicates whose result depends on those of one or more additional predicates. 
+
+### AndPredicate
+**Name**: `zombies.map.shop.predicate.and`\
+**Fields**: `paths` (string list)\
+**Example**: 
+```yml
+id: zombies.map.shop.predicate.and
+paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
+
+someOtherPredicate1:
+    #...
+
+someOtherPredicate2:
+    #...
+```
+
+**Description**: This predicate will only succeed if all of its dependent predicates also succeed.
+
+### OrPredicate
+**Name**: `zombies.map.shop.predicate.or`\
+**Fields**: `paths` (string list)\
+**Example**: 
+```yml
+id: zombies.map.shop.predicate.or
+paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
+
+someOtherPredicate1:
+    #...
+
+someOtherPredicate2:
+    #...
+```
+
+**Description**: This predicate will only succeed if at least one of its dependent predicates succeeds.
+
+### XorPredicate
+**Name**: `zombies.map.shop.predicate.xor`\
+**Fields**: `paths` (string list)\
+**Example**: 
+```yml
+id: zombies.map.shop.predicate.xor
+paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
+
+someOtherPredicate1:
+    #...
+
+someOtherPredicate2:
+    #...
+```
+
+**Description**: This predicate will only succeed if exactly one of its dependent predicates succeeds.
+
+### NotPredicate
+**Name**: `zombies.map.shop.predicate.not`\
+**Fields**: `predicate` (string)\
+**Example**: 
+```yml
+id: zombies.map.shop.predicate.not
+predicate: ./someOtherPredicate1 
+
+someOtherPredicate1:
+    #...
+```
+
+**Description**: This predicate will only succeed if its dependent predicate fails, and vice-versa.
