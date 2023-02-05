@@ -88,10 +88,10 @@ data:
     # predicates
   ]
   successInteractors: [
-    # interactors be be called on success
+    # interactors to be called on success
   ]
   failureInteractors: [
-    # interactors be be called on failure
+    # interactors to be called on failure
   ]
   displays: [
     # shop displays
