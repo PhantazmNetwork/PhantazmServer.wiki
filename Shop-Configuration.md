@@ -6,7 +6,7 @@ On the Minestom server, shop configuration data is stored in `./zombies/maps/[ma
 Each individual shop configuration file is laid out like this example:
 
 ```yml
-id: 'name'
+id: name
 triggerLocation: {x: 0, y: 0, z: 0} 
 predicateEvaluation: ALL_TRUE
 data: {}
@@ -101,7 +101,7 @@ Each individual predicate, interactor, or display is a comma-separated set of en
 **Fields**: `uuids` (string list), `blacklist` (boolean)\
 **Example**:
 ```yml
-id: "zombies.map.shop.predicate.uuid"
+id: zombies.map.shop.predicate.uuid
 uuids: [
   "6458e77a-f565-4374-9de7-c2a20be572f3",
   "41d2c3c1-8003-48e5-86da-ff8899a58dcd"
@@ -117,7 +117,7 @@ blacklist: false
 **Fields**: `types` (string list), `blacklist` (boolean)\
 **Example**:
 ```yml
-id: "zombies.map.shop.predicate.type"
+id: zombies.map.shop.predicate.type
 types: [
   "zombies.map.shop.interaction.right_click_block",
   "zombies.map.shop.interaction.collide"
@@ -133,18 +133,37 @@ blacklist: false
 **Fields**: `cost` (integer), `modifierType` (string)\
 **Example**:
 ```yml
-id: "zombies.map.shop.predicate.static_cost"
+id: zombies.map.shop.predicate.static_cost
 cost: 1000
-modifierType: "coin_spend.shop"
+modifierType: coin_spend.shop
 ```
 
 **Description**: A predicate that requires the player to have enough coins to afford the given cost. The amount required may be dynamically modified according to `modifierType`. 
 
 #### PlayerStatePredicate
-**Name**: `zombies.map.shop.predicate.player_state`
-**Fields**: `list`
+**Name**: `zombies.map.shop.predicate.player_state`\
+**Fields**: `states` (key list), `blacklist` (boolean)\
+**Example**:
+```yml
+id: zombies.map.shop.predicate.player_state
+states: [ phantazm:zombies.player.state.alive ]
+blacklist: false
+```
+
+**Description**: A predicate that requires the activating player to have a certain *player state*. Players may be in only one state at a time. There are four states built into the game:
+
+* `phantazm:zombies.player.state.alive`: the state used by living players
+* `phantazm:zombies.player.state.knocked`: the state used by players who have been knocked down and have yet to be revived
+* `phantazm:zombies.player.state.dead`: the state used by players whose revive timer elapsed and have thus "died", but are still in the game as a spectator
+* `zombies.player.state.quit`: the state used by players who left the game
+
+Most shops will want to only activate for living players, by whitelisting `zombies.player.state.alive` (the `phantazm` prefix may be left off). 
 
 #### PlayerFlagPredicate
+**Name**: `zombies.map.shop.predicate.player_flag`\
+**Fields**: `states` (key list), `blacklist` (boolean)\
+**Example**:
+
 
 #### MapFlagPredicate
 
