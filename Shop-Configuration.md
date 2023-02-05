@@ -30,8 +30,8 @@ Keys only permit the characters `a-z` (lowercase only), a single `:` (to separat
 ### Vectors
 Vectors are simple data types consisting of three numbers. `{x: 0, y: 0, z: 0}` references the *block coordinate* (0, 0, 0). Vectors can sometimes be decimals. Vectors that aren't decimals are referred to as block coordinates, and vectors that can be decimals are referred to as world coordinates. `{x: 0.69, y: 1.5, z: 420.69}` is an example of a world coordinate.
 
-### Coin modifiers
-Coin modifiers are simple lines of text, like `coin_spend.shop`. Shops that give or take a certain amount of gold may have that amount modified somehow through external sources. For example, imagine a powerup that halves the cost of purchasing shops. Such a powerup would apply a modifier to `coin_spend.shop`, which would reduce the cost required to purchase by 50%. 
+### Transaction modifiers
+Transaction modifiers are themselves keys, like `coin_spend.shop`. Shops that give or take a certain amount of gold may have that amount modified somehow through external sources. For example, imagine a powerup that halves the cost of purchasing shops. Such a powerup would add a modifier to `coin_spend.shop`, which would reduce the cost required to purchase by 50%. There may be more than one modifier applied to a given modifier key, in which case, all of them are applied cumulatively. 
 
 Coin modifiers are hierarchical. One could apply a modifier simply to `coin_spend`, which would apply to all modifiable transactions whose name starts with `coin_spend`. 
 
