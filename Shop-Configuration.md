@@ -171,9 +171,33 @@ requireAbsent: false
 
 **Description**: This predicate checks for a *flag* on the activating player. A flag is a named condition that may be either absent or present. If the predicate's `requireAbsent` setting is `false`, the activating player must have `flag` present when they activate the shop. If `requireAbsent` is `true` instead, this logic is inverted: the player must *not* have the flag present when they activate the shop, if the predicate is to succeed.
 
+Currently, there are no built-in flags. Custom, arbitrary flags may be set by shop interactors, powerups, or other conditions. 
 
 #### MapFlagPredicate
+**Name**: `zombies.map.shop.predicate.map_flag`\
+**Fields**: `flag` (key), `requireAbsent` (boolean)\
+**Example**:
+```yml
+id: zombies.map.shop.predicate.map_flag
+flag: phantazm:insta_kill
+requireAbsent: false
+```
+
+**Description**: Works identically to `PlayerFlagPredicate`, except the map's flags are checked instead. Map flags apply map-wide and are not player specific.
 
 #### EquipmentSpacePredicate
+**Name**: `zombies.map.shop.predicate.equipment_space`\
+**Fields**: `equipmentKey` (key), `groupKey` (key), `upgradePath` (string)\
+**Example**:
+```yml
+id: zombies.map.shop.predicate.equipment_space
+equipmentKey: pistol
+groupKey: inventory.group.gun
+upgradePath: ./path
+
+path:
+    id: zombies.map.shop.upgrade_path.linear
+    upgrades: [ level0, level1 ]
+```
 
 #### EquipmentCostPredicate
