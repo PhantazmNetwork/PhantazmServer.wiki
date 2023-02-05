@@ -30,6 +30,25 @@ Keys only permit the characters `a-z` (lowercase only), a single `:` (to separat
 ### Vectors
 Vectors are simple data types consisting of three numbers. `{x: 0, y: 0, z: 0}` references the *block coordinate* (0, 0, 0). Vectors can sometimes be decimals. Vectors that aren't decimals are referred to as block coordinates, and vectors that can be decimals are referred to as world coordinates. `{x: 0.69, y: 1.5, z: 420.69}` is an example of a world coordinate.
 
+### Coin modifiers
+Coin modifiers are simple lines of text, like `coin_spend.shop`. Shops that give or take a certain amount of gold may have that amount modified somehow through external sources. For example, imagine a powerup that halves the cost of purchasing shops. Such a powerup would apply a modifier to `coin_spend.shop`, which would reduce the cost required to purchase by 50%. 
+
+Coin modifiers are hierarchical. One could apply a modifier simply to `coin_spend`, which would apply to all modifiable transactions whose name starts with `coin_spend`. 
+
+Shops can use their own arbitrary coin modifiers, which may interact with other shops, powerups, or perks, assuming the names match. 
+
+Here are some some standard modifiers that are built into the code:
+
+* `coin_gain`: common root modifier for all transactions that should increase coin count
+* `coin_gain.mob`: modifier for coins gained from shooting mobs in Zombies
+* `coin_gain.window`: modifier for coins gained from repairing windows in Zombies
+
+* `coin_spend`: common root modifier for all transactions that should decrease coin count
+* `coin_spend.doors`: modifier for coins spent to open Zombies doors
+* `coin_spend.shop`: modifier for coins spent to purchase Zombies shops
+
+It is recommended, though not strictly required, to begin custom modifier names with either `coin_gain` or `coin_spend`, if the player is meant to gain or lose coins, respectively. This is so that modifiers registered to either name may apply globally, as intended. However, if you do not wish for these "global" coin modifiers to apply to your shop, you can start the modifier name with something else.
+
 ## Shop data model
 
 Shops are composed of three kinds of conceptual building blocks: *displays, interactors, and predicates*. These components interact to define the shop's behavior. 
@@ -116,7 +135,19 @@ blacklist: false
 ```yml
 id: "zombies.map.shop.predicate.static_cost"
 cost: 1000
-modifierType: "zombies.map.modifier.global_shop"
+modifierType: "coin_spend.shop"
 ```
 
-**Description**: A predicate that requires the player to have enough coins to afford the given cost. The amount required may be dynamically modified according to `modifierType`. Dynamic cost modification is not currently implemented, but may be used at a later date. 
+**Description**: A predicate that requires the player to have enough coins to afford the given cost. The amount required may be dynamically modified according to `modifierType`. 
+
+#### PlayerStatePredicate
+**Name**: `zombies.map.shop.predicate.player_state`
+**Fields**: `list`
+
+#### PlayerFlagPredicate
+
+#### MapFlagPredicate
+
+#### EquipmentSpacePredicate
+
+#### EquipmentCostPredicate
