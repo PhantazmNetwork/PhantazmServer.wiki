@@ -187,17 +187,21 @@ requireAbsent: false
 
 #### EquipmentSpacePredicate
 **Name**: `zombies.map.shop.predicate.equipment_space`\
-**Fields**: `equipmentKey` (key), `groupKey` (key), `upgradePath` (string)\
+**Fields**: `equipmentKey` (key), `groupKey` (key), `mustHoldItemToUpgrade` (boolean), `upgradePath` (string)\
 **Example**:
 ```yml
 id: zombies.map.shop.predicate.equipment_space
 equipmentKey: pistol
 groupKey: inventory.group.gun
+mustHoldItemToUpgrade: true
+allowDuplicates: false
 upgradePath: ./path
 
 path:
     id: zombies.map.shop.upgrade_path.linear
     upgrades: [ level0, level1 ]
 ```
+
+**Description**: This predicate is used specifically to check if a player has room in their inventory to take a specific weapon, or to upgrade that weapon.
 
 #### EquipmentCostPredicate
