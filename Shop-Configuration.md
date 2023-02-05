@@ -212,12 +212,10 @@ upgrade:
 
 predicate:
     id: zombies.map.shop.equipment_predicate.upgrade_cost
+    baseCost: 500
     upgradeCosts:
         - key: level1
           value: 100
-    baseCosts:
-        - key: pistol
-          value: 1000
     modifier: coin_spend.shop
 ```
 
@@ -245,13 +243,10 @@ Finally, `equipmentPredicate` specifies an additional, special condition to be c
 **Example**:
 ```yml
 id: zombies.map.shop.equipment_predicate.upgrade_cost
-types: [ pistol ]
+baseCost: 500
 upgradeCosts:
     - key: level1
       value: 100
-baseCosts:
-    - key: pistol
-      value: 1000
 modifier: coin_spend.shop
 ```
 
