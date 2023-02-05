@@ -258,6 +258,24 @@ modifier: coin_spend.shop
 
 `modifier` is the transaction modifier that should be applied to the transaction in order to determine affordability. 
 
+### InteractingPredicate
+**Name**: `zombies.map.shop.predicate.interacting`\
+**Fields**: `delegatePath` (string), `interactorPaths` (string list)\
+**Example**:
+```yml
+id: zombies.map.shop.predicate.interacting
+delegatePath: ./someOtherPredicate
+interactorPaths: [ ./someInteractor ]
+
+someOtherPredicate:
+    #...
+
+someInteractor:
+    #...
+```
+
+**Description**: A predicate which delegates to another predicate, pointed to by `delegatePath`. If the delegate predicate succeeds, the list of interactors is activated, and this predicate succeeds. Otherwise, the interactors are not called.
+
 ## Logic Predicates
 
 Logic predicates are special predicates whose result depends on those of one or more additional predicates. 
