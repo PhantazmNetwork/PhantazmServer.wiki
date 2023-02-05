@@ -161,8 +161,15 @@ Most shops will want to only activate for living players, by whitelisting `zombi
 
 #### PlayerFlagPredicate
 **Name**: `zombies.map.shop.predicate.player_flag`\
-**Fields**: `states` (key list), `blacklist` (boolean)\
+**Fields**: `flag` (key), `requireAbsent` (boolean)\
 **Example**:
+```yml
+id: zombies.map.shop.predicate.player_flag
+flag: phantazm:insta_kill
+requireAbsent: false
+```
+
+**Description**: This predicate checks for a *flag* on the activating player. A flag is a named condition that may be either absent or present. If the predicate's `requireAbsent` setting is `false`, the activating player must have `flag` present when they activate the shop. If `requireAbsent` is `true` instead, this logic is inverted: the player must *not* have the flag present when they activate the shop, if the predicate is to succeed.
 
 
 #### MapFlagPredicate
