@@ -1,3 +1,6 @@
 # Welcome to the PhantazmServer wiki!
 
-You may find guides here that show how to configure Zombies maps, and (in the future) our other gamemodes. 
+You may find guides here that show how to configure Zombies maps, equipment, and (in the future) stuff for our other gamemodes. This is a useful reference if you are:
+
+* A developer or builder working for our network
+* Looking to build or develop for a network based on our code
