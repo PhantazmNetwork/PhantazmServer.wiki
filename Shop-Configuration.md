@@ -237,4 +237,28 @@ The `allowDuplicates` field will cause the predicate to fail if no upgrades are 
 
 `upgradePath`, and `zombies.map.shop.upgrade_path.linear`, specify possible upgrades for the equipment that can be obtained from this shop. For example, a pistol currently at `level0` would be able to upgrade to `level1` from this shop, but if it were at `level1` already, no additional upgrades are possible here. Note that it is allowed for equipment to have multiple, separate possible upgrade choices. 
 
-Finally, `equipmentPredicate` specifies an additional, special condition to be checked if it is determined by this predicate that the equipment seems to be obtainable. The example shows `zombies.map.shop.equipment_predicate.upgrade_cost`, which can be used to establish coin costs for upgrade (or base) levels of equipment. The predicate may only succeed if `equipmentPredicate` also succeeds.
+Finally, `equipmentPredicate` specifies an additional, special condition to be checked if it is determined by this predicate that the equipment seems to be obtainable. The example shows `zombies.map.shop.equipment_predicate.upgrade_cost`, which can be used to establish coin costs for upgrade (or base) levels of equipment. The predicate may only succeed if `equipmentPredicate` also succeeds. It is explained in detail below.
+
+#### EquipmentCostPredicate
+**Name**: `zombies.map.shop.equipment_predicate.upgrade_cost`\
+**Fields**: `types` (key list), `upgradeCosts` (map key -> int), `requireAbsent` (map key -> int), `modifier` (key)\
+**Example**:
+```yml
+id: zombies.map.shop.equipment_predicate.upgrade_cost
+types: [ pistol ]
+upgradeCosts:
+    - key: level1
+      value: 100
+baseCosts:
+    - key: pistol
+      value: 1000
+modifier: coin_spend.shop
+```
+
+**Description**: This is a special predicate which may only be used in combination with `zombies.map.shop.predicate.equipment_space`. Once it is determined that a player has room for a specified piece of equipment, this predicate is queried to determine if it may upgrade (or purchase) the equipment based on the amount of coins a player has.
+
+`upgradeCosts` determines the cost of acquiring each level that should be obtainable from this shop via *upgrading* (that is, the player already has an equipment of that type, and is upgrading it). 
+
+`baseCosts` determines the cost of initially acquiring a piece of equipment (the player does not already have the equipment). 
+
+`modifier` is the transaction modifier that should be applied to the transaction in order to determine affordability. 
