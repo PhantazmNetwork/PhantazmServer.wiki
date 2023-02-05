@@ -257,8 +257,8 @@ modifier: coin_spend.shop
 
 **Description**: This is a special predicate which may only be used in combination with `zombies.map.shop.predicate.equipment_space`. Once it is determined that a player has room for a specified piece of equipment, this predicate is queried to determine if it may upgrade (or purchase) the equipment based on the amount of coins a player has.
 
-`upgradeCosts` determines the cost of acquiring each level that should be obtainable from this shop via *upgrading* (that is, the player already has an equipment of that type, and is upgrading it). 
+`baseCost` is the cost of purchasing the equipment outright. This is used as the cost when the player has space for the equipment, and does not already have it (they are not upgrading). 
 
-`baseCosts` determines the cost of initially acquiring a piece of equipment (the player does not already have the equipment). 
+`upgradeCosts` determines the cost of acquiring each level that should be obtainable from this shop via *upgrading* (that is, the player already has an equipment of that type, and is upgrading it). 
 
 `modifier` is the transaction modifier that should be applied to the transaction in order to determine affordability. 
