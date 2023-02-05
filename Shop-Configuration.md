@@ -202,6 +202,20 @@ path:
     upgrades: [ level0, level1 ]
 ```
 
-**Description**: This predicate is used specifically to check if a player has room in their inventory to take a specific weapon, or to upgrade that weapon.
+**Description**: This predicate is used specifically to check if a player has room in their inventory to take a specific piece of equipment, or to upgrade that equipment. Equipment may be guns, perks, skills, or something else entirely, and is generally (though not necessarily) usable via the hotbar.
+
+The `equipmentKey` field specifies the kind of equipment. The `groupKey` field specifies what *inventory group* to attempt to add the equipment to, if upgrading it instead is not possible. Available inventory groups are:
+
+* `inventory.group.gun`
+* `inventory.group.perk`
+* `inventory.group.skill`
+
+The `mustHoldItemToUpgrade` field causes the predicate to only check if it is possible to upgrade the equipment *if* the player is currently holding equipment of the right type; i.e. In the example above, it would only be possible to upgrade pistol if the player was actually holding it.
+
+The `allowDuplicates` field will cause the predicate to fail if no upgrades are possible, and the player already has the equipment.
+
+`upgradePath`, and `zombies.map.shop.upgrade_path.linear`, specify possible upgrades for the equipment that can be obtained from this shop. For example, a pistol currently at `level0` would be able to upgrade to `level1` from this shop, but if it were at `level1` already, no additional upgrades are possible here.
+
+Note that it is allowed for equipment to have multiple, separate possible upgrade choices. 
 
 #### EquipmentCostPredicate
