@@ -71,6 +71,13 @@ Shops can be configured to accept a variety of different interaction types. Thes
 
 A shop's predicates are used to determine if a shop was successfully activated. A simple predicate would be only letting a player upgrade their weapon if they have enough gold to do so. If a shop's predicates "fail", the shop's failure interactors will be called; otherwise, the success interactors will be called.
 
+The `predicateEvaluation` field controls how multiple predicates are evaluated when determining if a shop should successfully or unsuccessfully interact. It may be set to one of two values:
+
+* ALL_TRUE
+* ANY_TRUE
+
+If it is set to ALL_TRUE, then *every* predicate must succeed in order for the shop to call its success interactors. If it is set to ANY_TRUE, then only *one* predicate needs to succeed for this to happen.
+
 ### Setup
 
 Each shop can have any number of predicates, interactors, and displays. They can be defined in the `data` field like this:
