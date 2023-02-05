@@ -268,6 +268,7 @@ Logic predicates are special predicates whose result depends on those of one or 
 **Example**: 
 ```yml
 id: zombies.map.shop.predicate.and
+shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
 someOtherPredicate1:
@@ -277,7 +278,7 @@ someOtherPredicate2:
     #...
 ```
 
-**Description**: This predicate will only succeed if all of its dependent predicates also succeed.
+**Description**: This predicate will only succeed if all of its dependent predicates also succeed. If `shortCircuit` is true, as the dependent predicates are evaluated in order, if one evaluates to false, the remaining ones *will not be evaluated*.
 
 ### OrPredicate
 **Name**: `zombies.map.shop.predicate.or`\
@@ -285,6 +286,7 @@ someOtherPredicate2:
 **Example**: 
 ```yml
 id: zombies.map.shop.predicate.or
+shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
 someOtherPredicate1:
@@ -294,7 +296,7 @@ someOtherPredicate2:
     #...
 ```
 
-**Description**: This predicate will only succeed if at least one of its dependent predicates succeeds.
+**Description**: This predicate will only succeed if at least one of its dependent predicates succeeds. If `shortCircuit` is true, as the dependent predicates are evaluated in order, if one evaluates to true, the remaining ones *will not be evaluated*.
 
 ### XorPredicate
 **Name**: `zombies.map.shop.predicate.xor`\
@@ -302,6 +304,7 @@ someOtherPredicate2:
 **Example**: 
 ```yml
 id: zombies.map.shop.predicate.xor
+shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
 someOtherPredicate1:
@@ -311,7 +314,7 @@ someOtherPredicate2:
     #...
 ```
 
-**Description**: This predicate will only succeed if exactly one of its dependent predicates succeeds.
+**Description**: This predicate will only succeed if exactly one of its dependent predicates succeeds. If `shortCircuit` is true, as the dependent predicates are evaluated in order, if more than one predicate evaluates to true, remaining predicates are not evaluated.
 
 ### NotPredicate
 **Name**: `zombies.map.shop.predicate.not`\
