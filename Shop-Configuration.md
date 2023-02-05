@@ -194,7 +194,7 @@ requireAbsent: false
 
 #### EquipmentSpacePredicate
 **Name**: `zombies.map.shop.predicate.equipment_space`\
-**Fields**: `equipmentKey` (key), `groupKey` (key), `allowUpgrade` (boolean), `mustHoldItemToUpgrade` (boolean), `allowDuplicates` (boolean), `upgradePath` (string)\
+**Fields**: `equipmentKey` (key), `groupKey` (key), `allowUpgrade` (boolean), `mustHoldItemToUpgrade` (boolean), `allowDuplicates` (boolean), `upgradePath` (string), `equipmentPredicatePath` (string)\
 **Example**:
 ```yml
 id: zombies.map.shop.predicate.equipment_space
@@ -203,21 +203,21 @@ groupKey: inventory.group.gun
 allowUpgrade: false
 mustHoldItemToUpgrade: true
 allowDuplicates: false
-upgradePath: ./path
-equipmentPredicate: ./predicate
+upgradePath: ./upgrade
+equipmentPredicatePath: ./predicate
 
-path:
+upgrade:
     id: zombies.map.shop.upgrade_path.linear
     upgrades: [ level0, level1 ]
 
 predicate:
     id: zombies.map.shop.equipment_predicate.upgrade_cost
     upgradeCosts:
-        key: level1
-        value: 100
+        - key: level1
+          value: 100
     baseCosts:
-        key: pistol
-        value: 1000
+        - key: pistol
+          value: 1000
     modifier: coin_spend.shop
 ```
 
