@@ -204,10 +204,21 @@ allowUpgrade: false
 mustHoldItemToUpgrade: true
 allowDuplicates: false
 upgradePath: ./path
+equipmentPredicate: ./predicate
 
 path:
     id: zombies.map.shop.upgrade_path.linear
     upgrades: [ level0, level1 ]
+
+predicate:
+    id: zombies.map.shop.equipment_predicate.upgrade_cost
+    upgradeCosts:
+        key: level1
+        value: 100
+    baseCosts:
+        key: pistol
+        value: 1000
+    modifier: coin_spend.shop
 ```
 
 **Description**: This predicate is used specifically to check if a player has room in their inventory to take a specific piece of equipment, or to upgrade that equipment. Equipment may be guns, perks, skills, or something else entirely, and is generally (though not necessarily) usable via the hotbar.
@@ -224,8 +235,6 @@ The `mustHoldItemToUpgrade` field causes the predicate to only check if it is po
 
 The `allowDuplicates` field will cause the predicate to fail if no upgrades are possible, and the player already has the equipment.
 
-`upgradePath`, and `zombies.map.shop.upgrade_path.linear`, specify possible upgrades for the equipment that can be obtained from this shop. For example, a pistol currently at `level0` would be able to upgrade to `level1` from this shop, but if it were at `level1` already, no additional upgrades are possible here.
+`upgradePath`, and `zombies.map.shop.upgrade_path.linear`, specify possible upgrades for the equipment that can be obtained from this shop. For example, a pistol currently at `level0` would be able to upgrade to `level1` from this shop, but if it were at `level1` already, no additional upgrades are possible here. Note that it is allowed for equipment to have multiple, separate possible upgrade choices. 
 
-Note that it is allowed for equipment to have multiple, separate possible upgrade choices. 
-
-#### EquipmentCostPredicate
+Finally, `equipmentPredicate` specifies an additional, special condition to be checked if it is determined by this predicate that the equipment seems to be obtainable. The example shows `zombies.map.shop.equipment_predicate.upgrade_cost`, which can be used to establish coin costs for upgrade (or base) levels of equipment.
