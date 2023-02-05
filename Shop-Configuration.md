@@ -187,12 +187,13 @@ requireAbsent: false
 
 #### EquipmentSpacePredicate
 **Name**: `zombies.map.shop.predicate.equipment_space`\
-**Fields**: `equipmentKey` (key), `groupKey` (key), `mustHoldItemToUpgrade` (boolean), `upgradePath` (string)\
+**Fields**: `equipmentKey` (key), `groupKey` (key), `allowUpgrade` (boolean), `mustHoldItemToUpgrade` (boolean), `allowDuplicates` (boolean), `upgradePath` (string)\
 **Example**:
 ```yml
 id: zombies.map.shop.predicate.equipment_space
 equipmentKey: pistol
 groupKey: inventory.group.gun
+allowUpgrade: false
 mustHoldItemToUpgrade: true
 allowDuplicates: false
 upgradePath: ./path
@@ -209,6 +210,8 @@ The `equipmentKey` field specifies the kind of equipment. The `groupKey` field s
 * `inventory.group.gun`
 * `inventory.group.perk`
 * `inventory.group.skill`
+
+`allowUpgrade` controls whether or not to check for upgrades when determining if the player's inventory may accept the equipment. If it is false, upgrades will not be taken into consideration.
 
 The `mustHoldItemToUpgrade` field causes the predicate to only check if it is possible to upgrade the equipment *if* the player is currently holding equipment of the right type; i.e. In the example above, it would only be possible to upgrade pistol if the player was actually holding it.
 
