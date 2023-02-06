@@ -2,6 +2,8 @@
 
 In Phantazm, many gameplay aspects are *configurable*, that is, they are defined by a set of human-readable configuration files. This approach is preferable to baking such details into the code, as it becomes possible for anyone with access to the files to adjust values easily, without needing specialized skills.
 
+## Basic YML
+
 Configuration files can exist in a number of different formats. The format used for most Phantazm configuration is called YML. It looks something like this:
 
 ```yml
@@ -26,7 +28,7 @@ The core concept of YML (or any configuration format for that matter) is the *ke
 isInstaKill: true
 ```
 
-Here, the key (name) `isInstaKill` is associated with the value `true`. One rule to keep in mind: you *can't* have two identical keys in the same indentation level, like below:
+Here, the key (name) `isInstaKill` is associated with the value `true`. One rule to keep in mind: you (normally) *can't* have two identical keys in the same indentation level, like below:
 
 ```yml
 isInstaKill: true
@@ -50,3 +52,48 @@ powerupStates:
 livingPlayers: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
 ```
 
+"Blocks of configuration" are also referred to in this documentation as *objects*. You can have *lists* of objects, too: 
+
+```yml
+players:
+    - name: "Steank"
+      coins: 1000
+      isAlive: true
+
+    - name: "TachibanaYui"
+      coins: 1000
+      isAlive: true
+
+    - name: "Typhoon_Alex"
+      coins: 1000
+      isAlive: false
+```
+
+Note the presence of a `-` character before the first key-value pair in every configuration block. This indicates the block is a member of a list. Therefore, it's acceptable for the keys `name`, `coins`, and `isAlive` to be repeated, even though they are the same indentation level, since they are actually all in their own separate blocks. However, the following example is *not* valid:
+
+
+```yml
+players:
+    - name: "Steank"
+      coins: 1000
+      isAlive: true
+
+    - name: "TachibanaYui"
+      coins: 1000
+      coins: 2000
+      isAlive: true
+
+    - name: "Typhoon_Alex"
+      coins: 1000
+      isAlive: false
+```
+
+The second entry in the list has the `coins` key twice, which is not allowed.
+
+Finally, YML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
+
+```yml
+name: "Steank" # The player's name
+coins: 1000 # How many coins they have
+isAlive: true # Whether or not they're alive
+```
