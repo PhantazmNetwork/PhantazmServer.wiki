@@ -93,6 +93,8 @@ The second entry in the list has the `coins` key twice, which is not allowed.
 Finally, YML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
 
 ```yml
+# This configuration file defines how many coins Steank has!
+# This is an example to indicate how to use YML, and isn't possible to use for an actual Zombies map.
 name: "Steank" # The player's name
 coins: 1000 # How many coins they have
 isAlive: true # Whether or not they're alive
