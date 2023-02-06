@@ -20,3 +20,33 @@ listOfObjects:
       value: 11
 ```
 
+The core concept of YML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. For example:
+
+```yml
+isInstaKill: true
+```
+
+Here, the key (name) `isInstaKill` is associated with the value `true`. One rule to keep in mind: you *can't* have two identical keys in the same indentation level, like below:
+
+```yml
+isInstaKill: true
+isInstaKill: false
+```
+
+Lists of values are defined using square brackets `[` and `]`. 
+
+```yml
+playersInGame: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
+```
+
+Keys can point to additional blocks of configuration. This is used to categorize and organize related groups of values. For example:
+
+```yml
+powerupStates:
+    instaKill: true
+    doubleGold: true
+    extraHealth: false
+
+livingPlayers: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
+```
+
