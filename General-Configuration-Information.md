@@ -156,3 +156,22 @@ Throughout this tutorial, text has been shown both *with* and *without* quotes `
 name: 123456 # Interpreted as the number 123456! This can cause issues
 ```
 
+To fix this, put the value in quotes:
+
+```yml
+name: "123456" # This will be read as text, not a number, so we're good
+```
+
+Of course, if you're defining something like the amount of ammo a gun has, you will *want* your values to be interpreted as numbers, and so you should leave the quotes off. 
+
+In addition to numbers, there are other problematic values to watch out for when writing text. These include: 
+
+* `true`, `false`, `yes`, and `no`
+* Text containing special values at the start of the text, like `@`, `:`, and many others not listed here
+* Text containing `"` or `'`
+
+As you can see, there's a lot of caveats to consider. However, a simple solution is to just quote all text using *single quotes*, like this:
+
+```yml
+text: 'This is a quoted string! It can contain special characters, "even quotation marks". Want to include a single quote? Just write two of them together, like this: '', and YAML will interpret it correctly.'
+```
