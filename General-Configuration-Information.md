@@ -182,7 +182,7 @@ text: 'This is a quoted string! It can contain special characters, "even quotati
 
 If you want the text to contain a single quote, just type two of them together: `''`. Each pair of quotes inside of some text will be read as only one that is part of the string.
 
-### Summary
+## Summary
 
 * Configuration files consist of key-value pairs.
 * Key-value pairs consist of a name and a value. 
