@@ -102,11 +102,11 @@ isAlive: true # Whether or not they're alive
 
 This concludes the basic knowledge you'll need to understand how YML files are structured. However, you should know that the format features some more advanced concepts that won't be covered here. It also has some pitfalls, which the next section will show you how to mitigate.
 
-### YAML Pitfalls
+## YAML Pitfalls
 
 Most of the "issues" with YAML center around two concepts: indentation, and how text values are handled. We'll cover each of them in turn, and demonstrate how to avoid running into problems when designing configuration.
 
-#### Indentation
+### Indentation
 
 Most YAML documents, except for the most simple, will make some use of nested configuration blocks, like below:
 
@@ -147,3 +147,12 @@ players:
 ```
 
 When defining these, include 4 spaces before the `-` symbol, then a single additional space, then the key-value pair. Subsequent key-value pairs in the same block should be aligned with the first. 
+
+### Handling of text values
+
+Throughout this tutorial, text has been shown both *with* and *without* quotes `"` or `'`. This is arbitrary. in YAML, you can define text either way. However, there are certain problems that can occur if you do not quote text. For one, if your text consists of entirely numerical digits, the computer will assume you mean to define a *number* rather than some text that happens to contain a number. 
+
+```yml
+name: 123456 # Interpreted as the number 123456! This can cause issues
+```
+
