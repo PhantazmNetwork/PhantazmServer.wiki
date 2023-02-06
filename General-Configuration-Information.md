@@ -22,7 +22,7 @@ listOfObjects:
       value: 11
 ```
 
-The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. 
+The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (types of values include text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. 
 
 The key is separated from the value by a colon `:` character. For example:
 
@@ -39,10 +39,14 @@ isInstaKill: false
 
 Your keys also shouldn't contain spaces. By convention, keep the first letter of the key lowercase, with the first letter of each subsequent word uppercase. 
 
-Lists of values are defined using square brackets `[` and `]`. 
+Lists of values can be defined using square brackets `[` and `]` and separated by commas `,`, or on separate lines by adding the `-` character before the value.
 
 ```yml
 playersInGame: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
+playersInGameOnSeparateLines:
+    - "Steank"
+    - "TachibanaYui"
+    - "Typhoon_Alex"
 ```
 
 Keys can point to additional blocks of configuration. This is used to categorize and organize related groups of values. For example:
@@ -75,7 +79,6 @@ players:
 
 Note the presence of a `-` character before the first key-value pair in every configuration block. This indicates the block is a member of a list. Therefore, it's acceptable for the keys `name`, `coins`, and `isAlive` to be repeated, even though they are the same indentation level, since they are actually all in their own separate blocks. However, the following example is *not* valid:
 
-
 ```yml
 players:
     - name: "Steank"
@@ -93,6 +96,89 @@ players:
 ```
 
 The second entry in the list has the `coins` key twice, which is not allowed.
+
+Now that you understand the basic grammar, it is important to understand the concept of values having *types*. What type you want your value to be will dictate how you define it. For example, if you are trying to define a numeric value, you must *not* add quotation marks or other extraneous characters. Each type, and how to define them, are listed below.
+
+<table>
+  <tr>
+    <th>Type</th>
+    <th>Examples</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>Text</td>
+    <td> 
+
+```yml
+name: 'this is some text'
+otherText: this is some unquoted text
+otherOtherText: "this is some double-quoted text"
+```
+
+</td>
+    <td>
+
+You don't need to quote text with `'`, you can use `"` or nothing at all instead, but due to reasons that will be explained later, you should use `'` for every string unless you know what you're doing. This data type is sometimes referred to as a *string*.</td>
+  </tr>
+  <tr>
+    <td>Number</td>
+    <td>
+
+```yml
+value: 10
+decimalValue: 1.5
+```
+
+</td>
+    <td>Numbers must be unquoted.</td>
+  </tr>
+  <tr>
+    <td>Boolean</td>
+    <td>
+
+```yml
+value: true
+otherValue: false
+```
+
+</td>
+<td>Boolean values are simply binary "yes" or "no" conditions. They must be un-quoted in order to interpret correctly.</td>
+  </tr>
+  <tr>
+    <td>List</td>
+    <td>
+
+```yml
+values: [ 10, 'some text' ]
+otherValues:
+    - 10
+    - 'some text'
+```
+
+</td>
+    <td>
+
+Lists can either be defined using `[` and `]`, and separating entries with `,`, or they can be defined with each entry on a separate line starting with `-`.</td>
+  </tr>
+  <tr>
+    <td>Blocks</td>
+    <td>
+
+```yml
+values: 
+    isOnFire: true
+    height: 2
+    width: 1
+```
+
+</td>
+<td>
+
+Blocks must be indented by exactly 4 spaces, and each key-value pair of the indented block must be at the same indentation level as the others. Blocks are sometimes referred to as *maps*, and are said to be "nested", which references how they are indented inside some other area in the configuration file.
+
+</td>
+  </tr>
+</table>
 
 Finally, YAML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
 
@@ -187,4 +273,13 @@ If you want the text to contain a single quote, just type two of them together: 
 * Configuration files consist of key-value pairs.
 * Key-value pairs consist of a name and a value. 
 * Keys start with lowercase values, shouldn't contain spaces, and are separated from the value using a `:`
-* Values can be 
+* Values can be one of several different types: 
+  * Text (strings),
+  * Numbers
+  * Booleans (true or false)
+  * Lists
+  * Blocks (maps)
+* Indentation must be kept consistent to avoid issues.
+  * Use 4 spaces for each level of indentation
+  * When indenting lists of blocks, keep the key-value pairs of the block aligned with each other
+* Text should generally be single-quoted, 'like this', unless you know what you're doing.
