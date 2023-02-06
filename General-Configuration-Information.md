@@ -345,7 +345,7 @@ However, if the activating player did *not* have the right UUID, nothing would h
 
 ## Element paths
 
-The previous example showed a lot of linked elements. One element may link to another by using a specially-formatted path string. Path strings are like filesystem paths, but for configuration files. A path consists of various *names*, separated by a forward slash `/`. Each name can refer to a key, *or* it can be a special command. There are two recognized commands: `.` and `..`. Both are used to make a path relative to the element it is a part of.
+The previous example showed a lot of linked elements. One element may link to another by using a specially-formatted path string. Path strings are like filesystem paths, but for configuration files. A path consists of various *names*, separated by a forward slash `/`. Each name can refer to a key, an index of a list, *or* it can be a special command. There are two recognized commands: `.` and `..`. Both are used to make a path relative to the element it is a part of.
 
 ### Relative vs Absolute Paths
 
@@ -397,4 +397,10 @@ outer:
             # ...
 ```
 
-Firstly, the path starts with `..`, so it means we're evaluating a path relative to the element in which it is defined. `..` means "check for the next path key an indentation level below the current element". With that in mind, we check for a key named `parent`. The indentation level of our current element is 2, so we want to check for keys at indentation level 1. There are two `someNestedElement` and `parent`. Parent exists, so we move on to `delegate`, searching inside `parent`, and we've found our element. 
+Firstly, the path starts with `..`, so it means we're evaluating a path relative to the element in which it is defined. `..` means "check for the next path key an indentation level below the current element". With that in mind, we check for a key named `parent`. The indentation level of our current element is 2, so we want to check for `parent` at indentation level 1. It exists, so we move on to `delegate`, now searching inside `parent`, and we've found our element. 
+
+Note: When using a path to refer to an index of a list, the *first* element of the list can be accessed with the name `0`, the second `1`, and so on.
+
+### Justification
+ 
+Paths are useful because they allow you to structure and organize your configuration files however you want. It also reduces potential duplication: you may want to have two different elements link to the same element. Since this "structure" is defined in configuration, not Phantazm's code, it can be changed more easily, on a per-file basis, without the risk of breaking other files.
