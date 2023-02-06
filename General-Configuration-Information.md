@@ -2,12 +2,12 @@
 
 In Phantazm, many gameplay aspects are *configurable*, that is, they are defined by a set of human-readable configuration files. This approach is preferable to baking such details into the code, as it becomes possible for anyone with access to the files to adjust values easily, without needing specialized skills.
 
-## Basic YML
+## Basic YAML
 
-Configuration files can exist in a number of different formats. The format used for most Phantazm configuration is called YML. It looks something like this:
+Configuration files can exist in a number of different formats. The format used for most Phantazm configuration is called YAML, which is a recursive acronym meaning "YAML Ain't Markup Language". YAML files end in either `.yml` or `.yaml`.
 
 ```yml
-lineOfText: "This is a line of text in YML"
+lineOfText: "This is a line of text in YAML"
 lineOfText2: You can write text without quoting it, unless you use certain special characters!
 listOfValues: [ this is the first value, this is the second value ]
 number: 100
@@ -22,7 +22,7 @@ listOfObjects:
       value: 11
 ```
 
-The core concept of YML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. For example:
+The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. For example:
 
 ```yml
 isInstaKill: true
@@ -90,7 +90,7 @@ players:
 
 The second entry in the list has the `coins` key twice, which is not allowed.
 
-Finally, YML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
+Finally, YAML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
 
 ```yml
 # This configuration file defines how many coins Steank has!
@@ -99,3 +99,8 @@ name: "Steank" # The player's name
 coins: 1000 # How many coins they have
 isAlive: true # Whether or not they're alive
 ```
+
+This concludes the basic knowledge you'll need to understand how YML files are structured. However, you should know that the format features some more advanced concepts that won't be covered here. It also has some pitfalls, which the next section will show you how to mitigate.
+
+### YAML Pitfalls
+
