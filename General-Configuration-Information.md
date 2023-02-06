@@ -283,3 +283,42 @@ If you want the text to contain a single quote, just type two of them together: 
   * Use 4 spaces for each level of indentation
   * When indenting lists of blocks, keep the key-value pairs of the block aligned with each other
 * Text should generally be single-quoted, 'like this', unless you know what you're doing.
+
+# Element
+
+Element is the name of the custom library Phantazm uses for defining certain types of complex behaviors in configuration files, so that they can be easily edited and modified without having to dig into the code. *Elements*, or *element objects*, refer to individual configuration blocks that define a particular aspect of gameplay. 
+
+For example, here is an example of an actual element block used as part of powerup configuration:
+
+```yml
+type: zombies.powerup.action.modify_windows
+radius: 10
+shouldBreak: true
+```
+
+Let's break down how this is structured. *All* element objects contain a key named `type`. `type` is a string that defines what element you're trying to use. You can't use any string you want; they are defined in the code, and each does a different thing. For example, `zombies.powerup.action.modify_windows` breaks or repairs windows in a given radius (measured from the powerup). 
+
+After the type key comes the configuration of the element. Here is where you choose parameters that influence how the element behaves. In this case, you can choose to either break or repair windows, and specify a radius inside which this effect will take place.
+
+However, not all elements are as simple as this. If they were, the configuration system wouldn't be very powerful! Certain element types allow you to define complex behavior by linking to other elements using *paths*. Here's another actual example, this time from shop configuration:
+
+```yml
+type: zombies.map.shop.predicate.interacting
+delegatePath: ./delegate
+interactorPaths: [ ./firstInteractor, ./secondInteractor ]
+
+delegate: 
+    type: zombies.map.shop.predicate.uuid
+    uuids: [ '6458e77a-f565-4374-9de7-c2a20be572f3' ]
+    blacklist: false
+
+firstInteractor:
+    type: zombies.map.shop.interactor.messaging
+    messages: [ 'You're Steank, and you activated this shop.' ]
+    broadcast: false
+
+secondInteractor:
+    type: zombies.map.shop.interactor.messaging
+    messages: [ 'Steank activated a completely useless shop.' ]
+    broadcast: true
+```
