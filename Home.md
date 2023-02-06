@@ -6,3 +6,5 @@ You may find guides here that show how to configure Zombies maps, equipment, and
 * Looking to build or develop for a network based on our code
 
 All of our code is AGPL licensed, so you are allowed to fork our server, modify it, and even run it on your own, provided that you also make any changes open-source under the same license. 
+
+If you're just getting started, it's recommended to start by reading [[the general configuration information page|General Configuration Info]]
