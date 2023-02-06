@@ -167,11 +167,13 @@ Of course, if you're defining something like the amount of ammo a gun has, you w
 In addition to numbers, there are other problematic values to watch out for when writing text. These include: 
 
 * `true`, `false`, `yes`, and `no`
-* Text containing special values at the start of the text, like `@`, `:`, and many others not listed here
+* Text containing special values at the start of the text, like `@`, `:`, and **many** others not listed here
 * Text containing `"` or `'`
 
 As you can see, there's a lot of caveats to consider. However, a simple solution is to just quote all text using *single quotes*, like this:
 
 ```yml
-text: 'This is a quoted string! It can contain special characters, "even quotation marks". Want to include a single quote? Just write two of them together, like this: '', and YAML will interpret it correctly.'
+text: 'This is a quoted string! It can contain special characters, "even quotation marks"'
 ```
+
+If you want the text to contain a single quote, just type two of them together: `''`. Each pair of quotes inside of some text will be read as only one that is part of the string.
