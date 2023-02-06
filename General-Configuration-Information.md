@@ -2,7 +2,7 @@
 
 In Phantazm, many gameplay aspects are *configurable*, that is, they are defined by a set of human-readable configuration files. This approach is preferable to baking such details into the code, as it becomes possible for anyone with access to the files to adjust values easily, without needing specialized skills.
 
-## Basic YAML
+# Basic YAML
 
 Configuration files can exist in a number of different formats. The format used for most Phantazm configuration is called YAML, which is a recursive acronym meaning "YAML Ain't Markup Language". YAML files end in either `.yml` or `.yaml`.
 
