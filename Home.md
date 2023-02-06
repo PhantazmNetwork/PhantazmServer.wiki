@@ -11,4 +11,5 @@ If you're just getting started, it's recommended to read [[the general configura
 
 # Links
 
-* [[Shop Configuration|Shop Configuration Information]]
+* [[Shop Configuration|Shop Configuration]]
+* [[Equipment Configuration|Equipment Configuration]]
