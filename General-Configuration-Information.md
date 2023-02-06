@@ -300,7 +300,7 @@ shouldBreak: true
 
 Let's break down how this is structured. *All* element objects contain a key named `type`. `type` is a string that defines what element you're trying to use. You can't use any string you want; they are defined in the code, and each does a different thing. For example, `zombies.powerup.action.modify_windows` breaks or repairs windows in a given radius (measured from the powerup). 
 
-After the type key comes the configuration of the element. Here is where you choose parameters that influence how the element behaves. In this case, you can choose to either break or repair windows, and specify a radius inside which this effect will take place.
+After the type key comes the configuration of the element, known as its *fields*. Here is where you choose parameters that influence how the element behaves. In this case, you can choose to either break or repair windows, and specify a radius inside which this effect will take place.
 
 However, not all elements are as simple as this. If they were, the configuration system wouldn't be very powerful! Certain element types allow you to define complex behavior by linking to other elements using *paths*. 
 
@@ -404,3 +404,15 @@ Note: When using a path to refer to an index of a list, the *first* element of t
 ### Justification
  
 Paths are useful because they allow you to structure and organize your configuration files however you want. It also reduces potential duplication: you may want to have two different elements link to the same element. Since this "structure" is defined in configuration, not Phantazm's code, it can be changed more easily, on a per-file basis, without the risk of breaking other files.
+
+## Summary
+
+* "Elements" are blocks of configuration that define specific behaviors
+  * All elements have a `type` field, which defines what they do
+  * Their behavior can be further customized by modifying their fields
+* Elements can link to other elements using paths.
+  * Path can be either relative or absolute
+  * Absolute paths start at the lowest indentation level (0 indentation)
+  * Relative paths starting with only `.` are evaluated from the indentation level of the element they are contained in 
+  * Relative paths starting with `..` are evaluated from one indentation level lower than the element they are contained in
+* Documentation for all of the element types, as well as what they do, can be found in their appropriate wiki pages
