@@ -288,7 +288,9 @@ If you want the text to contain a single quote, just type two of them together: 
 
 Element is the name of the custom library Phantazm uses for defining certain types of complex behaviors in configuration files, so that they can be easily edited and modified without having to dig into the code. *Elements*, or *element objects*, refer to individual configuration blocks that define a particular aspect of gameplay. 
 
-For example, here is an example of an actual element block used as part of powerup configuration:
+## Simple element configuration
+
+Here is an example of an actual element block used as part of powerup configuration:
 
 ```yml
 type: zombies.powerup.action.modify_windows
@@ -300,7 +302,11 @@ Let's break down how this is structured. *All* element objects contain a key nam
 
 After the type key comes the configuration of the element. Here is where you choose parameters that influence how the element behaves. In this case, you can choose to either break or repair windows, and specify a radius inside which this effect will take place.
 
-However, not all elements are as simple as this. If they were, the configuration system wouldn't be very powerful! Certain element types allow you to define complex behavior by linking to other elements using *paths*. Here's another actual example, this time from shop configuration:
+However, not all elements are as simple as this. If they were, the configuration system wouldn't be very powerful! Certain element types allow you to define complex behavior by linking to other elements using *paths*. 
+
+## Complex element configuration
+
+Here's another actual example, this time from shop configuration:
 
 ```yml
 type: zombies.map.shop.predicate.interacting
@@ -322,3 +328,18 @@ secondInteractor:
     messages: [ 'Steank activated a completely useless shop.' ]
     broadcast: true
 ```
+
+First, a bit of clarification. The element `zombies.map.shop.predicate.interacting` is a *shop predicate*. What shop predicates are is explained in detail in the shop configuration page. However, simply put, they are conditions that are checked in order to determine if a player attempting to activate a shop should be able to do so. `zombies.map.shop.predicate.interacting` is a special kind of predicate that checks *another* predicate, and, if the delegate passes its check, activates an *interactor*. Shop interactors are elements that perform an action, which can be anything from giving the player equipment, taking coins from them, or broadcasting a message in chat.
+
+Now let's break down what the above example actually does. We have the element `zombies.map.shop.predicate.interacting`, which delegates to an element of type `zombies.map.shop.predicate.uuid`, which is also a shop predicate. This one checks the UUID of the activating player against a list of configurable UUIDS, which can function as either a whitelist or a blacklist. This one has `blacklist: false`, so it acts as a whitelist, meaning it will only succeed if activated by a player with the UUID `6458e77a-f565-4374-9de7-c2a20be572f3`. 
+
+Let's assume the activating player has the right UUID, so the predicate does pass. Then, the element `zombies.map.shop.predicate.interacting` moves on to activate the *interactors*. There are two of them defined: `firstInteractor` and `secondInteractor`. They are activated in the order in which they appear in the configuration file.
+
+`firstInteractor` is a shop interactor of type `zombies.map.shop.interactor.messaging`, which sends a message in chat. It has `broadcast: false`, meaning it only sends a message to the activating player. 
+
+`secondInteractor` is another shop interactor, also of type `zombies.map.shop.interactor.messaging`. It sends a *different* message, and has `broadcast: true`, meaning it sends the message to all players in the game. 
+
+So, assuming the activating player has the right UUID, they will receive the message `You're Steank, and you activated this shop.` in chat, and everyone in the game will receive the message `Steank activated a completely useless shop.`. 
+
+However, if the activating player did *not* have the right UUID, nothing would happen, because that is how `zombies.map.shop.predicate.interacting` works -- it only calls its interactors if its linked predicate succeeds.
+
