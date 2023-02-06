@@ -22,7 +22,9 @@ listOfObjects:
       value: 11
 ```
 
-The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. For example:
+The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (a bit of text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. 
+
+The key is separated from the value by a colon `:` character. For example:
 
 ```yml
 isInstaKill: true
@@ -34,6 +36,8 @@ Here, the key (name) `isInstaKill` is associated with the value `true`. One rule
 isInstaKill: true
 isInstaKill: false
 ```
+
+Your keys also shouldn't contain spaces. By convention, keep the first letter of the key lowercase, with the first letter of each subsequent word uppercase. 
 
 Lists of values are defined using square brackets `[` and `]`. 
 
@@ -177,3 +181,10 @@ text: 'This is a quoted string! It can contain special characters, "even quotati
 ```
 
 If you want the text to contain a single quote, just type two of them together: `''`. Each pair of quotes inside of some text will be read as only one that is part of the string.
+
+### Summary
+
+* Configuration files consist of key-value pairs.
+* Key-value pairs consist of a name and a value. 
+* Keys start with lowercase values, shouldn't contain spaces, and are separated from the value using a `:`
+* Values can be 
