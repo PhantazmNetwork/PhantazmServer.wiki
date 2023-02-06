@@ -343,3 +343,58 @@ So, assuming the activating player has the right UUID, they will receive the mes
 
 However, if the activating player did *not* have the right UUID, nothing would happen, because that is how `zombies.map.shop.predicate.interacting` works -- it only calls its interactors if its linked predicate succeeds.
 
+## Element paths
+
+The previous example showed a lot of linked elements. One element may link to another by using a specially-formatted path string. Path strings are like filesystem paths, but for configuration files. A path consists of various *names*, separated by a forward slash `/`. Each name can refer to a key, *or* it can be a special command. There are two recognized commands: `.` and `..`. Both are used to make a path relative to the element it is a part of.
+
+### Relative vs Absolute Paths
+
+Paths can be either relative or absolute. A path is relative if it starts with a `.` or `..`. A path is absolute if it starts with any other character. 
+
+Absolute paths start at the root of the configuration. This is *usually* the top level of the file the element is contained in:
+
+```yml
+someNestedElement:
+    type: zombies.map.shop.predicate.interacting
+    delegatePath: /parent/delegate
+    interactorPaths: [ ]
+
+parent:
+    delegate: 
+        # ...
+```
+
+`delegatePath` starts with a `/`, so it looks for a key named `parent` at the root of the configuration. In the case of shops, this is the outermost indentation level of the file.
+
+`parent` exists, so it then looks for a key named `delegate` inside `parent`. Such a key exists, and there is are no more path names to check, so we've located our linked element.
+
+Now, a simple relative path:
+
+```yml
+someNestedElement:
+    type: zombies.map.shop.predicate.interacting
+    delegatePath: ./parent/delegate
+    interactorPaths: [ ]
+
+    parent:
+        delegate: 
+            # ...
+```
+
+This time, `delegatePath` starts with a `.`. This command essentially means "check for the next path key in the same indentation level as the current element". So, with that in mind, we check for a key named `parent` at the same indentation level as our element. As you can see, such a key exists, so we move on as usual, checking for a key named `delegate` inside `parent`. There is one, so we successfully located our linked element.
+
+Finally, the other kind of relative path:
+
+```yml
+outer:
+    someNestedElement:
+        type: zombies.map.shop.predicate.interacting
+        delegatePath: ../parent/delegate
+        interactorPaths: [ ]
+
+    parent:
+        delegate: 
+            # ...
+```
+
+Firstly, the path starts with `..`, so it means we're evaluating a path relative to the element in which it is defined. `..` means "check for the next path key an indentation level below the current element". With that in mind, we check for a key named `parent`. The indentation level of our current element is 2, so we want to check for keys at indentation level 1. There are two `someNestedElement` and `parent`. Parent exists, so we move on to `delegate`, searching inside `parent`, and we've found our element. 
