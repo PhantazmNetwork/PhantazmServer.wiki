@@ -104,3 +104,46 @@ This concludes the basic knowledge you'll need to understand how YML files are s
 
 ### YAML Pitfalls
 
+Most of the "issues" with YAML center around two concepts: indentation, and how text values are handled. We'll cover each of them in turn, and demonstrate how to avoid running into problems when designing configuration.
+
+#### Indentation
+
+Most YAML documents, except for the most simple, will make some use of nested configuration blocks, like below:
+
+```yml
+equipmentName: pistol
+stats: # Stats defines a nested configuration block
+    reloadTime: 10
+    maxAmmo: 50
+    maxClip: 16
+```
+
+When working with these, is it *extremely important* to keep the indentation consistent. Take the below example:
+
+```yml
+equipmentName: pistol
+stats: # Stats defines a nested configuration block
+    reloadTime: 10
+    maxAmmo: 50
+   maxClip: 16 # maxClip is less indented than its neighbors, so this file won't work!
+```
+
+Indented key-value pairs should have exactly 4 spaces before them, per each level of indentation needed. However, there is one exception to this, when lists of blocks are involved:
+
+```yml
+players:
+    - name: "Steank" 
+      coins: 1000
+      isAlive: true
+
+    - name: "TachibanaYui"
+      coins: 1000
+      coins: 2000
+      isAlive: true
+
+    - name: "Typhoon_Alex"
+      coins: 1000
+      isAlive: false
+```
+
+When defining these, include 4 spaces before the `-` symbol, then a single additional space, then the key-value pair. Subsequent key-value pairs in the same block should be aligned with the first. 
