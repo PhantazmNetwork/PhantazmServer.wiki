@@ -403,6 +403,10 @@ Firstly, the path starts with `..`, so it means we're evaluating a path relative
 
 Note: When using a path to refer to an index of a list, the *first* element of the list can be accessed with the name `0`, the second `1`, and so on.
 
+### Warning Regarding Absolute Paths
+
+In general, when configuring, you should **avoid** using absolute paths. Recall that it was said the root of the configuration is *usually* the lowest indentation level in the current file. However, this is not necessarily the case. Future changes to the codebase might bulk-load elements from an entire directory tree, in which case an absolute path would point somewhere completely different, but relative paths would work unchanged. However, such a change would also allow one to reference elements in completely different files, for enhanced organization. 
+
 ### Justification
  
 Paths are useful because they allow you to structure and organize your configuration files however you want. It also reduces potential duplication: you may want to have two different elements link to the same element. Since this "structure" is defined in configuration, not Phantazm's code, it can be changed more easily, on a per-file basis, without the risk of breaking other files.
