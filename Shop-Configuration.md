@@ -49,6 +49,8 @@ Here are some some standard modifiers that are built into the code:
 
 It is recommended, though not strictly required, to begin custom modifier names with either `coin_gain` or `coin_spend`, if the player is meant to gain or lose coins, respectively. This is so that modifiers registered to either name may apply globally, as intended. However, if you do not wish for these "global" coin modifiers to apply to your shop, you can start the modifier name with something else.
 
+If you don't want any modifiers to apply, use the modifier `none`. You should also avoid adding any modifiers to `none`, either directly or through inheritance, like `none.something`. 
+
 ## Shop data model
 
 Shops are composed of three kinds of conceptual building blocks: *displays, interactors, and predicates*. These components interact to define the shop's behavior. 
