@@ -6,7 +6,7 @@ On the Minestom server, shop configuration data is stored in `./zombies/maps/[ma
 Each individual shop configuration file is laid out like this example:
 
 ```yml
-type: name
+id: name
 triggerLocation: {x: 0, y: 0, z: 0} 
 predicateEvaluation: ALL_TRUE
 data: {}
