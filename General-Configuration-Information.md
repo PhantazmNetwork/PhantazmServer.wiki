@@ -286,7 +286,9 @@ If you want the text to contain a single quote, just type two of them together: 
 
 # Element
 
-Element is the name of the custom library Phantazm uses for defining certain types of complex behaviors in configuration files, so that they can be easily edited and modified without having to dig into the code. *Elements*, or *element objects*, refer to individual configuration blocks that define a particular aspect of gameplay. 
+Element is the name of a bespoke software library Phantazm uses for defining certain types of complex behaviors in configuration files, so that they can be easily edited and modified without having to dig into the code. *Elements*, or *element objects*, refer to individual configuration blocks that define a particular aspect of gameplay. 
+
+Element is still in an early stage of development. This document will be updated as necessary to include any changes that impact configuration.
 
 ## Simple element configuration
 
