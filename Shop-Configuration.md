@@ -473,5 +473,30 @@ action: SET
 ```yml
 type: zombies.map.shop.interactor.open_gui
 title: <red>This is a title!
-inventoryType: 
+inventoryType: CHEST_3_ROW
+guiItems: [ ./exampleItem ]
+dynamic: false
+
+exampleItem:
+    type: zombies.map.shop.gui.click_handler.interacting
+    clickType: LEFT_CLICK
+    blacklist: false
+    updatingItem: ./item
+    clickInteractor: ./interactor
+
+    item:
+        type: zombies.updating_item.static
+        item: '{id:"stone",Count:1}'
+
+    interactor:
+        type: zombies.map.shop.interactor.messaging
+        messages: [ '<red>You clicked on the stone block!' ] 
 ```
+
+**Description**: This interactor opens up an inventory-based GUI for the interacting player. It can be used as the basis to design a typical Zombies team machine.
+
+The `title` parameter specifies the title of the inventory, which is displayed in the upper-left corner. 
+
+The `inventoryType` parameter specifies what kind of inventory is opened. 
+
+`guiItems` is a list of paths to 
