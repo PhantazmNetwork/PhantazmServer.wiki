@@ -493,10 +493,12 @@ exampleItem:
         messages: [ '<red>You clicked on the stone block!' ] 
 ```
 
-**Description**: This interactor opens up an inventory-based GUI for the interacting player. It can be used as the basis to design a typical Zombies team machine.
+**Description**: This interactor opens up an inventory-based GUI for the interacting player. It can be used as the basis to design a typical Zombies team machine. The above example uses a few additional elements `zombies.updating_item.static` and `zombies.map.shop.interactor.messaging`, which you can read about below.
 
 The `title` parameter specifies the title of the inventory, which is displayed in the upper-left corner. 
 
 The `inventoryType` parameter specifies what kind of inventory is opened. 
 
-`guiItems` is a list of paths to 
+`guiItems` is a list of paths to the (interaction-capable?) items present in the user interface.
+
+`dynamic` specifies whether or not the shop should support animated items. It should be set to `false` if there are no animated items in use, for performance reasons.
