@@ -422,3 +422,4 @@ Paths are useful because they allow you to structure and organize your configura
   * Relative paths starting with only `.` are evaluated from the indentation level of the element they are contained in 
   * Relative paths starting with `..` are evaluated from one indentation level lower than the element they are contained in
 * Documentation for all of the element types, as well as what they do, can be found in their appropriate wiki pages
+* Avoid using absolute paths
