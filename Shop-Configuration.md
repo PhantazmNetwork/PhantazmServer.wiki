@@ -423,8 +423,8 @@ broadcast: false
 **Example**: 
 ```yml
 type: zombies.map.shop.interactor.player_flagging
-flag: 
-broadcast: false
+flag: zombies.map.flag.insta_kill
+action: SET
 ```
 
-**Description**: 
+**Description**: This interactor is used to set, clear, or toggle a specific flag on the player who activates this shop. 
