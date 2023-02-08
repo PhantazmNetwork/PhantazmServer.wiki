@@ -77,6 +77,43 @@ This data type specifies how to modify a specific flag. It may be one of three v
 
 `SET` causes the flag to be set, and unchanged if it is already set. `CLEAR` causes the flag to be cleared, and unchanged if it is already cleared. `TOGGLE` clears the flag if it is set, and sets the flag if it is unset.
 
+### Component
+
+Components are specially-formatted strings that can contain style information, including colors and text decorators. They might look like this:
+
+`<red>This is a message that will be colored red in chat!`
+
+Components are formatted according to the [MiniMessage rules](https://docs.adventure.kyori.net/minimessage/format.html#minimessage-format). To design stylized text more easily, use the [Web UI](https://webui.adventure.kyori.net/).
+
+### Inventory Type
+
+Inventory type is used in inventory-based user interfaces to specify what kind of inventory is opened. There are a set number of inventory types that are usable by Minecraft clients. They are listed below:
+
+* `CHEST_1_ROW`
+* `CHEST_2_ROW`
+* `CHEST_3_ROW`
+* `CHEST_4_ROW`
+* `CHEST_5_ROW`
+* `CHEST_6_ROW`
+* `WINDOW_3X3`
+* `ANVIL`
+* `BEACON`
+* `BLAST_FURNACE`
+* `BREWING_STAND`
+* `CRAFTING`
+* `ENCHANTMENT`
+* `FURNACE`
+* `GRINDSTONE`
+* `HOPPER`
+* `LECTERN`
+* `LOOM`
+* `MERCHANT`
+* `SHULKER_BOX`
+* `SMITHING`
+* `SMOKER`
+* `CARTOGRAPHY`
+* `STONE_CUTTER`
+
 ### Transaction modifiers
 Transaction modifiers are themselves keys, like `coin_spend.shop`. Shops that give or take a certain amount of gold may have that amount modified somehow through external sources. For example, imagine a powerup that halves the cost of purchasing shops. Such a powerup would add a modifier to `coin_spend.shop`, which would reduce the cost required to purchase by 50%. There may be more than one modifier applied to a given modifier key, in which case, all of them are applied cumulatively. 
 
@@ -428,3 +465,13 @@ action: SET
 ```
 
 **Description**: This interactor is used to set, clear, or toggle a specific flag on the player who activates this shop. 
+
+### OpenGuiInteractor
+**Name**: `zombies.map.shop.interactor.open_gui`\
+**Fields**: `title` (component), `inventoryType` (inventory type), `guiItems` (string list), `dynamic` (boolean)
+**Example**:
+```yml
+type: zombies.map.shop.interactor.open_gui
+title: <red>This is a title!
+inventoryType: 
+```
