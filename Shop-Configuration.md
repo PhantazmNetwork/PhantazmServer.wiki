@@ -30,6 +30,53 @@ Keys only permit the characters `a-z` (lowercase only), a single `:` (to separat
 ### Vectors
 Vectors are simple data types consisting of three numbers. `{x: 0, y: 0, z: 0}` references the *block coordinate* (0, 0, 0). Vectors can sometimes be decimals. Vectors that aren't decimals are referred to as block coordinates, and vectors that can be decimals are referred to as world coordinates. `{x: 0.69, y: 1.5, z: 420.69}` is an example of a world coordinate.
 
+### Sounds
+Sounds define a playable sound in Minecraft. Sounds include a type, source, volume, and pitch. They may be defined like this:
+
+```yml
+name: minecraft:entity.iron_golem.hurt
+source: MASTER
+volume: 1.0
+pitch: 2.0
+```
+
+`source` may be any one of the following values:
+
+* `MASTER`
+* `MUSIC`
+* `RECORD`
+* `WEATHER`
+* `BLOCK`
+* `HOSTILE`
+* `NEUTRAL`
+* `PLAYER`
+* `AMBIENT`
+* `VOICE`
+
+A sound's source determines which volume control it may be modified by.
+
+`volume` is a number ranging from 0 to 2147483647, inclusive. It specifies the radius in which the sound may be heard. 
+
+`pitch` is a number ranging from -1 to 1, inclusive. 
+
+### Flags
+
+Flags are named states that may be cleared (absent) or set (present). Flags may be set on specific players, or they may apply map-wide. Some flags have specific meaning in-game:
+
+* `zombies.map.flag.insta_kill` causes all hits to instantly kill zombies, unless they are configured to resist instakill.
+
+Flags are treated as keys. 
+
+### Flag Action
+
+This data type specifies how to modify a specific flag. It may be one of three values:
+
+* `SET`
+* `CLEAR`
+* `TOGGLE`
+
+`SET` causes the flag to be set, and unchanged if it is already set. `CLEAR` causes the flag to be cleared, and unchanged if it is already cleared. `TOGGLE` clears the flag if it is set, and sets the flag if it is unset.
+
 ### Transaction modifiers
 Transaction modifiers are themselves keys, like `coin_spend.shop`. Shops that give or take a certain amount of gold may have that amount modified somehow through external sources. For example, imagine a powerup that halves the cost of purchasing shops. Such a powerup would add a modifier to `coin_spend.shop`, which would reduce the cost required to purchase by 50%. There may be more than one modifier applied to a given modifier key, in which case, all of them are applied cumulatively. 
 
@@ -349,3 +396,35 @@ someOtherPredicate1:
 ```
 
 **Description**: This predicate will only succeed if its dependent predicate fails, and vice-versa.
+
+## Interactors
+
+While predicates *test* some condition, interactors are responsible for performing actions. 
+
+### PlaySoundInteractor
+**Name**: `zombies.map.shop.interactor.play_sound`\
+**Fields**: `sound` (sound), `broadcast` (boolean)\
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.play_sound
+sound: 
+    name: minecraft:entity.arrow.hit_player
+    source: MASTER
+    volume: 1.0
+    pitch: 1.0
+broadcast: false
+```
+
+**Description**: This interactor plays a specific sound. If `broadcast` is false, the sound is played at the player's location. If true, it is played world-wide.
+
+### PlayerFlaggingInteractor
+**Name**: `zombies.map.shop.interactor.player_flagging`\
+**Fields**: `flag` (key), `action` (flag action)\
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.player_flagging
+flag: 
+broadcast: false
+```
+
+**Description**: 
