@@ -1,3 +1,9 @@
+# Introduction
+
+This page describes the valid element objects that may be used when configuring shops. It will be updated as new features become available. 
+
+Everything here assumes you have already read and understand the general configuration guide. If you haven't, you should go read that first.
+
 ## Directory Structure
 On the Minestom server, shop configuration data is stored in `./zombies/maps/[map-name]/shops`. In the client-side mod, it is stored in `./config/mapeditor/[map-name]/shops`.
 
