@@ -4,7 +4,7 @@ This page describes the valid element objects that may be used when configuring 
 
 Everything here assumes you have already read and understand the [general configuration guide](https://github.com/PhantazmNetwork/PhantazmServer/wiki/General-Configuration-Information). If you haven't, you should go read that first.
 
-## Directory Structure
+## Directory and File Structure
 On the Minestom server, shop configuration data is stored in `./zombies/maps/[map-name]/shops`. In the client-side mod, it is stored in `./config/mapeditor/[map-name]/shops`.
 
 As of right now, shop files can be named anything. However, it is recommended to end the filename with `.yml`, as that will ensure future compatibility with any code changes that might be made to the file loading system.
@@ -144,6 +144,9 @@ Here are some some standard modifiers that are built into the code:
 It is recommended, though not strictly required, to begin custom modifier names with either `coin_gain` or `coin_spend`, if the player is meant to gain or lose coins, respectively. This is so that modifiers registered to either name may apply globally, as intended. However, if you do not wish for these "global" coin modifiers to apply to your shop, you can start the modifier name with something else.
 
 If you don't want any modifiers to apply, use the modifier `none`. You should also avoid adding any modifiers to `none`, either directly or through inheritance, like `none.something`. 
+
+### Ticks
+When it is necessary to measure time, Phantazm uses ticks. A tick is defined as 1/20th of a second. The game, when running at normal speed, processes incremental logic at a rate of 20 ticks per second. This is in line with the standard vanilla Minecraft server.
 
 ## Shop data model
 
@@ -511,4 +514,61 @@ The `inventoryType` parameter specifies what kind of inventory is opened.
 
 `guiItems` is a list of paths to the (interaction-capable?) items present in the user interface.
 
-`dynamic` specifies whether or not the shop should support animated items. It should be set to `false` if there are no animated items in use, for performance reasons.
+`dynamic` specifies whether or not the shop should support animated items. It should be set to `false` if there are no animated items in use.
+
+### MessagingInteractor
+**Name**: `zombies.map.shop.interactor.messaging`\
+**Fields**: `messages` (component list), `broadcast` (boolean)\
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.messaging
+messages: 
+    - '<red>This is the first message, and is red'
+    - '<green>This is the second message, and is green'
+broadcast: false
+```
+
+**Description**: If `broadcast` is false, this interactor will send the messages specifically to the activating player. Otherwise, every player in the world will receive the messages. Each individual message is sent on a separate line.
+
+### MapFlaggingInteractor
+**Name**: `zombies.map.shop.interactor.map_flagging`\
+**Fields**: `flag` (key), `action` (flag action)\
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.map_flagging
+flag: zombies.map.flag.insta_kill
+action: SET
+```
+
+**Description**: Works the same as `zombies.map.shop.interactor.player_flagging`, but the flag is applied or cleared globally to or from the entire map, not just the activating player. 
+
+### DelayedInteractor
+**Name**: zombies.map.shop.interactor.delayed
+**Fields**: `targetPath` (string), `delayTicks` (integer), `resetOnInteract` (boolean
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.delayed
+targetPath: ./target
+delayTicks: 20
+resetOnInteract: false
+
+target: 
+    type: zombies.map.shop.interactor.messaging
+    messages: [ 'This message will be received by the activating player after a 1-second delay.' ]
+    broadcast: false
+```
+
+**Description**: This interactor activates another interactor after a set delay. If `resetOnInteract` is true, receiving another interaction during the delay period will cause the interactor to reset the cooldown; otherwise, the new interaction will be ignored. 
+
+### DeductCoinsInteractor
+
+**Name**: zombies.map.shop.interactor.deduct_coins
+**Fields**: `cost` (integer), `modifierType` (key)
+**Example**: 
+```yml
+type: zombies.map.shop.interactor.deduct_coins
+cost: 100
+modifierType: coin_spend
+```
+
+**Description**: This modifier will remove some coins from the activating player, after applying any present modifiers added to the given `modifierType`. If `cost` is negative, coins will be added instead.
