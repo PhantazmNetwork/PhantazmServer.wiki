@@ -6,13 +6,13 @@ On the Minestom server, shop configuration data is stored in `./zombies/maps/[ma
 Each individual shop configuration file is laid out like this example:
 
 ```yml
-id: name
+type: name
 triggerLocation: {x: 0, y: 0, z: 0} 
 predicateEvaluation: ALL_TRUE
 data: {}
 ```
 
-The `id` field must be a *unique* `Key` representing this shop. 
+The `type` field must be a *unique* `Key` representing this shop. 
 
 `triggerLocation` is a block coordinate pointing to the "trigger" of the shop. This could be a button, regular block, or air; shops can be activated in a number of different ways as defined by their `data`. 
 
@@ -73,8 +73,8 @@ A shop's predicates are used to determine if a shop was successfully activated. 
 
 The `predicateEvaluation` field controls how multiple predicates are evaluated when determining if a shop should successfully or unsuccessfully interact. It may be set to one of two values:
 
-* ALL_TRUE
-* ANY_TRUE
+* `ALL_TRUE`
+* `ANY_TRUE`
 
 If it is set to ALL_TRUE, then *every* predicate must succeed in order for the shop to call its success interactors. If it is set to ANY_TRUE, then only *one* predicate needs to succeed for this to happen.
 
@@ -108,7 +108,7 @@ Each individual predicate, interactor, or display is a comma-separated set of en
 **Fields**: `uuids` (string list), `blacklist` (boolean)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.uuid
+type: zombies.map.shop.predicate.uuid
 uuids: [
   "6458e77a-f565-4374-9de7-c2a20be572f3",
   "41d2c3c1-8003-48e5-86da-ff8899a58dcd"
@@ -124,7 +124,7 @@ blacklist: false
 **Fields**: `types` (string list), `blacklist` (boolean)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.type
+type: zombies.map.shop.predicate.type
 types: [
   "zombies.map.shop.interaction.right_click_block",
   "zombies.map.shop.interaction.collide"
@@ -140,7 +140,7 @@ blacklist: false
 **Fields**: `cost` (integer), `modifierType` (string)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.static_cost
+type: zombies.map.shop.predicate.static_cost
 cost: 1000
 modifierType: coin_spend.shop
 ```
@@ -152,26 +152,26 @@ modifierType: coin_spend.shop
 **Fields**: `states` (key list), `blacklist` (boolean)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.player_state
+type: zombies.map.shop.predicate.player_state
 states: [ phantazm:zombies.player.state.alive ]
 blacklist: false
 ```
 
 **Description**: A predicate that requires the activating player to have a certain *player state*. Players may be in only one state at a time. There are four states built into the game:
 
-* `phantazm:zombies.player.state.alive`: the state used by living players
-* `phantazm:zombies.player.state.knocked`: the state used by players who have been knocked down and have yet to be revived
-* `phantazm:zombies.player.state.dead`: the state used by players whose revive timer elapsed and have thus "died", but are still in the game as a spectator
+* `zombies.player.state.alive`: the state used by living players
+* `zombies.player.state.knocked`: the state used by players who have been knocked down and have yet to be revived
+* `zombies.player.state.dead`: the state used by players whose revive timer elapsed and have thus "died", but are still in the game as a spectator
 * `zombies.player.state.quit`: the state used by players who left the game
 
-Most shops will want to only activate for living players, by whitelisting `zombies.player.state.alive` (the `phantazm` prefix may be left off). 
+Most shops will want to only activate for living players, by whitelisting `zombies.player.state.alive`. 
 
 ### PlayerFlagPredicate
 **Name**: `zombies.map.shop.predicate.player_flag`\
 **Fields**: `flag` (key), `requireAbsent` (boolean)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.player_flag
+type: zombies.map.shop.predicate.player_flag
 flag: phantazm:insta_kill
 requireAbsent: false
 ```
@@ -185,7 +185,7 @@ Currently, there are no built-in flags. Custom, arbitrary flags may be set by sh
 **Fields**: `flag` (key), `requireAbsent` (boolean)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.map_flag
+type: zombies.map.shop.predicate.map_flag
 flag: phantazm:insta_kill
 requireAbsent: false
 ```
@@ -197,7 +197,7 @@ requireAbsent: false
 **Fields**: `equipmentKey` (key), `groupKey` (key), `allowUpgrade` (boolean), `mustHoldItemToUpgrade` (boolean), `allowDuplicates` (boolean), `upgradePath` (string), `equipmentPredicatePath` (string)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.equipment_space
+type: zombies.map.shop.predicate.equipment_space
 equipmentKey: pistol
 groupKey: inventory.group.gun
 allowUpgrade: false
@@ -207,11 +207,11 @@ upgradePath: ./upgrade
 equipmentPredicatePath: ./predicate
 
 upgrade:
-    id: zombies.map.shop.upgrade_path.linear
+    type: zombies.map.shop.upgrade_path.linear
     upgrades: [ level0, level1 ]
 
 predicate:
-    id: zombies.map.shop.equipment_predicate.upgrade_cost
+    type: zombies.map.shop.equipment_predicate.upgrade_cost
     baseCost: 500
     upgradeCosts:
         - key: level1
@@ -242,7 +242,7 @@ Finally, `equipmentPredicate` specifies an additional, special condition to be c
 **Fields**: `types` (key list), `upgradeCosts` (map key -> int), `requireAbsent` (map key -> int), `modifier` (key)\
 **Example**:
 ```yml
-id: zombies.map.shop.equipment_predicate.upgrade_cost
+type: zombies.map.shop.equipment_predicate.upgrade_cost
 baseCost: 500
 upgradeCosts:
     - key: level1
@@ -263,7 +263,7 @@ modifier: coin_spend.shop
 **Fields**: `delegatePath` (string), `interactorPaths` (string list)\
 **Example**:
 ```yml
-id: zombies.map.shop.predicate.interacting
+type: zombies.map.shop.predicate.interacting
 delegatePath: ./someOtherPredicate
 interactorPaths: [ ./someInteractor ]
 
@@ -285,7 +285,7 @@ Logic predicates are special predicates whose result depends on those of one or 
 **Fields**: `paths` (string list)\
 **Example**: 
 ```yml
-id: zombies.map.shop.predicate.and
+type: zombies.map.shop.predicate.and
 shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
@@ -303,7 +303,7 @@ someOtherPredicate2:
 **Fields**: `paths` (string list)\
 **Example**: 
 ```yml
-id: zombies.map.shop.predicate.or
+type: zombies.map.shop.predicate.or
 shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
@@ -321,7 +321,7 @@ someOtherPredicate2:
 **Fields**: `paths` (string list)\
 **Example**: 
 ```yml
-id: zombies.map.shop.predicate.xor
+type: zombies.map.shop.predicate.xor
 shortCircuit: false
 paths: [ ./someOtherPredicate1, ./someOtherPredicate2 ]
 
@@ -339,7 +339,7 @@ someOtherPredicate2:
 **Fields**: `predicate` (string)\
 **Example**: 
 ```yml
-id: zombies.map.shop.predicate.not
+type: zombies.map.shop.predicate.not
 predicate: ./someOtherPredicate1 
 
 someOtherPredicate1:
