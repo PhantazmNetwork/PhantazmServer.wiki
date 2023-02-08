@@ -1,6 +1,6 @@
 # Introduction
 
-In Phantazm, many gameplay aspects are *configurable*, that is, they are defined by a set of human-readable configuration files. This approach is preferable to baking such details into the code, as it becomes possible for anyone with access to the files to adjust values easily, without needing specialized skills.
+In Phantazm, many gameplay aspects are *configurable*, that is, they are defined by a set of human-readable configuration files. This approach is preferable to baking such details into the code, as it becomes possible for anyone with access to the files to adjust values easily without needing specialized skills.
 
 # Basic YAML
 
@@ -8,7 +8,7 @@ Configuration files can exist in a number of different formats. The format used 
 
 ```yml
 lineOfText: "This is a line of text in YAML"
-lineOfText2: You can write text without quoting it, unless you use certain special characters!
+lineOfText2: You can write text without quoting it unless you use certain special characters!
 listOfValues: [ this is the first value, this is the second value ]
 number: 100
 subConfiguration:
@@ -37,7 +37,7 @@ isInstaKill: true
 isInstaKill: false
 ```
 
-Your keys also shouldn't contain spaces. By convention, keep the first letter of the key lowercase, with the first letter of each subsequent word uppercase. 
+Your keys also shouldn't contain spaces. By convention, keep the first letter of the key lowercase, with the first letter of each subsequent word uppercase (this is also known as camelCase). 
 
 Lists of values can be defined using square brackets `[` and `]` and separated by commas `,`, or on separate lines by adding the `-` character before the value.
 
@@ -180,11 +180,11 @@ Blocks must be indented by exactly 4 spaces, and each key-value pair of the inde
   </tr>
 </table>
 
-Finally, YAML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character, and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
+Finally, YAML configuration has the concept of *comments*. Comments are notes you may leave for yourself or others to clarify what something is doing. Comments are indicated with a `#` character and cause everything after the symbol to be ignored by the computer. You are encouraged to leave descriptive comments whenever possible!
 
 ```yml
 # This configuration file defines how many coins Steank has!
-# This is an example to indicate how to use YML, and isn't possible to use for an actual Zombies map.
+# This is an example to indicate how to use YML and isn't possible to use for an actual Zombies map.
 name: "Steank" # The player's name
 coins: 1000 # How many coins they have
 isAlive: true # Whether or not they're alive
@@ -194,11 +194,11 @@ This concludes the basic knowledge you'll need to understand how YML files are s
 
 ## YAML Pitfalls
 
-Most of the "issues" with YAML center around two concepts: indentation, and how text values are handled. We'll cover each of them in turn, and demonstrate how to avoid running into problems when designing configuration.
+Most of the "issues" with YAML center around two concepts: indentation, and how text values are handled. We'll cover each of them in turn and demonstrate how to avoid running into problems when designing configuration.
 
 ### Indentation
 
-Most YAML documents, except for the most simple, will make some use of nested configuration blocks, like below:
+Most YAML documents, except for the most simple, will make some use of nested configuration blocks like below:
 
 ```yml
 equipmentName: pistol
@@ -208,14 +208,14 @@ stats: # Stats defines a nested configuration block
     maxClip: 16
 ```
 
-When working with these, is it *extremely important* to keep the indentation consistent. Take the below example:
+When working with these, it is *extremely important* to keep the indentation consistent. Take the below example:
 
 ```yml
 equipmentName: pistol
 stats: # Stats defines a nested configuration block
     reloadTime: 10
     maxAmmo: 50
-   maxClip: 16 # maxClip is less indented than its neighbors, so this file won't work!
+   maxClip: 16 # maxClip is less indented than its neighbors so this file won't work!
 ```
 
 Indented key-value pairs should have exactly 4 spaces before them, per each level of indentation needed. However, there is one exception to this, when lists of blocks are involved:
@@ -274,7 +274,7 @@ If you want the text to contain a single quote, just type two of them together: 
 * Key-value pairs consist of a name and a value. 
 * Keys start with lowercase values, shouldn't contain spaces, and are separated from the value using a `:`
 * Values can be one of several different types: 
-  * Text (strings),
+  * Text (strings)
   * Numbers
   * Booleans (true or false)
   * Lists
@@ -331,7 +331,7 @@ secondInteractor:
     broadcast: true
 ```
 
-First, a bit of clarification. The element `zombies.map.shop.predicate.interacting` is a *shop predicate*. What shop predicates are is explained in detail in the shop configuration page. However, simply put, they are conditions that are checked in order to determine if a player attempting to activate a shop should be able to do so. `zombies.map.shop.predicate.interacting` is a special kind of predicate that checks *another* predicate, and, if the delegate passes its check, activates an *interactor*. Shop interactors are elements that perform an action, which can be anything from giving the player equipment, taking coins from them, or broadcasting a message in chat.
+First, a bit of clarification. The element `zombies.map.shop.predicate.interacting` is a *shop predicate*. What shop predicates are is explained in detail in the shop configuration page. Simply put, they are conditions that are checked in order to determine if a player attempting to activate a shop should be able to do so. `zombies.map.shop.predicate.interacting` is a special kind of predicate that checks *another* predicate, and, if the delegate passes its check, activates an *interactor*. Shop interactors are elements that perform an action, which can be anything from giving the player equipment, taking coins from them, or broadcasting a message in chat.
 
 Now let's break down what the above example actually does. We have the element `zombies.map.shop.predicate.interacting`, which delegates to an element of type `zombies.map.shop.predicate.uuid`, which is also a shop predicate. This one checks the UUID of the activating player against a list of configurable UUIDS, which can function as either a whitelist or a blacklist. This one has `blacklist: false`, so it acts as a whitelist, meaning it will only succeed if activated by a player with the UUID `6458e77a-f565-4374-9de7-c2a20be572f3`. 
 
@@ -347,7 +347,7 @@ However, if the activating player did *not* have the right UUID, nothing would h
 
 ## Element paths
 
-The previous example showed a lot of linked elements. One element may link to another by using a specially-formatted path string. Path strings are like filesystem paths, but for configuration files. A path consists of various *names*, separated by a forward slash `/`. Each name can refer to a key, an index of a list, *or* it can be a special command. There are two recognized commands: `.` and `..`. Both are used to make a path relative to the element it is a part of.
+The previous example showed a lot of linked elements. One element may link to another by using a specially-formatted path string. Path strings are like filesystem paths, but for configuration files. A path consists of various *names* separated by a forward slash `/`. Each name can refer to a key, an index of a list, *or* it can be a special command. There are two recognized commands: `.` and `..`. Both are used to make a path relative to the element it is a part of.
 
 ### Relative vs Absolute Paths
 
@@ -409,7 +409,7 @@ In general, when configuring, you should **avoid** using absolute paths. Recall 
 
 ### Justification
  
-Paths are useful because they allow you to structure and organize your configuration files however you want. It also reduces potential duplication: you may want to have two different elements link to the same element. Since this "structure" is defined in configuration, not Phantazm's code, it can be changed more easily, on a per-file basis, without the risk of breaking other files.
+Paths are useful because they allow you to structure and organize your configuration files however you want. It also reduces potential duplication: you may want to have two different elements link to the same element. Since this "structure" is defined in configuration and not Phantazm's code, it can be changed more easily, on a per-file basis, without the risk of breaking other files.
 
 ## Summary
 
