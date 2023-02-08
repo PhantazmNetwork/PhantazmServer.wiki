@@ -24,7 +24,7 @@ listOfObjects:
 
 The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (types of values include text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. 
 
-The key is separated from the value by a colon `:` character. For example:
+The key is separated from the value by a colon `:` character, followed by a space. For example:
 
 ```yml
 isInstaKill: true
