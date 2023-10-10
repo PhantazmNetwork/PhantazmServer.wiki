@@ -29,6 +29,24 @@ if (playerOptional.isPresent()) {
     player.teleport(new Vec(0, 0, 0)).join();
 }
 ```
+## Getting a player's current scene
+Sometimes, it is necessary to get the current scene that a player belongs to. You can do this as follows:
+```java
+PlayerViewProvider provider = PlayerViewProvider.Global.instance();
+PlayerView player = provider.fromUUID(UUID.randomUUID());
+Optional<Scene> sceneOptional = SceneManager.Global.instance().currentScene(player);
+if (scene.isPresent()) { //'scene' may be empty if the player is not currently in a scene
+    Scene current = sceneOptional.get();
+    //perform actions on 'current'
+}
+
+//or, get a scene of a certain type:
+Optional<Lobby> lobbyOptional = SceneManager.Global.instance().currentScene(player, Lobby.class);
+if (lobbyOptional.isPresent()) {
+    Lobby lobby = lobbyOptional.get();
+    //perform actions on the lobby here
+}
+```
 
 # Login 
 When a player logs into the server, it is often desirable to immediately send them to a Scene. In Phantazm, this scene is a Lobby instance. 
