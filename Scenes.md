@@ -76,3 +76,5 @@ if (lobbyOptional.isPresent()) {
 }
 ```
 
+# Things not to do
+All methods that are annotated with `@ApiStatus.Internal` should not be directly called. They are called when appropriate by the `SceneManager`. 
