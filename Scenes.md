@@ -23,10 +23,13 @@ PlayerView player = provider.fromUUID(UUID.randomUUID());
 
 Optional<Player> playerOptional = player.getPlayer();
 if (playerOptional.isPresent()) {
-    Player player = playerOptional.get();
+    Player minestomPlayer = playerOptional.get();
     
     //operations can now be performed on 'player'
-    player.teleport(new Vec(0, 0, 0)).join();
+    minestomPlayer.teleport(new Vec(0, 0, 0)).join();
+
+    //you can also get a PlayerView from an already-existing Minestom Player
+    PlayerView theView = provider.fromPlayer(player);
 }
 ```
 ## Getting a player's current scene
