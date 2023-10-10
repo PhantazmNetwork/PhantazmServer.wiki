@@ -29,3 +29,11 @@ if (playerOptional.isPresent()) {
     player.teleport(new Vec(0, 0, 0)).join();
 }
 ```
+
+# Login 
+When a player logs into the server, it is often desirable to immediately send them to a Scene. In Phantazm, this scene is a Lobby instance. 
+
+However, in contrast to "regular" joining, this procedure has to occur in two steps. First, the method
+`Lobby#join(Set, boolean)` is called, with the `login` parameter set to `true`. When logging in, the join method will still add the player to the scene, but it will *not* teleport them. Teleporting right away, during the first phase of login, would actually result in an error as the player has not been added to an `Instance` (Minecraft 'world') yet.
+
+At some point later, once the player *is* added to an instance, `Lobby#postLogin(Set)` is called. This method will teleport the player to the lobby's spawn point. 
