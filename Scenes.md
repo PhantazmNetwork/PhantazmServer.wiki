@@ -55,3 +55,20 @@ However, in contrast to "regular" joining, this procedure has to occur in two st
 `Lobby#join(Set, boolean)` is called, with the `login` parameter set to `true`. When logging in, the join method will still add the player to the scene, but it will *not* teleport them. Teleporting right away, during the first phase of login, would actually result in an error as the player has not been added to an `Instance` (Minecraft 'world') yet.
 
 At some point later, once the player *is* added to an instance, `Lobby#postLogin(Set)` is called. This method will teleport the player to the lobby's spawn point. 
+
+# Proper Synchronization
+Because scenes may be ticked in parallel, on different threads from the rest of Minestom, it is necessary to properly synchronize access to scenes *unless you are operating from within the scene itself*. For example, methods on a given Scene implementation do not need to sync access to themselves (but would need to synchronize on other instances of Scene). 
+
+The earlier examples did not demonstrate how to synchronize on a scene. The following demonstrates what this might look like:
+```java
+PlayerViewProvider provider = PlayerViewProvider.Global.instance();
+PlayerView player = provider.fromUUID(UUID.randomUUID());
+
+Optional<Lobby> lobbyOptional = SceneManager.Global.instance().currentScene(player, Lobby.class);
+if (lobbyOptional.isPresent()) {
+    lobbyOptional.get().getAcquirable().sync(self -> { //'self' is the instance of Lobby returned by lobbyOptional.get()
+        self.sendMessage(Component.text("This message would be sent to all players currently in the lobby"));
+    });
+}
+```
+
