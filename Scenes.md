@@ -67,6 +67,7 @@ PlayerView player = provider.fromUUID(UUID.randomUUID());
 Optional<Lobby> lobbyOptional = SceneManager.Global.instance().currentScene(player, Lobby.class);
 if (lobbyOptional.isPresent()) {
     lobbyOptional.get().getAcquirable().sync(self -> { //'self' is the instance of Lobby returned by lobbyOptional.get()
+        //anything in this block is synchronized and it is safe to call methods on the scene!
         self.sendMessage(Component.text("This message would be sent to all players currently in the lobby"));
     });
 }
