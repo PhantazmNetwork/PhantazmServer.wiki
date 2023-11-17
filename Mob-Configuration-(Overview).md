@@ -104,15 +104,51 @@ pathfinding:
 
 - `stepHeight`: This controls how far a mob will **warp up** (not jump) to a block. You should use 0.5 at minimum, which would enable the mob to step on stairs and slabs without having to jump on each.
 
-- `targetDeviation`: This is the maximum distance on which a mob will stop from a player, but not the minimum — it will not attempt to move out of the way if it's closer than that to its target. It defaults to 0, and as such is only present in configs for purely ranged mobs. Do not include it if you expect your ranged mob to deal melee attacks in any significant capacity.
+- `targetDeviation`: This is the maximum distance at which a mob will stop from a player, but not the minimum — it will not attempt to move out of the way if it's closer than that to its target. It defaults to 0, and as such is only present in configs for purely ranged mobs. Do not include it if you expect your ranged mob to deal melee attacks in any significant capacity.
 
 With the exception of `type`, which takes in an Element resource, these properties take a double value measured in blocks.
 
-The listed minimums are not a hard rule, as there are circumstances where you may not want to follow them, e.g. to keep a mob on top of a flat, raised platform, you would set `fallTolerance` to 0.
+The listed minimums are not a hard rule, as there are circumstances where you may not want to follow it, e.g. to keep a mob on top of a flat, raised platform, you would set `fallTolerance` to 0.
 
 ### Convention
 
-The only notable convention for `pathfinding` is that its child properties should be written in the above order. It does not matter whether you use trailing zeroes on a whole number or not.
+The only notable convention for `pathfinding` is that its child properties should be written in the above order. As long as there's only one, it does not matter whether you use a trailing zero on a whole number or not.
 
 ## ShowNameTag
+
+Not to be confused with a meta `customNameVisible` property, which fulfills a slightly different role, `showNameTag: true` toggles a mob's nametag to be shown at all. Since it defaults to false, most mobs excepting bosses do not need it included in their files.
+
+## Meta
+
+The `meta` property is fairly similar to `extra`, minus its child properties being reserved for mob modifiers that are not specific to Zombies.
+
+Most meta properties can be left out from a file since they have default values.
+
+The current child properties are:
+
+- `customName`: All mobs should have this property. It's used for kill messages, e.g. 'Player was killed by [mob's custom name]' or 'Player killed [mob's custom name]', the latter given that the `announceKill` extra node is set to `true`. This is also the text displayed as a boss' name if the healthbar skill isn't present.
+
+  It accepts a MiniMessage string as a value. Otherwise, it defaults to empty, meaning that a mob in its kill message etc. would just display what Minecraft calls its entity type — which is something that we want to avoid.
+
+- `customNameVisible`: This property will not work without `showNameTag: true` enabled. As such, it's typically just bosses that have it present in their files.
+
+  It accepts a boolean value, otherwise defaulting to `false`.
+
+  Note: if you have `showNameTag` enabled but you never set `customNameVisible: true`, a mob's nametag will only be displayed when it's in a player's crosshair.
+
+- `isInvisible`: This is a boolean that toggles a mob's permanent invisibility on and off. It defaults to `false` (no invisibility). This invisibility is present since the mob spawns and lasts until it dies.
+
+- `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies.
+
+- `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
+
+- `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs. It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
+
+### Convention
+
+The convention for the structure of the `meta` block is the above list in order.
+
+`customName` can use MiniMessage's "Color", "Decoration", "Reset", "Rainbow" and "Gradient" tags, and others have no functionality for this specific node. For the Color tags, you're allowed to use Minecraft's old color formats, e.g. `<blue>`, as well as hex codes, e.g. `<#dc7f54>`. You can use multiple in a single name, but exercise common sense when naming mobs — unless it's appropriate for the theme, it's better to have simpler formatting than the more complex/fancy kind.
+
+## Extra
 
