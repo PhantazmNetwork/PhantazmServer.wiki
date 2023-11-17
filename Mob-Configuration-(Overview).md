@@ -68,8 +68,18 @@ Without the mob `key` property, there is no mob file. It determines the mob's in
 
 In the rest of the configuration schema, the `key` is used in any circumstance where this particular mob needs to be referred to. Currently, that only includes various forms of the shooting ability (guns and the mob skill), mob spawning, as well as round configurations for both Endless and regular modes.
 
-**Caution:** in both the mob spawning skill and the Endless config, you must include it with the `phantazm:` prefix, e.g. `phantazm:some_zombie`. In the shooting abilities and the regular round config, you _can_ use it with the prefix but you do not have to.
-
 ### Convention
 
-The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_cursed`, to the end of the key. Mobs specific to an Endless instance of a map have `_endless-[map acronym]`, e.g. `some_zombie_endless-fg` unless the map is Endless-only — in which case, this is not necessary to indicate.
+The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_cursed`, to the end of the key. Mobs specific to an Endless instance of a map have `_endless-[map acronym]`, e.g. `some_zombie_endless-fg`, unless the map is Endless-only — in which case, this is not necessary to indicate.
+
+Currently, in both the mob spawning skill and the Endless config, you must include it with the `phantazm:` prefix, e.g. `phantazm:some_zombie`. In the shooting abilities and the regular round config, you _can_ use it with the prefix but you do not have to.
+
+## Mob Type
+
+The `type` property is frequently used across an average mob file, but its purpose depends on the property it's nested under. The root-level `type` determines the entity type that spawns, and it must point to a [single, valid Minecraft resource location for an entity](https://minecraft.wiki/w/Java_Edition_data_values#Entities), including the `minecraft:` prefix at the beginning.
+
+For example, to make your mob a zombie, you would use `type: minecraft:zombie`.
+
+Without this property, the file isn't valid. It has no default and each mob must be associated with an entity type.
+
+## Pathfinding
