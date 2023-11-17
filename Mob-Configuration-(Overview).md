@@ -60,7 +60,7 @@ thisCanBeNamedAnything:
 
 In practice, `showNameTag`, which already defaults to false, and `extra`, which has no child properties, would be deleted in this example. Here, they're just used to illustrate the layout.
 
-When configuring for Phantazm, all conventions must be followed to ensure congruency.
+When configuring for Phantazm, all conventions should be followed to ensure congruency.
 
 ## Mob Key
 
