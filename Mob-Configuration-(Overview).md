@@ -136,19 +136,65 @@ The current child properties are:
 
   Note: if you have `showNameTag` enabled but you never set `customNameVisible: true`, a mob's nametag will only be displayed when it's in a player's crosshair.
 
+- `isBaby`: This is a boolean that toggles whether a mob spawns in its baby form or not, where available. It defaults to `false` (does not spawn the baby version). If a mob has no baby version, this does nothing.
+
+- `size`: This is a whole numerical value that determines the size of a mob that has multiple forms, where available. Mostly used for slimes. It defaults to 0. If a mob has no differing sizes, this does nothing.
+
 - `isInvisible`: This is a boolean that toggles a mob's permanent invisibility on and off. It defaults to `false` (no invisibility). This invisibility is present since the mob spawns and lasts until it dies.
 
 - `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies.
 
 - `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
 
-- `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs. It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
+- `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 0 (disabled). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
 
 ### Convention
 
 The convention for the structure of the `meta` block is the above list in order.
 
-`customName` can use MiniMessage's "Color", "Decoration", "Reset", "Rainbow" and "Gradient" tags, and others have no functionality for this specific node. For the Color tags, you're allowed to use Minecraft's old color formats, e.g. `<blue>`, as well as hex codes, e.g. `<#dc7f54>`. You can use multiple in a single name, but exercise common sense when naming mobs — unless it's appropriate for the theme, it's better to have simpler formatting than the more complex/fancy kind.
+`customName` can use MiniMessage's "Color", "Decoration", "Reset", "Rainbow" and "Gradient" tags, and others have no functionality for this specific node. For the Color tags, you're allowed to use Minecraft's old color formats, e.g. `<blue>`, as well as hex codes, e.g. `<#dc7f54>`. You can use multiple in a single name, but exercise common sense when naming mobs — unless it's appropriate for the theme, it's better to have simpler formatting than the more complicated/fancy kind. [Read more about MiniMessage here.](https://docs.advntr.dev/minimessage/format.html)
 
 ## Extra
 
+The `extra` property is similar to `meta` but contains modifiers that are largely Zombies-specific.
+
+All of its properties can be left out from a file as all have default values and none are mandatory, depending on the mob value.
+
+The current child properties are:
+
+- `resistInstakill`: A boolean value that toggles what it says on the tin, though it also includes Dragon's Wrath and similar abilities. It defaults to `false` (no immunity) and all bosses should have it set to otherwise.
+
+- `resistFire`: A boolean value that toggles immunity to fire-based attacks and perks such as Fire Bullets. It defaults to `false` (no immunity).
+
+- `resistSlowDown`: A boolean value that toggles immunity to perks such as Frozen Bullets. It defaults to `false` (no immunity).
+
+- `announceKill`: A boolean value that toggles whether this mob's demise gets broadcast to other players. Defaults to `false`, but all bosses should have set it to `true`.
+
+### Convention
+
+The convention for the structure of the `extra` block is the above list in order.
+
+## Equipment
+
+The structure of the equipment block is the following:
+```yml
+equipment:
+  OFF_HAND: '{id:"bone"}'
+  MAIN_HAND: '{id:"bone"}'
+  BOOTS: '{id:"leather_boots"}'
+  LEGGINGS: '{id:"leather_leggings"}'
+  CHESTPLATE: '{id:"leather_chestplate"}'
+  HELMET: '{id:"leather_helmet"}'
+```
+
+The name of each child property corresponds to its equipment slot on a mob. This uses Minecraft's appropriate SNBT for whichever item you want the mob to equip, enclosed in single quotes.
+
+Note: this is the format that you must use for colored leather: `'{id:"leather_boots",Count:1,tag:{display:{color:7613700}}}'`, where `color:` is the decimal equivalent of a color's hexadecimal code; in this case, a conversion of base16 '742d04' to base10 '7613700'.
+
+To minimize pain with heads, this is their format: `'{id:"player_head",Count:1,tag:{display:{Name:"{\"text\":\"Useless Text\"}"},SkullOwner:{Id:[I;1348936302,2131970044,-1416818425,-2140271418],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODZhZWE5ZmQ0OGM3MzAzMDNhMWI5M2NjNTBmM2RiMmEwNTI1MTU2YTJkMGMwMWY1MjIyMjE0NmExMTFlZTQ3MiJ9fX0="}]}}}}'`.
+
+Generally, to avoid the horror of trying to debug SNBT, you should copy an existing string for a head and replace both the value within `Id:[]` and `Properties:{textures: [{}]}` with the respective values of whatever head you're trying to add to a mob. There is conflicting information online as to whether the `Name:{}` field is necessary, but it shouldn't matter either way as long as it's present in some form.
+
+### Convention
+
+The convention for the structure of the `equipment` block is the above list in order.
