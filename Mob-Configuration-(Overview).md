@@ -144,10 +144,6 @@ The current child properties are:
 
 - `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies.
 
-- `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
-
-- `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 0 (disabled). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
-
 ### Convention
 
 The convention for the structure of the `meta` block is the above list in order.
@@ -169,6 +165,10 @@ The current child properties are:
 - `resistSlowDown`: A boolean value that toggles immunity to perks such as Frozen Bullets. It defaults to `false` (no immunity).
 
 - `announceKill`: A boolean value that toggles whether this mob's demise gets broadcast to other players. Defaults to `false`, but all bosses should have set it to `true`.
+
+- `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
+
+- `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 6000 (5 minutes). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
 
 ### Convention
 
