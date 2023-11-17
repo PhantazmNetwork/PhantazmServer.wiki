@@ -189,6 +189,8 @@ equipment:
 
 The name of each child property corresponds to its equipment slot on a mob. This uses Minecraft's appropriate SNBT for whichever item you want the mob to equip, enclosed in single quotes.
 
+All armor is cosmetic on our server. The armor value is assigned in the respective attribute field instead.
+
 Note: this is the format that you must use for colored leather: `'{id:"leather_boots",Count:1,tag:{display:{color:7613700}}}'`, where `color:` is the decimal equivalent of a color's hexadecimal code; in this case, a conversion of base16 '742d04' to base10 '7613700'.
 
 To minimize pain with heads, this is their format: `'{id:"player_head",Count:1,tag:{display:{Name:"{\"text\":\"Useless Text\"}"},SkullOwner:{Id:[I;1348936302,2131970044,-1416818425,-2140271418],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODZhZWE5ZmQ0OGM3MzAzMDNhMWI5M2NjNTBmM2RiMmEwNTI1MTU2YTJkMGMwMWY1MjIyMjE0NmExMTFlZTQ3MiJ9fX0="}]}}}}'`.
