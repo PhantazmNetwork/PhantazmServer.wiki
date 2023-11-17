@@ -23,7 +23,7 @@ type: minecraft:zombie
 pathfinding:
   type: proxima.path_settings.ground
   jumpHeight: 1.25
-  fallTolerance: 2
+  fallTolerance: 4
   stepHeight: 0.5
 
 showNameTag: false
@@ -76,10 +76,43 @@ Currently, in both the mob spawning skill and the Endless config, you must inclu
 
 ## Mob Type
 
-The `type` property is frequently used across an average mob file, but its purpose depends on the property it's nested under. The root-level `type` determines the entity type that spawns, and it must point to a [single, valid Minecraft resource location for an entity](https://minecraft.wiki/w/Java_Edition_data_values#Entities), including the `minecraft:` prefix at the beginning.
+The `type` property is frequently used across an average mob file, but its purpose depends on the property it's nested under. The root-level `type` determines the entity type that spawns, and it must point to a [single, valid Minecraft resource location for an entity](https://minecraft.wiki/w/Java_Edition_data_values#Entities). This includes the `minecraft:` prefix at the beginning.
 
 For example, to make your mob a zombie, you would use `type: minecraft:zombie`.
 
 Without this property, the file isn't valid. It has no default and each mob must be associated with an entity type.
 
 ## Pathfinding
+
+The pathfinding property and its children have no default and, as such, its block must be included in full in each file. The only exception is `targetDeviation`.
+
+It takes the form:
+```yml
+pathfinding:
+  type: proxima.path_settings.ground
+  jumpHeight: 1.25
+  fallTolerance: 4
+  stepHeight: 0.5
+  targetDeviation: 0
+```
+
+- `type`: This determines what kind of pathfinding the mob will use. Currently, the only possible value is `proxima.path_settings.ground`, which controls gravity-bound mobs.
+
+- `jumpHeight`: This controls how far a mob can jump. For most mobs, you should use 1.25 at minimum, which is close to the vanilla jump height for zombies. Otherwise, they may not jump up on some partial blocks that they would be able to on vanilla.
+
+- `fallTolerance`: This controls the distance a mob is **willing** to fall through, e.g. with a value of 5, a mob will consider up to 5-block falls in its pathfinding if there are any. This is irrelevant to fall damage. To avoid issues, the minimum we are using is 4.
+
+- `stepHeight`: This controls how far a mob will **warp up** (not jump) to a block. You should use 0.5 at minimum, which would enable the mob to step on stairs and slabs without having to jump on each.
+
+- `targetDeviation`: This is the maximum distance on which a mob will stop from a player, but not the minimum — it will not attempt to move out of the way if it's closer than that to its target. It defaults to 0, and as such is only present in configs for purely ranged mobs. Do not include it if you expect your ranged mob to deal melee attacks in any significant capacity.
+
+With the exception of `type`, which takes in an Element resource, these properties take a double value measured in blocks.
+
+The listed minimums are not a hard rule, as there are circumstances where you may not want to follow them, e.g. to keep a mob on top of a flat, raised platform, you would set `fallTolerance` to 0.
+
+### Convention
+
+The only notable convention for `pathfinding` is that its child properties should be written in the above order. It does not matter whether you use trailing zeroes on a whole number or not.
+
+## ShowNameTag
+
