@@ -193,7 +193,7 @@ Note: this is the format that you must use for colored leather: `'{id:"leather_b
 
 To minimize pain with heads, this is their format: `'{id:"player_head",Count:1,tag:{display:{Name:"{\"text\":\"Useless Text\"}"},SkullOwner:{Id:[I;1348936302,2131970044,-1416818425,-2140271418],Properties:{textures:[{Value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODZhZWE5ZmQ0OGM3MzAzMDNhMWI5M2NjNTBmM2RiMmEwNTI1MTU2YTJkMGMwMWY1MjIyMjE0NmExMTFlZTQ3MiJ9fX0="}]}}}}'`.
 
-Generally, to avoid the horror of trying to debug SNBT, you should copy an existing string for a head and replace both the value within `Id:[]` and `Properties:{textures: [{}]}` with the respective values of whatever head you're trying to add to a mob. There is conflicting information online as to whether the `Name:{}` field is necessary, but it shouldn't matter either way as long as it's present in some form.
+Generally, to avoid the horror of trying to debug SNBT, you should copy an existing string for a head and replace both the value within `Id:[]` and `Properties:{textures: [{}]}` with the respective values of whatever head you're trying to add to a mob. There is conflicting information online as to whether the `Name:{}` field is necessary, but you should include it just in case; the text contained within is unimportant.
 
 ### Convention
 
