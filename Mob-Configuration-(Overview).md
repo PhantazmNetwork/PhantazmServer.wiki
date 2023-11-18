@@ -244,7 +244,7 @@ We also add some of our own. In general, they are prefixed by `phantazm.`:
 
 - `phantazm.hitbox_expand`: This expands a mob's hitbox for the purposes of shooting it with a gun. It does not have an effect on its "actual" hitbox, i.e. what you'd see in F3 + B. Default is 0, it otherwise accepts a percentage as decimal where `hitbox += hitbox * hitbox_expand`.
 
-- `phantazm.headshot_multiplier`: This determines the damage taken by a mob on a headshot. Its value is a decimal representation of a percentage. Defaults to 1.
+- `phantazm.headshot_multiplier`: This determines the damage taken by a mob on a headshot. Its value is a percentage as decimal. Defaults to 1.
 
 ### Convention
 
@@ -252,6 +252,10 @@ The typical convention for the `attributes` block is to follow it as outlined in
 
 ## Skills
 
-Main page:
+Main article:
 
 ## Goals
+
+## Custom Element Paths
+
+Main article: _[Element paths](https://github.com/PhantazmNetwork/PhantazmServer/wiki/General-Configuration-Information#element-paths)_
