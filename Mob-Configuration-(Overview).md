@@ -150,7 +150,7 @@ The convention for the structure of the `meta` block is the above list in order.
 
 `customName` can use MiniMessage's "Color", "Decoration", "Reset", "Rainbow" and "Gradient" tags, and others have no functionality for this specific node. For the Color tags, you're allowed to use Minecraft's old color formats, e.g. `<blue>`, as well as hex codes, e.g. `<#dc7f54>`. You can use multiple in a single name, but exercise common sense when naming mobs — unless it's appropriate for the theme, it's better to have simpler formatting than the more complicated/fancy kind. [Read more about MiniMessage here.](https://docs.advntr.dev/minimessage/format.html)
 
-There are special rules regarding the Decoration tag: the only ones you would use for mob naming are <bold> and <obfuscated>. <bold> is applied to bosses whereas normal mobs do not have it, and <obfuscated> should only be used where it makes sense to do so.
+There are special rules regarding the Decoration tag: the only ones you would use for mob naming are `<bold>` and `<obfuscated>`. `<bold>` is applied to bosses whereas normal mobs do not have it, and `<obfuscated>` should only be used where it makes sense to do so.
 
 Bosses on a non-standard difficulty for a map have their names prefixed with `[DIFFICULTY]` with a color associated with that difficulty, e.g. `<#b90f0f>RIP</#b90f0f> <green>Some Zombie</green>`, however, you should not do the same for regular mobs.
 
