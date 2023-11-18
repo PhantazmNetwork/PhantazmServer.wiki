@@ -64,13 +64,13 @@ When configuring for Phantazm, all conventions should be followed to ensure cong
 
 ## Mob Key
 
-Without the mob `key` property, there is no mob file. It determines the mob's internal ID and, for obvious reasons, it has no default and it must be unique for every mob file — otherwise, you have a conflict which may result in an exception when the server tries to spawn the mob.
+Without the mob `key` property, there is no mob file. It determines the mob's internal ID and, for obvious reasons, it has no default and it must be unique for every mob file — otherwise, you have a conflict which will prevent the server from starting.
 
 In the rest of the configuration schema, the `key` is used in any circumstance where this particular mob needs to be referred to. Currently, that only includes various forms of the shooting ability (guns and the mob skill), mob spawning, as well as round configurations for both Endless and regular modes.
 
 ### Convention
 
-The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_cursed`, to the end of the key. Mobs specific to an Endless instance of a map have `_endless-[map acronym]`, e.g. `some_zombie_endless-fg`, unless the map is Endless-only — in which case, this is not necessary to indicate.
+The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_rip`, to the end of the key. Mobs specific to an Endless instance of a map have `_endless-[map acronym]`, e.g. `some_zombie_endless-fg`, unless the map is Endless-only — in which case, this is not necessary to indicate.
 
 Currently, in both the mob spawning skill and the Endless config, you must include it with the `phantazm:` prefix, e.g. `phantazm:some_zombie`. In the shooting abilities and the regular round config, you _can_ use it with the prefix but you do not have to.
 
@@ -93,7 +93,7 @@ pathfinding:
   jumpHeight: 1.25
   fallTolerance: 4
   stepHeight: 0.5
-  targetDeviation: 0
+  targetDeviation: 0 #optional
 ```
 
 - `type`: This determines what kind of pathfinding the mob will use. Currently, the only possible value is `proxima.path_settings.ground`, which controls gravity-bound mobs.
@@ -150,6 +150,10 @@ The convention for the structure of the `meta` block is the above list in order.
 
 `customName` can use MiniMessage's "Color", "Decoration", "Reset", "Rainbow" and "Gradient" tags, and others have no functionality for this specific node. For the Color tags, you're allowed to use Minecraft's old color formats, e.g. `<blue>`, as well as hex codes, e.g. `<#dc7f54>`. You can use multiple in a single name, but exercise common sense when naming mobs — unless it's appropriate for the theme, it's better to have simpler formatting than the more complicated/fancy kind. [Read more about MiniMessage here.](https://docs.advntr.dev/minimessage/format.html)
 
+There are special rules regarding the Decoration tag: the only ones you would use for mob naming are <bold> and <obfuscated>. <bold> is applied to bosses whereas normal mobs do not have it, and <obfuscated> should only be used where it makes sense to do so.
+
+Bosses on a non-standard difficulty for a map have their names prefixed with `[DIFFICULTY]` with a color associated with that difficulty, e.g. `<#b90f0f>RIP</#b90f0f> <green>Some Zombie</green>`, however, you should not do the same for regular mobs.
+
 ## Extra
 
 The `extra` property is similar to `meta` but contains modifiers that are largely Zombies-specific.
@@ -170,6 +174,16 @@ The current child properties are:
 
 - `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 6000 (5 minutes). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
 
+  It's possible to disable it by setting the value to -1, but you should never do this unless you have a very good reason for it. Anything that would enable a game to stall infinitely should be avoided.
+
+The next three are almost never included (changed), but you're free to do so if there's a situation that calls for it.
+
+- `speedupIncrements`: This is the number of times a mob will have the speed-up applied to it over its lifetime. It's a whole number that defaults to 5.
+
+- `speedupInterval`: This is the time in between each speed-up increment. It's a whole number that represent a time in ticks, and defaults to 1200 (60 seconds).
+
+- `speedupAmount`: This is the amount of speed-up in each increment. It's multiplicative, `movement_speed += movement_speed * speedupAmount`, so it accepts a percentage in its decimal form. Default is 0.1.
+
 ### Convention
 
 The convention for the structure of the `extra` block is the above list in order.
@@ -187,7 +201,7 @@ equipment:
   HELMET: '{id:"leather_helmet"}'
 ```
 
-The name of each child property corresponds to its equipment slot on a mob. This uses Minecraft's appropriate SNBT for whichever item you want the mob to equip, enclosed in single quotes.
+The name of each child property corresponds to its equipment slot on a mob. This uses Minecraft's appropriate SNBT for whichever item you want the mob to equip, enclosed in single quotes. To leave an equipment slot as blank, do not include its property in the file.
 
 All armor is cosmetic on our server. The armor value is assigned in the respective attribute field instead.
 
@@ -197,6 +211,47 @@ To minimize pain with heads, this is their format: `'{id:"player_head",Count:1,t
 
 Generally, to avoid the horror of trying to debug SNBT, you should copy an existing string for a head and replace both the value within `Id:[]` and `Properties:{textures: [{}]}` with the respective values of whatever head you're trying to add to a mob. There is conflicting information online as to whether the `Name:{}` field is necessary, but you should include it just in case; the text contained within is unimportant.
 
+There is also an alternate form that you would not use for mob config:
+```yml
+equipment:
+  OFF_HAND: 
+    material: minecraft:bone
+    lore: [ 'item lore' ] #optional, also pointless for mobs
+    tag: '{NBT data that isn't related to material or lore}' #optional
+```
+
+This is used for when you need to add a description (lore) to an item, meaning that it is unnecessary when trying to equip a mob with it. This is what lobby items would use.
+
 ### Convention
 
-The convention for the structure of the `equipment` block is the above list in order.
+The convention for the structure of the `equipment` block is the above list in order. Do not use the alternate form.
+
+Including `Count:1` is optional for each item, unless you have NBT tags that follow after — not including it sometimes causes issues in that case.
+
+## Attributes
+
+Attributes govern a mob's statistics, and they are largely the same as [the ones listed on the Minecraft wiki.](https://minecraft.wiki/w/Attribute#Attributes) There are a couple of exceptions to that:
+
+- `generic.follow_range`: This does not do anything on our mobs because we don't use vanilla pathfinding.
+
+- `horse.jump_strength`: This won't do anything unless there's a player riding a horse. Horses' jumping is otherwise governed by the `jumpHeight` child in `pathfinding`.
+
+- `generic.flying_speed`: We currently do not support flying mobs.
+
+- `zombie.spawn_reinforcements`: This does nothing. If you want a zombie (or any other mob) to spawn additional mobs, there is a `spawn_mob` skill that you can use.
+
+We also add some of our own. In general, they are prefixed by `phantazm.`:
+
+- `phantazm.hitbox_expand`: This expands a mob's hitbox for the purposes of shooting it with a gun. It does not have an effect on its "actual" hitbox, i.e. what you'd see in F3 + B. Default is 0, it otherwise accepts a percentage as decimal where `hitbox += hitbox * hitbox_expand`.
+
+- `phantazm.headshot_multiplier`: This determines the damage taken by a mob on a headshot. Its value is a decimal representation of a percentage. Defaults to 1.
+
+### Convention
+
+The typical convention for the `attributes` block is to follow it as outlined in the wiki page. Do not include the useless attribute keys. All Phantazm attributes should be in order _after_ Minecraft's generic ones.
+
+## Skills
+
+Main page:
+
+## Goals
