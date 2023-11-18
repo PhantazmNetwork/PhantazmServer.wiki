@@ -256,6 +256,8 @@ Main article:
 
 ## Goals
 
+The Goals property defines parts of mob behavior and the order that they should be accomplished in.
+
 ## Custom Element Paths
 
 Main article: _[Element paths](https://github.com/PhantazmNetwork/PhantazmServer/wiki/General-Configuration-Information#element-paths)_
