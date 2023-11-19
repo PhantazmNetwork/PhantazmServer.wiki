@@ -152,7 +152,7 @@ The convention for the structure of the `meta` block is the above list in order.
 
 There are special rules regarding the Decoration tag: the only ones you would use for mob naming are `<bold>` and `<obfuscated>`. `<bold>` is applied to bosses whereas normal mobs do not have it, and `<obfuscated>` should only be used where it makes sense to do so.
 
-Bosses on a non-standard difficulty for a map have their names prefixed with `[DIFFICULTY]` with a color associated with that difficulty, e.g. `<#b90f0f>RIP</#b90f0f> <green>Some Zombie</green>`, however, you should not do the same for regular mobs.
+Bosses on a non-standard difficulty for a map have their names prefixed with `[DIFFICULTY]`, with [DIFFICULTY] being in all capitals, with a color associated with that difficulty, e.g. `<#b90f0f>RIP</#b90f0f> <green>Some Zombie</green>`, however, you should not do the same for regular mobs.
 
 These are the color hex codes for each difficulty:
 - `#4da8ff`: 0 stars (Undefined)
@@ -272,6 +272,68 @@ Main article:
 ## Goals
 
 The Goals property defines parts of mob behavior and the order that they should be accomplished in.
+
+It accepts a list where each member begins with `type: mob.goal_applier.collection` in order of priority, i.e. the applier collection that controls mobs breaking out of windows should always be the first member, and each has one or more `goalCreators`, which is also a list. Applier collections are executed one after another, but the children within one, given that there are multiple goal creators, are executed simultaneously if possible.
+
+This is a standard configuration our current possible goals appear in:
+```yml
+goals:
+  - type: mob.goal_applier.collection
+    goalCreators:
+      - type: zombies.mob.goal.break_window
+        breakTicks: 20
+        breakCount: 1
+        breakRadius: 0.5
+
+  - type: mob.goal_applier.collection
+    goalCreators:
+      - type: mob.goal.melee_attack
+        cooldown: 20
+        range: 0.25
+
+      - type: mob.goal.follow_entity
+        selector:
+          type: mob.selector.entities_in_area
+          originSelector:
+            type: mob.selector.self
+          validator: /alivePlayers
+          target: PLAYERS
+          limit: 1
+        retargetInterval: 20
+        followRange: 1024
+```
+
+Our Zombies-specific goal creators are:
+- `zombies.mob.goal.break_window`: This defines window-breaking as part of a mob's behavior. It has several modifiers:
+  
+  `breakTicks`: Whole number in ticks, measures the time between each attempt at breaking a window.
+  
+  `breakCount`: Whole number, measures amount of blocks broken per attempt.
+
+  `breakRadius`: Double in block length, measures how far away a mob must be from a window to attempt breaking it.
+
+Our generic goal creators are:
+- `mob.goal.melee_attack`: If you include this as part of a mob's config, it will perform a melee attack every time its target is in range. It must be coupled with `mob.goal.follow_entity` for the sake of the selector. It has several modifiers:
+
+  `cooldown`: Whole number in ticks, measures the amount of time between each attempt at an attack.
+  
+  `range`: Double in block length, measures how far away a mob must be from its target to attempt an attack.
+
+  `bypassArmor`: Boolean value that determines whether a mob's melee attack ignores its target's armor. Defaults to false, so it isn't typically included.
+
+  Damage is managed by the `generic.attack_damage` attribute. Skills inflicted with each melee attack are determined by the `ATTACK` trigger.
+
+- `mob.goal.follow_entity`: This enables a mob to pathfind to its target. It has several modifiers:
+
+  `selector`: [link]
+
+  `retargetInterval`: Whole number in ticks, measures the amount of time that passes before a mob recalculates the closest match to the selector's validator.
+
+ `followRange`: Double in block length, measures the maximum distance at which a mob will try to pathfind to a target.
+
+`mob.goal.melee_attack` and `mob.goal.follow_entity` should always be part of the same applier collection.
+
+Any of these can be omitted depending on the situation, i.e. a projectile would lack `goals` entirely and a fully ranged mob would not have the melee attack goal.
 
 ## Custom Element Paths
 
