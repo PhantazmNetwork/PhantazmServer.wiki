@@ -154,6 +154,21 @@ There are special rules regarding the Decoration tag: the only ones you would us
 
 Bosses on a non-standard difficulty for a map have their names prefixed with `[DIFFICULTY]` with a color associated with that difficulty, e.g. `<#b90f0f>RIP</#b90f0f> <green>Some Zombie</green>`, however, you should not do the same for regular mobs.
 
+These are the color hex codes for each difficulty:
+- `#4da8ff`: 0 stars (Undefined)
+- `#4de1ff`: 1 star (Easy)
+- `#57ff4d`: 2 stars (Normal)
+- `#f5ff4d`: 3 stars (Hard)
+- `#ff1f1f`: 4 stars (RIP)
+- `#b90f0f`: 5 stars (Cursed)
+- `#c515a4`: 6 stars (Forsaken)
+- `#660f9b`: 7 stars (Doomed)
+- `#3410ad`: 8 stars (Infernal)
+- `#1d0c58`: 9 stars (Maledict)
+- `#120c27`: 10 stars (Abominable)
+
+Do not use the above in a standard difficulty for a given map.
+
 ## Extra
 
 The `extra` property is similar to `meta` but contains modifiers that are largely Zombies-specific.
