@@ -329,7 +329,7 @@ Our generic goal creators are:
 
   `retargetInterval`: Whole number in ticks, measures the amount of time that passes before a mob recalculates the closest match to the selector's validator.
 
- `followRange`: Double in block length, measures the maximum distance at which a mob will try to pathfind to a target.
+  `followRange`: Double in block length, measures the maximum distance at which a mob will try to pathfind to a target.
 
 `mob.goal.melee_attack` and `mob.goal.follow_entity` should always be part of the same applier collection.
 
