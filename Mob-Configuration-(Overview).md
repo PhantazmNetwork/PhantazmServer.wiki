@@ -267,7 +267,7 @@ The typical convention for the `attributes` block is to follow it as outlined in
 
 ## Skills
 
-Main article:
+Main article: _[Skills](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills))_
 
 ## Goals
 
