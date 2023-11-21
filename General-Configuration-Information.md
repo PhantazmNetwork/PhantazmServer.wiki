@@ -12,14 +12,14 @@ lineOfText2: You can write text without quoting it unless you use certain specia
 listOfValues: [ this is the first value, this is the second value ]
 number: 100
 subConfiguration:
-    subValue: 10
-    subText: this is a bit of nested configuration
+  subValue: 10
+  subText: this is a bit of nested configuration
 listOfObjects:
-    - name: This is the first in a list of objects!
-      value: 10
+  - name: This is the first in a list of objects!
+    value: 10
 
-    - name: This is the second in a list of objects!
-      value: 11
+  - name: This is the second in a list of objects!
+    value: 11
 ```
 
 The core concept of YAML (or any configuration format for that matter) is the *key-value pair*, which can be thought of as some arbitrary value (types of values include text, a number, a list of values, more key-value pairs, etc.) that is associated with a single *key*, acting as its name. 
@@ -44,18 +44,18 @@ Lists of values can be defined using square brackets `[` and `]` and separated b
 ```yml
 playersInGame: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
 playersInGameOnSeparateLines:
-    - "Steank"
-    - "TachibanaYui"
-    - "Typhoon_Alex"
+  - "Steank"
+  - "TachibanaYui"
+  - "Typhoon_Alex"
 ```
 
 Keys can point to additional blocks of configuration. This is used to categorize and organize related groups of values. For example:
 
 ```yml
 powerupStates:
-    instaKill: true
-    doubleGold: true
-    extraHealth: false
+  instaKill: true
+  doubleGold: true
+  extraHealth: false
 
 livingPlayers: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
 ```
@@ -64,35 +64,35 @@ livingPlayers: [ "Steank", "TachibanaYui", "Typhoon_Alex" ]
 
 ```yml
 players:
-    - name: "Steank"
-      coins: 1000
-      isAlive: true
+  - name: "Steank"
+    coins: 1000
+    isAlive: true
 
-    - name: "TachibanaYui"
-      coins: 1000
-      isAlive: true
+  - name: "TachibanaYui"
+    coins: 1000
+    isAlive: true
 
-    - name: "Typhoon_Alex"
-      coins: 1000
-      isAlive: false
+  - name: "Typhoon_Alex"
+    coins: 1000
+    isAlive: false
 ```
 
 Note the presence of a `-` character before the first key-value pair in every configuration block. This indicates the block is a member of a list. Therefore, it's acceptable for the keys `name`, `coins`, and `isAlive` to be repeated, even though they are the same indentation level, since they are actually all in their own separate blocks. However, the following example is *not* valid:
 
 ```yml
 players:
-    - name: "Steank"
-      coins: 1000
-      isAlive: true
+  - name: "Steank"
+    coins: 1000
+    isAlive: true
 
-    - name: "TachibanaYui"
-      coins: 1000
-      coins: 2000
-      isAlive: true
+  - name: "TachibanaYui"
+    coins: 1000
+    coins: 2000
+    isAlive: true
 
-    - name: "Typhoon_Alex"
-      coins: 1000
-      isAlive: false
+  - name: "Typhoon_Alex"
+    coins: 1000
+    isAlive: false
 ```
 
 The second entry in the list has the `coins` key twice, which is not allowed.
@@ -151,8 +151,8 @@ otherValue: false
 ```yml
 values: [ 10, 'some text' ]
 otherValues:
-    - 10
-    - 'some text'
+  - 10
+  - 'some text'
 ```
 
 </td>
@@ -166,15 +166,15 @@ Lists can either be defined using `[` and `]`, and separating entries with `,`, 
 
 ```yml
 values: 
-    isOnFire: true
-    height: 2
-    width: 1
+  isOnFire: true
+  height: 2
+  width: 1
 ```
 
 </td>
 <td>
 
-Blocks must be indented by exactly 4 spaces, and each key-value pair of the indented block must be at the same indentation level as the others. Blocks are sometimes referred to as *maps*, and are said to be "nested", which references how they are indented inside some other area in the configuration file.
+Blocks must be indented by exactly 2 spaces, and each key-value pair of the indented block must be at the same indentation level as the others. Blocks are sometimes referred to as *maps*, and are said to be "nested", which references how they are indented inside some other area in the configuration file.
 
 </td>
   </tr>
@@ -203,9 +203,9 @@ Most YAML documents, except for the most simple, will make some use of nested co
 ```yml
 equipmentName: pistol
 stats: # Stats defines a nested configuration block
-    reloadTime: 10
-    maxAmmo: 50
-    maxClip: 16
+  reloadTime: 10
+  maxAmmo: 50
+  maxClip: 16
 ```
 
 When working with these, it is *extremely important* to keep the indentation consistent. Take the below example:
@@ -213,30 +213,30 @@ When working with these, it is *extremely important* to keep the indentation con
 ```yml
 equipmentName: pistol
 stats: # Stats defines a nested configuration block
-    reloadTime: 10
-    maxAmmo: 50
-   maxClip: 16 # maxClip is less indented than its neighbors so this file won't work!
+  reloadTime: 10
+  maxAmmo: 50
+ maxClip: 16 # maxClip is less indented than its neighbors so this file won't work!
 ```
 
-Indented key-value pairs should have exactly 4 spaces before them, per each level of indentation needed. However, there is one exception to this, when lists of blocks are involved:
+Indented key-value pairs should have exactly 2 spaces before them, per each level of indentation needed. However, there is one exception to this, when lists of blocks are involved:
 
 ```yml
 players:
-    - name: "Steank" 
-      coins: 1000
-      isAlive: true
+  - name: "Steank" 
+    coins: 1000
+    isAlive: true
 
-    - name: "TachibanaYui"
-      coins: 1000
-      coins: 2000
-      isAlive: true
+  - name: "TachibanaYui"
+    coins: 1000
+    coins: 2000
+    isAlive: true
 
-    - name: "Typhoon_Alex"
-      coins: 1000
-      isAlive: false
+  - name: "Typhoon_Alex"
+    coins: 1000
+    isAlive: false
 ```
 
-When defining these, include 4 spaces before the `-` symbol, then a single additional space, then the key-value pair. Subsequent key-value pairs in the same block should be aligned with the first. 
+When defining these, include 2 spaces before the `-` symbol, then a single additional space, then the key-value pair. Subsequent key-value pairs in the same block should be aligned with the first. 
 
 ### Handling of text values
 
@@ -280,7 +280,7 @@ If you want the text to contain a single quote, just type two of them together: 
   * Lists
   * Blocks (maps)
 * Indentation must be kept consistent to avoid issues.
-  * Use 4 spaces for each level of indentation
+  * Use 2 spaces for each level of indentation
   * When indenting lists of blocks, keep the key-value pairs of the block aligned with each other
 * Text should generally be single-quoted, 'like this', unless you know what you're doing.
 
@@ -316,19 +316,19 @@ delegatePath: ./delegate
 interactorPaths: [ ./firstInteractor, ./secondInteractor ]
 
 delegate: 
-    type: zombies.map.shop.predicate.uuid
-    uuids: [ '6458e77a-f565-4374-9de7-c2a20be572f3' ]
-    blacklist: false
+  type: zombies.map.shop.predicate.uuid
+  uuids: [ '6458e77a-f565-4374-9de7-c2a20be572f3' ]
+  blacklist: false
 
 firstInteractor:
-    type: zombies.map.shop.interactor.messaging
-    messages: [ 'You're Steank, and you activated this shop.' ]
-    broadcast: false
+  type: zombies.map.shop.interactor.messaging
+  messages: [ 'You're Steank, and you activated this shop.' ]
+  broadcast: false
 
 secondInteractor:
-    type: zombies.map.shop.interactor.messaging
-    messages: [ 'Steank activated a completely useless shop.' ]
-    broadcast: true
+  type: zombies.map.shop.interactor.messaging
+  messages: [ 'Steank activated a completely useless shop.' ]
+  broadcast: true
 ```
 
 First, a bit of clarification. The element `zombies.map.shop.predicate.interacting` is a *shop predicate*. What shop predicates are is explained in detail in the shop configuration page. Simply put, they are conditions that are checked in order to determine if a player attempting to activate a shop should be able to do so. `zombies.map.shop.predicate.interacting` is a special kind of predicate that checks *another* predicate, and, if the delegate passes its check, activates an *interactor*. Shop interactors are elements that perform an action, which can be anything from giving the player equipment, taking coins from them, or broadcasting a message in chat.
@@ -357,13 +357,13 @@ Absolute paths start at the root of the configuration. This is *usually* the top
 
 ```yml
 someNestedElement:
-    type: zombies.map.shop.predicate.interacting
-    delegatePath: /parent/delegate
-    interactorPaths: [ ]
+  type: zombies.map.shop.predicate.interacting
+  delegatePath: /parent/delegate
+  interactorPaths: [ ]
 
 parent:
-    delegate: 
-        # ...
+  delegate: 
+    # ...
 ```
 
 `delegatePath` starts with a `/`, so it looks for a key named `parent` at the root of the configuration. In the case of shops, this is the outermost indentation level of the file.
@@ -374,13 +374,13 @@ Now, a simple relative path:
 
 ```yml
 someNestedElement:
-    type: zombies.map.shop.predicate.interacting
-    delegatePath: ./parent/delegate
-    interactorPaths: [ ]
+  type: zombies.map.shop.predicate.interacting
+  delegatePath: ./parent/delegate
+  interactorPaths: [ ]
 
-    parent:
-        delegate: 
-            # ...
+  parent:
+    delegate: 
+      # ...
 ```
 
 This time, `delegatePath` starts with a `.`. This command essentially means "check for the next path key in the same indentation level as the current element". So, with that in mind, we check for a key named `parent` at the same indentation level as our element. As you can see, such a key exists, so we move on as usual, checking for a key named `delegate` inside `parent`. There is one, so we successfully located our linked element.
@@ -389,23 +389,19 @@ Finally, the other kind of relative path:
 
 ```yml
 outer:
-    someNestedElement:
-        type: zombies.map.shop.predicate.interacting
-        delegatePath: ../parent/delegate
-        interactorPaths: [ ]
+  someNestedElement:
+    type: zombies.map.shop.predicate.interacting
+    delegatePath: ../parent/delegate
+    interactorPaths: [ ]
 
-    parent:
-        delegate: 
-            # ...
+  parent:
+    delegate: 
+      # ...
 ```
 
 Firstly, the path starts with `..`, so it means we're evaluating a path relative to the element in which it is defined. `..` means "check for the next path key an indentation level below the current element". With that in mind, we check for a key named `parent`. The indentation level of our current element is 2, so we want to check for `parent` at indentation level 1. It exists, so we move on to `delegate`, now searching inside `parent`, and we've found our element. 
 
-Note: When using a path to refer to an index of a list, the *first* element of the list can be accessed with the name `0`, the second `1`, and so on.
-
-### Warning Regarding Absolute Paths
-
-In general, when configuring, you should **avoid** using absolute paths. Recall that it was said the root of the configuration is *usually* the lowest indentation level in the current file. However, this is not necessarily the case. Future changes to the codebase might bulk-load elements from an entire directory tree, in which case an absolute path would point somewhere completely different, but relative paths would work unchanged. However, such a change would also allow one to reference elements in completely different files, for enhanced organization. 
+Note: When using a path to refer to an index of a list, the *first* element of the list can be accessed with the name `0`, the second `1`, and so on. 
 
 ### Justification
  
@@ -422,4 +418,3 @@ Paths are useful because they allow you to structure and organize your configura
   * Relative paths starting with only `.` are evaluated from the indentation level of the element they are contained in 
   * Relative paths starting with `..` are evaluated from one indentation level lower than the element they are contained in
 * Documentation for all of the element types, as well as what they do, can be found in their appropriate wiki pages
-* Avoid using absolute paths
