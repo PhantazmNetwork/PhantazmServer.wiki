@@ -11,7 +11,7 @@ Skills are defined in the `type` property of each `skills` member.
 
 One essential part of all skills is defining their triggers, i.e. the conditions under which they activate. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
 
-All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own). Because of this distinction, it defaults to `EMPTY` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` node out of the skill's configuration.
+All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own). Because of this distinction, it defaults to `null` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` node out of the skill's configuration.
 
 This is an example of a skill with a trigger, which plays the thunder sound when the mob spawns:
 ```yml
@@ -29,13 +29,10 @@ The following is a list of all the currently available triggers:
 - `DEATH`: A skill is executed when the mob dies.
 - `INTERACT`: A skill is executed whenever the player interacts with the mob (by right-clicking).
 - `TICK`: A skill is executed 20 times per second.
-- `EMPTY`: Default.
 
 ### Convention
 
 All skills in the list are sorted according to their `trigger` property; e.g. skills that execute on `SPAWN` are higher in the list than `ATTACK`, and so on, based on the above order. Outside of a couple of specific cosmetic skills, there is no special rule for sorting _within_ each trigger category.
-
-Do not include `trigger: EMPTY` as part of any skill. It's already implied by the lack of the property.
 
 ## Skill Selectors
 
