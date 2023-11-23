@@ -3,7 +3,7 @@
 
 All skills belong to the `skills` list in a mob's config file, and can be each other's delegate (child) given that the parent skill allows for it.
 
-Much like other configs, the child nodes of their respective blocks can be in any order, but understand that the form a skill appears in on this page is the convention. The convention for the ordering of the `skills` list itself is determined by the trigger, but more on that in its respective section.
+Much like other configs, the child properties of their respective blocks can be in any order, but understand that the form a skill appears in on this page is the convention. The convention for the ordering of the `skills` list itself is determined by the trigger, but more on that in its respective section.
 
 Skills are defined in the `type` property of each `skills` member.
 
@@ -11,7 +11,7 @@ Skills are defined in the `type` property of each `skills` member.
 
 One essential part of all skills is defining their triggers, i.e. the conditions under which they activate. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
 
-All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own). Because of this distinction, it defaults to `null` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` node out of the skill's configuration.
+All skills need some kind of trigger, but not all skills need the `trigger` property; skills can be activated by other skills, some skills can be used as skill activators themselves (including their own). Because of this distinction, it defaults to `null` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` property out of the skill's configuration.
 
 This is an example of a skill with a trigger, which plays the thunder sound when the mob spawns:
 ```yml
@@ -42,13 +42,13 @@ Most skills have a `selector` property that defines _where_ or _on whom_ the ski
 
 `type: mob.selector.self`
 
-This targets the mob executing the skill. Has no additional nodes.
+This targets the mob executing the skill. Has no additional properties.
 
 ### Last Hit Selector
 
 `type: mob.selector.last_hit`
 
-This targets the enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional nodes.
+This targets the enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional properties.
 
 ### Area Selector
 
@@ -64,11 +64,11 @@ validator:
   blacklist: false
 ```
 
-This targets entities in a given circular area based on the criteria defined within the selector's modifiers, which are as follows:
+This targets entities in a given spherical area based on the criteria defined within the selector's modifiers, which are as follows:
 
-- `originSelector`: This defines where the center of the circle is, from which specific entities will be searched. Accepts all the same selectors listed in this section, e.g. `type: mob.selector.self` to have the circle originate from the mob itself.
+- `originSelector`: This defines where the center of the sphere is, from which specific entities will be searched. Accepts all the same selectors listed in this section, e.g. `type: mob.selector.self` to have the sphere originate from the mob itself.
 
-- `range`: This is the radius of the circle. Accepts any double value.
+- `range`: This is the radius of the sphere. Accepts any double value. Defaults to -1 (unlimited).
 
 - `target`: This is used for optimizing entity search. It's optional but, instead of leaving it out, applying appropriate values is highly advised to aid server performance. Defaults to `ENTITIES`.
 
@@ -80,5 +80,9 @@ This targets entities in a given circular area based on the criteria defined wit
   -  `EXPERIENCE_ORBS`: Experience orbs only. You'd never use this one, but it exists.
 
 - `validator`: [link]
+
+- `limit`: The maximum number of entities that can be targeted. Accepts a whole number, and defaults to -1 (unlimited).
+
+- `limitSelf`: Whether this mob is exempt from targeting itself, in case that the selector deems it valid. Defaults to true (exempt).
 
 ## Skill Validators
