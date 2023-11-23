@@ -11,7 +11,7 @@ Skills are defined in the `type` property of each `skills` member.
 
 One essential part of all skills is defining their triggers, i.e. _why_ they're being executed. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
 
-All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own).
+All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own). Because of this distinction, it defaults to `EMPTY` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` node out of the skill's configuration.
 
 This is an example of a skill with a trigger, which plays the thunder sound when the mob spawns:
 ```yml
@@ -21,3 +21,67 @@ This is an example of a skill with a trigger, which plays the thunder sound when
       type: mob.selector.self
     sound: { name: 'minecraft:entity.lightning_bolt.thunder', source: PLAYER, volume: 100.0, pitch: 1.0 }
 ```
+
+The following is a list of all the currently available triggers:
+- `SPAWN`: A skill is executed when the mob spawns.
+- `ATTACK`: A skill is executed whenever the mob performs a melee attack, or collision in case of projectiles.
+- `DAMAGED`: A skill is executed whenever the mob takes damage.
+- `DEATH`: A skill is executed when the mob dies.
+- `INTERACT`: A skill is executed whenever the player interacts with the mob (by right-clicking).
+- `TICK`: A skill is executed 20 times per second.
+- `EMPTY`: Default.
+
+### Convention
+
+All skills in the list are sorted according to their `trigger` property; e.g. skills that execute on `SPAWN` are higher in the list than `ATTACK`, and so on, based on the above order. Outside of a couple of specific cosmetic skills, there is no special rule for sorting _within_ each trigger category.
+
+Do not include `trigger: EMPTY` as part of any skill. It's already implied by the lack of the property.
+
+## Skill Selectors
+
+Most skills have a `selector` property that defines _where_ or _on whom_ the skill is executed. Each selector has a child `type` property, which determines what kind of selector it is and all the associated modifiers.
+
+### Self Selector
+
+`type: mob.selector.self`
+
+This targets the mob executing the skill. Has no additional nodes.
+
+### Last Hit Selector
+
+`type: mob.selector.last_hit`
+
+This targets the enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional nodes.
+
+### Area Selector
+
+```yml
+type: mob.selector.entities_in_area
+originSelector:
+  type: mob.selector.self
+range: 11
+target: PLAYERS
+validator:
+  type: zombies.mob.validator.zombies_player
+  states: [ zombies.player.state.alive ]
+  blacklist: false
+```
+
+This targets entities in a given circular area based on the criteria defined within the selector's modifiers, which are as follows:
+
+- `originSelector`: This defines where the center of the circle is, from which specific entities will be searched. Accepts all the same selectors listed in this section, e.g. `type: mob.selector.self` to have the circle originate from the mob itself.
+
+- `range`: This is the radius of the circle. Accepts any double value.
+
+- `target`: This is used for optimizing entity search. It's optional but, instead of leaving it out, applying appropriate values is highly advised to aid server performance. Defaults to `ENTITIES`.
+
+  Accepted values are:
+  -  `ENTITIES`: Everything that Minecraft considers an entity.
+  -  `LIVING_ENTITIES`: Players and all entities that have pathfinding. Any entity type can be subject to pathfinding, including items, armor stands... but are only considered for this category if they include it.
+  -  `PLAYERS`: Players only.
+  -  `ITEMS`: Items only.
+  -  `EXPERIENCE_ORBS`: Experience orbs only. You'd never use this one, but it exists.
+
+- `validator`: [link]
+
+## Skill Validators
