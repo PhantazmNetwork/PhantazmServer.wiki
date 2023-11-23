@@ -29,6 +29,7 @@ The following is a list of all the currently available triggers:
 - `DEATH`: A skill is executed when the mob dies.
 - `INTERACT`: A skill is executed whenever the player interacts with the mob (by right-clicking).
 - `TICK`: A skill is executed 20 times per second.
+- `null`: This is not a "legitimate" trigger, but the value an empty trigger resolves to whenever a trigger can't be used. Do not include this in the config.
 
 ### Convention
 
