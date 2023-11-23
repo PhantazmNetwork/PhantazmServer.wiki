@@ -261,6 +261,8 @@ We also add some of our own. In general, they are prefixed by `phantazm.`:
 
 - `phantazm.headshot_multiplier`: This determines the damage taken by a mob on a headshot. Its value is a percentage as decimal. Defaults to 1.
 
+One thing of note is that our server has a much higher cap for the armor and health attributes than what's listed on the wiki.
+
 ### Convention
 
 The typical convention for the `attributes` block is to follow it as outlined in the wiki page. Do not include the useless attribute keys. All Phantazm attributes should be in order _after_ Minecraft's generic ones.
