@@ -9,7 +9,7 @@ Skills are defined in the `type` property of each `skills` member.
 
 ## Skill Triggers
 
-One essential part of all skills is defining their triggers, i.e. _why_ they're being executed. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
+One essential part of all skills is defining their triggers, i.e. the conditions under which they activate. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
 
 All skills need some kind of trigger, but not all skills need the `trigger` property; some skills can be activated by other skills, some skills are triggers themselves (including their own). Because of this distinction, it defaults to `EMPTY` so if there's a skill that doesn't make use of an explicit trigger, you should leave the `trigger` node out of the skill's configuration.
 
