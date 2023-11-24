@@ -394,3 +394,14 @@ This skill plays a sound in two different ways depending on the state of the `br
 
 - `broadcast`: This is a boolean value that controls whether a sound is sent to everyone or not. It defaults to true (sent to everyone).
 
+The following are valid values for source and when to use them:
+- `MASTER`: Never use this one. In order to turn off your effect, a player would have to mute Minecraft.
+- `MUSIC`: Never use this one, not even for musical compositions. A player should be able to turn off the OST independent of everything else.
+- `RECORD`: Use it for playing music discs and our homemade compositions.
+- `WEATHER`: This one is not a hard no, but it's _extremely unlikely_ that you'll ever use it. Use it only if you have a very good reason to do so.
+- `BLOCK`: Use it for in-map interactions and some kinds of environmental obstacles. INTERACT trigger on mobs does not count.
+- `HOSTILE`: The bulk of `play_sound` instances within mob configs will use this one. If it's produced by a hostile mob, it falls under this category.
+- `NEUTRAL`: Use it for sounds produced by non-hostile mobs, if you include them.
+- `AMBIENT`: Use it for ambient sounds produced by the environment. Certain, "dynamic" environmental obstacles such as falling rocks don't count as ambience for this purpose. You are unlikely to use this one in mob configs; it's more suited towards round and map configs.
+- `PLAYER`: Use it for sounds that are produced by the players or effects afflicting them, e.g. the sound of one burning.
+- `VOICE`: Never use this one. Reserved for Narrator.
