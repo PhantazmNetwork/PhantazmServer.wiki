@@ -405,3 +405,5 @@ The following are valid values for source and when to use them:
 - `AMBIENT`: Use it for ambient sounds produced by the environment. Certain, "dynamic" environmental obstacles such as falling rocks don't count as ambience for this purpose. You are unlikely to use this one in mob configs; it's more suited towards round and map configs.
 - `PLAYER`: Use it for sounds that are produced by the players or effects afflicting them, e.g. the sound of one burning.
 - `VOICE`: Never use this one. Reserved for Narrator.
+
+### Particles
