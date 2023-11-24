@@ -53,7 +53,7 @@ This targets the mob executing the skill. Has no additional properties.
 type: mob.selector.last_hit
 ```
 
-This targets the enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional properties.
+This targets the last enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional properties.
 
 ### Area Selector
 
