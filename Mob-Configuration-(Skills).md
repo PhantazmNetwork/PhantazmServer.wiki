@@ -148,6 +148,9 @@ In its baseline form, this validator ensures filtering of players that are part 
 
   Accepted states are:
   - `zombies.player.state.alive`: Targets alive players.
+  - `zombies.player.state.knocked`: Targets players that have been knocked down.
+  - `zombies.player.state.dead`: Targets dead players.
+  - `zombies.player.state.quit`: Targets players that quit the match.
  
 - `blacklist`: This toggles whether the `states` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `states` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
 
