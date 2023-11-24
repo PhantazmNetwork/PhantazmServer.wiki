@@ -289,7 +289,7 @@ delegate:
   (another skill to be activated)
 ```
 
-The temporal skill is used to limit the duration length of certain skills that would otherwise last until the end of the game. It has no effect on most skills when passed into its delegate, but those that it affects are noted as such in their respective sections.
+The temporal skill is used to limit the duration length of certain skills that would otherwise last until the mob dies. It has no effect on most skills when passed into its delegate, but those that it affects are noted as such in their respective sections.
 
 - `minDuration`: Minimum length of the effect. Measured in ticks as whole numbers.
 
