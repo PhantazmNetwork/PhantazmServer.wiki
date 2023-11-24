@@ -131,7 +131,7 @@ Used to validate that the executing mob has line of sight on the targets, where 
 
 **NOTE:** In some applications, this is currently not working as intended.
 
-### Multiple Validators - AND
+### Multiple Validators - AND, OR
 
 ```yml
 type: mob.validator.and
@@ -142,16 +142,12 @@ While it still would be a child of the `validator` property, this doesn't functi
 
 - `validators`: This is a list that stores all the validators that need to be chained together. For cleanliness, we recommend that you define these validators as Element paths and only include said paths in the list.
 
-### Multiple Validators - OR
+The OR version only needs one validator to succeed in order for it to return true.
 
 ```yml
 type: mob.validator.or
 validators: [ /validator1, /validator2 ]
 ```
-
-While it still would be a child of the `validator` property, this doesn't function as a filter itself. Rather, it's a meta validator that is used to include multiple validators as part of the same filter -- and only one has to succeed in order for it to return true. It has one modifier:
-
-- `validators`: This is a list that stores all the validators that need to be chained together. For cleanliness, we recommend that you define these validators as Element paths and only include said paths in the list.
 
 ### Validate Player States
 
