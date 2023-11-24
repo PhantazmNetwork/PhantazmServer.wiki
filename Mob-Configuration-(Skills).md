@@ -181,3 +181,35 @@ alivePlayers:
 ```
 
 The reason why this is important is because all instances of `mob.goal.follow_entity` must filter for alive players only, regardless of what validators are required by other skills and goals. The path should also ideally be called `alivePlayers` everywhere for consistency between files. Add it right after the `goals` block.
+
+## Skills - Meta Skills
+
+'Meta skills' are defined as having no effect on their own, but they act complementary to other skills.
+
+### Timer
+
+```yml
+type: mob.skill.timer
+interval: 200
+requiresActivation: true
+resetOnActivation: true
+repeat: 1
+delegate:
+  [another skill to be activated]
+```
+
+The timer skill is a versatile one, as it can be used to introduce delays in execution of skills in the same "group", establish a looping, continual execution of some skill from one arbitrary condition to another, and replace triggers in some circumstances because it runs independently of one (unless `requiresActivation` is set to true) and activates other skills.
+
+Its modifiers are the following:
+
+- `interval`: Time between each repeat (delegate skill being activated). Its unit is a whole number in ticks that has no default so it has to be set every time.
+
+- `requiresActivation`: Boolean that toggles whether something else needs to activate the timer for it to count down. Defaults to false, meaning that the timer will count down since the mob spawns regardless of where it is, and is necessary to set to true in order to properly use triggers and timers as delegates of another.
+
+- `resetOnActivation`: Boolean that toggles whether the countdown is reset every time the skill is activated, without activating the delegate. Defaults to false (no), otherwise `requiresActivation` must be set to true as well.
+
+- `repeat`: A whole number that represents how many times a timer can loop after being activated. Defaults to -1 (unlimited).
+
+- `delegate`: The skill that is activated at the end of each countdown. Accepts a single skill as a block (not a list).
+
+### Random Timer
