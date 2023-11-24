@@ -317,7 +317,80 @@ To prevent config duplication and desynchronization, it's highly preferred to us
 
 "Cosmetic skills" either:
 
-- have a perceptible effect of some kind but do not have a direct effect on gameplay, or
+- have a perceptible effect of some kind but do not have a direct one on gameplay, or
 
-- do have a direct effect on gameplay but only when it's caused by changing a player's GUI, without any other interactions that would cause such.
+- do have a direct effect on gameplay but only when it's caused by changing a player's GUI, without any other interactions that would result in such.
+
+### Send Message
+
+```yml
+type: mob.skill.send_message
+message: <yellow>This is a <b>message</b> with <red><b>MiniMessage</b></red> formatting.</yellow>
+selector:
+  (some selector)
+```
+
+This skill sends a message in chat of all selected entities using the MiniMessage format.
+
+- `message`: The message in question. It does not need to be enclosed in quotes.
+
+- `selector`: The entities to whose chat the message is sent. For obvious reasons, the selector should look for players only — the skill has no effect on mobs.
+
+### Mob Healthbar
+
+```yml
+type: mob.skill.show_healthbar
+bar: '<#6b6f80>[<healthbar:bar_component:|:color_start:#dd3e28:color_end:#34bf25:missing_color:gray>]</#6b6f80>'
+barWidth: 20
+```
+
+This skill displays a healthbar (name) above a mob that dynamically updates with its health. The above example implementation is the standard used across our mob files; you can just copy-paste it from here.
+
+All bosses should have it, and it depends on a case-by-case basis for other non-standard mobs. It overrides `customName` as the visible nametag.
+
+**Note:** it does not need a trigger. Simply including it as-is in the root of `skills` will make it work.
+
+- `bar`: Enclosed in single quotes, this configures how the bar looks.
+
+  The MiniMessage color tags on the outside, `<#6b6f80>`, define the color of the entire frame which includes the square brackets at either end of the healthbar. `healthbar:` defines the start of a healthbar tag, `bar_component:|:` defines the character out of which a healthbar is made out of (`|`, or _pipe_, by our convention), `color_start:#dd3e28:` is the color of the healthbar when it's full, `color_end:#34bf25:` is the "target color", and `missing_color:gray` colors the bar components that represent lost health.
+
+  With each bar lost, the starting color degrades, through the spectrum like a gradient, into the target color (the color that it would have when health is empty).
+
+- `barWidth`: This controls how many `bar_component`s a healthbar is made out of. Accepts whole numbers.
+
+### Play Sound
+
+```yml
+type: mob.skill.play_sound
+selector:
+  (some selector)
+sound: { name: 'minecraft:entity.zombie.hurt', source: HOSTILE, volume: 1.5, pitch: 1.0 }
+broadcast: false
+```
+
+This skill plays a sound in two different ways depending on the state of the `broadcast` toggle.
+
+- `selector`: The selector is used to choose the origin of a sound effect.
+
+  If `broadcast` is set to false, only the selector's target will hear the sound (and also be its origin). In this case, the selector should always aim for players since there's no point for mobs to have the sound played to them.
+
+  If `broadcast` is set to true, the sound is sent to everyone and players will hear it originate from the selector. Whether it's actually heard by them is dependent on the attenuation range.
+
+- `sound`: This defines a sound within curly braces.
+
+  - `name`: This property points to a Minecraft resource location for a certain sound, prefixed by `minecraft:`. The resource can be anything from [here.](https://minecraft.wiki/w/Sounds.json#Java_Edition_values)
+
+  - `source`: This property controls what volume slider the sound will be a part of on players' clients.
+
+  - `volume`: The naming of this property is slightly misleading — as it's based on the property of same function and name in Minecraft, there's nothing we can do about it. It accepts a double value that is equal to 0 or above.
+
+    Volume controls the actual volume up to the value of 1, which is default for most Minecraft sound effects, meaning that you can't make sounds louder other than through layering (i.e. firing multiple instances of the skill with the sound at the same time). Below 1, it only decreases it until its inaudible at 0.
+
+    Above 1, it only affects attenuation (the drop-off range).
+
+  - `pitch`: This is a double value between 0.5 and 2 that controls the pitch of the sound. Values below 0.5 default to 0.5, and values above 2 default to 2.
+
+    Values below 1 lower the pitch _and_ slow down the sound. Values above 1 raise the pitch _and_ speed up the sound.
+
+- `broadcast`: This is a boolean value that controls whether a sound is sent to everyone or not. It defaults to true (sent to everyone).
 
