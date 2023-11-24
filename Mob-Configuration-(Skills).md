@@ -9,6 +9,8 @@ Skills are defined in the `type` property of each `skills` member.
 
 Unless part of Minecraft NBT or format strings, omit all of the parentheses, `()`, used in examples below.
 
+This page refers to grouped/related skills, where they're part of the same topmost parent skill, as "abilities" for brewity.
+
 ## Skill Triggers
 
 One essential part of all skills is defining their triggers, i.e. the conditions under which they activate. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
@@ -186,7 +188,7 @@ The reason why this is important is because all instances of `mob.goal.follow_en
 
 ## Skills - Meta Skills
 
-'Meta skills' are defined as having no effect on their own, but they act complementary to other skills.
+"Meta skills" are defined as having no effect on their own, but they act complementary to other skills.
 
 ### Timer
 
@@ -200,7 +202,7 @@ delegate:
   (another skill to be activated)
 ```
 
-The timer skill is a versatile one, as it can be used to introduce delays in execution of skills in the same "group", establish a looping, continual execution of some skill from one arbitrary condition to another, and replace triggers in some circumstances because it runs independently of one (unless `requiresActivation` is set to true) and activates other skills.
+The timer skill is a versatile one, as it can be used to introduce delays in execution of skills in the same ability, establish a looping, continual execution of some skill from one arbitrary condition to another, and replace triggers in some circumstances because it runs independently of one (unless `requiresActivation` is set to true) and activates other skills.
 
 Its modifiers are the following:
 
@@ -233,7 +235,9 @@ This skill is largely the same as a regular timer, with one notable difference: 
 
 - `maxInterval` Maximum interval length that the skill can execute its delegate on, measured in whole numbers as ticks. Must not be lower than `minInterval`.
 
-Besides its structure, the key difference between a timer and a random timer is that the latter randomizes the interval, within each range, every time a new countdown begins. The main purpose of this is to introduce an offset to mobs that spawn at the same time, so that they don't execute a skill simultaneously and make it appear more natural.
+Besides its structure, the key difference between a timer and a random timer is that the latter randomizes the interval, within each range, every time a new countdown begins. The main purpose of this is to introduce an offset to mobs that spawn at the same time, so that they don't execute an ability simultaneously and make it appear more natural.
+
+If you find yourself in a situation where you want to set `minInterval` and `maxInterval` to the same number, use the normal timer instead.
 
 Avoid using it too much and with too high of an interval range, as having some predictability is a good thing overall.
 
@@ -246,7 +250,7 @@ delegate:
   (skill that has a chance to activate)
 ```
 
-This skill "rolls a die" on behalf of its delegate, not activating the latter if it fails. Unlike timer, it needs an activator of some kind itself (e.g. trigger), but it still serves as an activator for its child skill.
+This skill "rolls a die" on behalf of its delegate, not activating the latter if it fails.
 
 Its modifiers are:
 
@@ -265,4 +269,55 @@ delegates:
 weights: [ 1, 1 ]
 ```
 
-This is a version of the random skill that always executes _one_ of its delegates, but each are given a different "weight", i.e. the _bias_ towards that skill being activated compared to its peers. For example, a skill with weight 1 is 1/2 as likely to be executed than a skill with weight 2.
+This is a version of the random skill that always executes _one_ of its delegates, but each are given a different "weight", i.e. the _bias_ towards that skill being activated compared to its peers. For example, a skill with weight 1 is 1/2 as likely to be executed than a skill with weight 2; the underlying function uses simple ratios to calculate this.
+
+- `delegates`: A list of skills to choose from. There must be at least one.
+
+- `weights`: A list of weights/bias, where each has to be a whole number. Each weight corresponds to the skill of the same index in above list.
+
+Note: If the weight array exceeds the delegate array, the excess weights are ignored. If the delegate array exceeds the weight array, the excess skills get assigned a weight of 1.
+
+### Temporal
+
+```yml
+type: mob.skill.temporal
+minDuration: 80
+maxDuration: 80
+delegate:
+  (another skill to be activated)
+```
+
+The temporal skill is used to limit the duration length of certain skills that would otherwise last until the end of the game. It has no effect on most skills when passed into its delegate, but those that it affects are noted as such in their respective sections.
+
+- `minDuration`: Minimum length of the effect. Measured in ticks as whole numbers.
+
+- `maxDuration`: Maximum length of the effect. Measured in ticks as whole numbers, but can't be lower than `minDuration`.
+
+- `delegate`: The skill to limit the duration of.
+
+The skill selects a random period of time within the given range. To force a set length (preferred), `minDuration` and `maxDuration` should have the same value.
+
+### Group
+
+```yml
+type: mob.skill.group
+delegates:
+  (another skill to be activated)
+```
+
+This skill is used as an "adapter" in situations where you want to assign multiple delegates to a skill that accepts only one. Its `delegates` field accepts a list of skills.
+
+Don't use it for skills that already accept a list of delegates. `weighted_random` is an exception to this rule if you want multiple skills activated simultaneously if the function selects the group skill.
+
+Don't use it in cases where there's only one delegate unless you plan to expand the ability later in development.
+
+To prevent config duplication and desynchronization, it's highly preferred to use one timer with this skill as its delegate, instead of several concurrent timers that are all functionally the same.
+
+## Skills - Cosmetic Skills
+
+"Cosmetic skills" either:
+
+- have a perceptible effect of some kind but do not have a direct effect on gameplay, or
+
+- do have a direct effect on gameplay but only when it's caused by changing a player's GUI, without any other interactions that would cause such.
+
