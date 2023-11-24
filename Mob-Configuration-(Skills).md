@@ -7,6 +7,8 @@ Much like other configs, the child properties of their respective blocks can be 
 
 Skills are defined in the `type` property of each `skills` member.
 
+Unless part of Minecraft NBT or format strings, omit all of the parentheses, `()`, used in examples below.
+
 ## Skill Triggers
 
 One essential part of all skills is defining their triggers, i.e. the conditions under which they activate. It's defined by the `trigger` property that is, by convention, always the first property underneath a skill's `type`.
@@ -99,7 +101,7 @@ Whenever they're present, they take the form of:
 ```yml
 validator:
   type: some.type
-  [additional modifiers]: [value]
+  (additional modifiers): (value)
 ```
 
 ### Always Validate
@@ -195,7 +197,7 @@ requiresActivation: true
 resetOnActivation: true
 repeat: 1
 delegate:
-  [another skill to be activated]
+  (another skill to be activated)
 ```
 
 The timer skill is a versatile one, as it can be used to introduce delays in execution of skills in the same "group", establish a looping, continual execution of some skill from one arbitrary condition to another, and replace triggers in some circumstances because it runs independently of one (unless `requiresActivation` is set to true) and activates other skills.
@@ -213,3 +215,54 @@ Its modifiers are the following:
 - `delegate`: The skill that is activated at the end of each countdown. Accepts a single skill as a block (not a list).
 
 ### Random Timer
+
+```yml
+type: mob.skill.random_timer
+minInterval: 200
+maxInterval: 250
+requiresActivation: true
+resetOnActivation: true
+repeat: 1
+delegate:
+  (another skill to be activated)
+```
+
+This skill is largely the same as a regular timer, with one notable difference: the `interval` property no longer exists and is replaced by two additional ones.
+
+- `minInterval`: Minimum interval length that the skill can execute its delegate on, measured in whole numbers as ticks.
+
+- `maxInterval` Maximum interval length that the skill can execute its delegate on, measured in whole numbers as ticks. Must not be lower than `minInterval`.
+
+Besides its structure, the key difference between a timer and a random timer is that the latter randomizes the interval, within each range, every time a new countdown begins. The main purpose of this is to introduce an offset to mobs that spawn at the same time, so that they don't execute a skill simultaneously and make it appear more natural.
+
+Avoid using it too much and with too high of an interval range, as having some predictability is a good thing overall.
+
+### Random (Chance)
+
+```yml
+type: mob.skill.random
+chance: 0.1
+delegate:
+  (skill that has a chance to activate)
+```
+
+This skill "rolls a die" on behalf of its delegate, not activating the latter if it fails. Unlike timer, it needs an activator of some kind itself (e.g. trigger), but it still serves as an activator for its child skill.
+
+Its modifiers are:
+
+- `chance`: The chance for the skill to activate its delegate. Accepts a double value between 0 and 1.
+
+- `delegate`: The skill that you want affected by RNG. Accepts a single skill as a block.
+
+### Random (Weighted Choice)
+
+```yml
+type: mob.skill.weighted_random
+delegates: 
+  - (skill 1)
+
+  - (skill 2)
+weights: [ 1, 1 ]
+```
+
+This is a version of the random skill that always executes _one_ of its delegates, but each are given a different "weight", i.e. the _bias_ towards that skill being activated compared to its peers. For example, a skill with weight 1 is 1/2 as likely to be executed than a skill with weight 2.
