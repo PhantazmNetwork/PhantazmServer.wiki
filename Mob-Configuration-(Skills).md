@@ -41,13 +41,17 @@ Most skills have a `selector` property that defines _where_ or _on whom_ the ski
 
 ### Self Selector
 
-`type: mob.selector.self`
+```yml
+type: mob.selector.self
+```
 
 This targets the mob executing the skill. Has no additional properties.
 
 ### Last Hit Selector
 
-`type: mob.selector.last_hit`
+```yml
+type: mob.selector.last_hit
+```
 
 This targets the enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional properties.
 
@@ -100,7 +104,9 @@ validator:
 
 ### Always Validate
 
-`type: mob.validator.always`
+```yml
+type: mob.validator.always
+```
 
 Used in places where having a validator is mandatory, but you want one that always returns true. No modifiers.
 
@@ -117,7 +123,9 @@ In limited-range projectiles, it's used as an additional safeguard by validating
 
 ### Validate Line of Sight
 
-`type: mob.validator.line_of_sight`
+```yml
+type: mob.validator.line_of_sight
+```
 
 Used to validate that the executing mob has line of sight on the targets, where needed. No modifiers.
 
