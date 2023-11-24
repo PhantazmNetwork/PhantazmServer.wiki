@@ -80,7 +80,7 @@ This targets entities in a given spherical area based on the criteria defined wi
   -  `ITEMS`: Items only.
   -  `EXPERIENCE_ORBS`: Experience orbs only. You'd never use this one, but it exists.
 
-- `validator`: [link]
+- `validator`: [Skill validators](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills)#skill-validators)
 
 - `limit`: The maximum number of entities that can be targeted. Accepts a whole number, and defaults to -1 (unlimited).
 
