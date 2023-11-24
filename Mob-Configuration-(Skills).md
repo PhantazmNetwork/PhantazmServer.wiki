@@ -9,7 +9,7 @@ Skills are defined in the `type` property of each `skills` member.
 
 Unless part of Minecraft NBT or format strings, omit all of the parentheses, `()`, used in examples below.
 
-This page refers to grouped/related skills, where they're part of the same topmost parent skill, as "abilities" for brewity.
+This page refers to grouped/related skills, where they're part of the same topmost parent skill, as "abilities" for brevity.
 
 ## Skill Triggers
 
