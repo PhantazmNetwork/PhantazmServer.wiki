@@ -87,3 +87,79 @@ This targets entities in a given spherical area based on the criteria defined wi
 - `limitSelf`: Whether this mob is exempt from targeting itself, in case that the selector deems it valid. Defaults to true (exempt).
 
 ## Skill Validators
+
+Validators carry out additional filtering in case of selectors, and are used by some skills to continually validate that their target is in an allowed state.
+
+Whenever they're present, they take the form of:
+
+```yml
+validator:
+  type:
+  [additional modifiers]:
+```
+
+### Always Validate
+
+`type: mob.validator.always`
+
+Used in places where having a validator is mandatory, but you want one that always returns true. No modifiers.
+
+### Validate Distance
+
+```yml
+type: mob.validator.distance
+distance: 10
+```
+
+In limited-range projectiles, it's used as an additional safeguard by validating that the target is within a certain distance of the shooting point, if the projectile death countdown can't be relied on. It has one modifier:
+
+- `distance`: Double value in blocks, measuring that the hit target isn't out of a projectile's range.
+
+### Validate Line of Sight
+
+`type: mob.validator.line_of_sight`
+
+Used to validate that the executing mob has line of sight on the targets, where needed. No modifiers.
+
+**NOTE:** In some applications, this is currently not working as intended.
+
+### Multiple Validators
+
+```yml
+type: mob.validator.and
+validators: [ /validator1, /validator2 ]
+```
+
+While it still would be a child of the `validator` property, this doesn't function as a filter itself. Rather, it's a meta validator that is used to include multiple validators as part of the same filter. It has one modifier:
+
+- `validators`: This is a list that stores all the validators that need to be chained together. For cleanliness, we recommend that you define these validators as Element paths and only include said paths in the list.
+
+### Validate Player States
+
+```yml
+type: zombies.mob.validator.zombies_player
+states: []
+blacklist: false
+```
+
+In its baseline form, this validator ensures filtering of players that are part of a Zombies scene. It has two additional modifiers:
+
+- `states`: List of specific player states that you want to target, if you don't want to target everyone.
+
+  Accepted states are:
+  - `zombies.player.state.alive`: Targets alive players.
+ 
+- `blacklist`: This toggles whether the `states` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `states` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
+
+### Validate Player States - Preset
+
+This is a preset with an Element path that, for our purposes, _must_ be used across all mob files except some projectiles.
+
+```yml
+alivePlayers:
+  type: zombies.mob.validator.zombies_player
+  states: [ zombies.player.state.alive ]
+  blacklist: false
+```
+
+The reason why this is important is because all instances of `mob.goal.follow_entity` must filter for alive players only, regardless of what validators are required by other skills and goals. The path should also ideally be called `alivePlayers` everywhere for consistency between files.
