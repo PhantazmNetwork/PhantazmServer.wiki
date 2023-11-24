@@ -94,8 +94,8 @@ Whenever they're present, they take the form of:
 
 ```yml
 validator:
-  type:
-  [additional modifiers]:
+  type: some.type
+  [additional modifiers]: [value]
 ```
 
 ### Always Validate
