@@ -173,9 +173,9 @@ In its baseline form, this validator ensures filtering of players that are part 
  
 - `blacklist`: This toggles whether the `states` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `states` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
 
-### Validate Player States - Preset
+### Validate Player States - Common Configuration
 
-This is a preset with an Element path that, for our purposes, _must_ be used across all mob files except some projectiles.
+This is a common config block that, for our purposes, _must_ be used across all mob files except some projectiles.
 
 ```yml
 alivePlayers:
@@ -184,4 +184,4 @@ alivePlayers:
   blacklist: false
 ```
 
-The reason why this is important is because all instances of `mob.goal.follow_entity` must filter for alive players only, regardless of what validators are required by other skills and goals. The path should also ideally be called `alivePlayers` everywhere for consistency between files.
+The reason why this is important is because all instances of `mob.goal.follow_entity` must filter for alive players only, regardless of what validators are required by other skills and goals. The path should also ideally be called `alivePlayers` everywhere for consistency between files. Add it right after the `goals` block.
