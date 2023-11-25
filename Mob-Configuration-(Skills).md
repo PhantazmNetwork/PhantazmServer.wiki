@@ -309,7 +309,7 @@ delegates:
 
 This skill is used as an "adapter" in situations where you want to assign multiple delegates to a skill that accepts only one. Its `delegates` field accepts a list of skills.
 
-Don't use it for skills that already accept a list of delegates. `weighted_random` is an exception to this rule if you want multiple skills activated simultaneously if the function selects the group skill.
+Don't use it for skills that already accept a list of delegates. `weighted_random` is an exception to this rule if you want multiple skills activated simultaneously when it selects a member of its list.
 
 Don't use it in cases where there's only one delegate unless you plan to expand the ability later in development.
 
@@ -409,3 +409,31 @@ The following are valid values for source and when to use them:
 - `VOICE`: Never use this one. Reserved for Narrator.
 
 ### Particles
+
+```yml
+type: mob.skill.spawn_particle
+selector:
+  (some selector)
+particle:
+  type: particle.wrapper
+  particle: block
+  variantData:
+    type: particle.variant_data.block
+    block: minecraft:redstone_block
+  distance: true
+  offsetX: 0.0
+  offsetY: 0.0
+  offsetZ: 0.0
+  data: 0.0
+  particleCount: 60
+  bounds:
+    origin:
+      x: 0.0
+      y: 1.0
+      z: 0.0
+    lengths:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+```
+
