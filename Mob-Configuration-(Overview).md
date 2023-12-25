@@ -327,7 +327,7 @@ Our generic goal creators are:
 
 - `mob.goal.follow_entity`: This enables a mob to pathfind to its target. It has several modifiers:
 
-  `selector`: [Skill selectors](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills)#skill-selectors)
+  `selector`: _[Skill selectors](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills)#skill-selectors)_
 
   `retargetInterval`: Whole number in ticks, measures the amount of time that passes before a mob recalculates the closest match to the selector's validator.
 
