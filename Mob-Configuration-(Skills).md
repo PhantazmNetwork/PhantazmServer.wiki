@@ -466,3 +466,12 @@ This skill spawns a specified amount of a given particle on a location.
   - `bounds`: Particles are either sent as a single point or along the perimeter of a (bounding) box, which then has spread variation. This property houses all the settings for it.
 
     It's recommended to make use of this feature whenever you can, instead of sending particles as individual points, as it reduces strain on network bandwidth.
+
+    - `origin`: Has X, Y, Z coordinates as its child properties. This defines the origin offset of either the bounding box or the point from the selector. All default to 0.
+
+      One quirk to be wary of is that if the selector chooses an entity, and all origin offset coordinates are 0, the particles will spawn on the entity's feet (lower bounds). Commonly, the Y value is set to 1 for this reason.
+
+    - `lengths`: Has X, Y, Z coordinates as its child properties. This defines the length of the particle box (if all are set to 0, then particles spawn on a point).
+
+      If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity -- one of its corners originates from it.
+
