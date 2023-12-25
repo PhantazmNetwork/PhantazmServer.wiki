@@ -451,9 +451,9 @@ This skill spawns a specified amount of a given particle on a location.
 
   - `variantData`: This houses settings for particle variants where applicable.
 
-    - `type`: Most particles would have `particle.variant_data.none` in this property, as most particles don't have special variants defined outside of their ID. However, `block` particles do -- you must use `particle.variant_data.block` in order to customize _which_ block to draw from, as that is not differentiated through particle IDs.
+    - `type`: Most particles would have `particle.variant_data.none` in this property, as most particles don't have special variants defined outside of their ID. However, `block` and `block_marker` particles do -- you must use `particle.variant_data.block` in order to customize _which_ block to draw from, as that is not differentiated through particle IDs.
 
-    - `block`: This property is only present if you are working with a `block` particle and is otherwise omitted. It accepts any valid Minecraft block ID, complete with the `minecraft:` key.
+    - `block`: This property is only present if you are working with a `block`/`block_marker` particle and is otherwise omitted. It accepts any valid Minecraft block ID, complete with the `minecraft:` key -- for `block_marker`, only barrier and light will work.
 
   - `distance`: If set to `true`, particles can render outside of a 16-block limit. If set to `false`, they cannot.
 
@@ -465,4 +465,4 @@ This skill spawns a specified amount of a given particle on a location.
 
   - `bounds`: Particles are either sent as a single point or along the perimeter of a (bounding) box, which then has spread variation. This property houses all the settings for it.
 
-  It's recommended to make use of this feature whenever you can, instead of sending particles as individual points, as it reduces strain on network bandwidth.
+    It's recommended to make use of this feature whenever you can, instead of sending particles as individual points, as it reduces strain on network bandwidth.
