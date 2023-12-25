@@ -403,7 +403,7 @@ The following are valid values for source and when to use them:
 - `WEATHER`: This one is not a hard no, but it's _extremely unlikely_ that you'll ever use it. Use it only if you have a very good reason to do so.
 - `BLOCK`: Use it for in-map interactions and some kinds of environmental obstacles. INTERACT trigger on mobs does not count.
 - `HOSTILE`: The bulk of `play_sound` instances within mob configs will use this one. If it's produced by a hostile mob, it falls under this category.
-- `NEUTRAL`: Use it for sounds produced by non-hostile mobs, if you include them.
+- `NEUTRAL`: Use it for sounds produced by non-hostile mobs if you include them.
 - `AMBIENT`: Use it for ambient sounds produced by the environment. Certain, "dynamic" environmental obstacles such as falling rocks don't count as ambience for this purpose. You are unlikely to use this one in mob configs; it's more suited towards round and map configs.
 - `PLAYER`: Use it for sounds that are produced by the players or effects afflicting them, e.g. the sound of one burning.
 - `VOICE`: Never use this one. Reserved for Narrator.
@@ -437,3 +437,32 @@ particle:
       z: 0.0
 ```
 
+This skill spawns a specified amount of a given particle on a location.
+
+- `selector`: The selector is used to choose the origin of the particle group that is then refined through other properties.
+
+- `particle`: This property houses the rest of the configuration as it pertains to the settings of a single particle.
+
+  - `type`: This property specifies how the particle is constructed in the program. `particle.wrapper` is the only value you'd use.
+
+  - `particle`: This is the ID of the particle you want to use. Can be anything from [here.](https://minecraft.wiki/w/Particles_(Java_Edition)) 
+
+    Exercise caution in picking particles -- are they appropriate for your case? Are they too visually obstructive for a player without reduced particle settings?
+
+  - `variantData`: This houses settings for particle variants where applicable.
+
+    - `type`: Most particles would have `particle.variant_data.none` in this property, as most particles don't have special variants defined outside of their ID. However, `block` particles do -- you must use `particle.variant_data.block` in order to customize _which_ block to draw from, as that is not differentiated through particle IDs.
+
+    - `block`: This property is only present if you are working with a `block` particle and is otherwise omitted. It accepts any valid Minecraft block ID, complete with the `minecraft:` key.
+
+  - `distance`: If set to `true`, particles can render outside of a 16-block limit. If set to `false`, they cannot.
+
+  - `offsetX`, `offsetY`, `offsetZ`: These properties add random variation for particle spread in whichever axis they correspond to. It accepts a double value and the exact formula these variables are used in is not entirely understood. Defaults to 0 (no spread).
+
+  - `data`: The effect of this property is unknown, but is included in the config as it's part of the particle packet as defined by Minecraft. Accepts a double value, but should be kept as 0.
+
+  - `particleCount`: How many particles to spawn in defined bounds with each execution of this skill. Whole number.
+
+  - `bounds`: Particles are either sent as a single point or along the perimeter of a (bounding) box, which then has spread variation. This property houses all the settings for it.
+
+  It's recommended to make use of this feature whenever you can, instead of sending particles as individual points, as it reduces strain on network bandwidth.
