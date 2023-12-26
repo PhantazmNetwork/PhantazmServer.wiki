@@ -473,5 +473,45 @@ This skill spawns a specified amount of a given particle on a location.
 
     - `lengths`: Has X, Y, Z coordinates as its child properties. This defines the length of the particle box (if all are set to 0, then particles spawn on a point).
 
-      If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity -- one of its corners originates from it.
+      If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity; one of its corners originates from it instead.
 
+### Potion Effect
+
+```yml
+type: mob.skill.potion
+selector:
+  type: mob.selector.last_hit
+potion:
+  effect: minecraft:poison
+  amplifier: 1
+  duration: 100
+  flags: 6
+```
+
+This afflicts an entity with a potion effect. In Minestom, they don't have any function other than cosmetic (icons, GUI overlays, particles)... meaning that you would only apply them to a player most of the time, unless you want particles coming off a mob for whatever reason.
+
+- `selector`: The entity/ies to apply the effect to.
+
+- `potion`: The property whose children are used to customize the effect to apply.
+
+  - `effect`: The exact effect to inflict upon an entity. [Can be anything from here.](https://minecraft.wiki/w/Effect#Effect_list)
+
+  - `amplifier`: The level of the effect. It should be a whole number in the range between 1 and 255.
+
+  - `duration`: The duration of the effect. Whole number in ticks.
+
+  - `flags`: Bit flags used to combine certain possible cosmetic settings for a potion. For a layman, this means that you would add the numbers representing the settings you want in order to create combinations.
+
+    - `1` turns on the 'ambient' effect (translucent particles as if they came from a beacon).
+
+    - `2` turns on particles that come off an entity.
+
+    - `4` enables (unmodified) clients to see the icon in their GUI.
+
+    For example, to inflict an effect that has a player get an icon in their inventory and generate particles, but not the translucent kind, you would set the `flags` property to 6 (2 + 4). If you just want the icon, you would set it to 4, and so on.
+
+  In general, you shouldn't rely too much on the GUI-changing effects to add a difficulty/mechanic, like Darkness and Blindness, since any client-side effect can be easily bypassed with cheats.
+
+## Skills - Active Skills
+
+Active skills are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
