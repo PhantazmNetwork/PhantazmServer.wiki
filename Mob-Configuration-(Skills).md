@@ -518,7 +518,7 @@ This afflicts an entity with a potion effect. In Minestom, they don't have any f
 
   In general, you shouldn't rely too much on the GUI-changing effects to add a difficulty/mechanic, like Darkness and Blindness, since any client-side effect can be easily bypassed with cheats.
 
-Some potion effects have special conventions. These only apply if they're not an instance of a "map gimmick" or a consequence of a cursed perk:
+Some potion effects have special conventions. These only apply if they're not an instance of a "map gimmick" nor a consequence of a cursed perk:
 - `Weakness`: Used to indicate debuffed fire rate.
 - `Poison`: Used to indicate the `damage over time` skill.
 - `Wither`: Used to indicate stunted regeneration.
