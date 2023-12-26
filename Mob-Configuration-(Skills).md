@@ -354,7 +354,7 @@ All bosses should have it, and it depends on a case-by-case basis for other non-
 
 - `bar`: Enclosed in single quotes, this configures how the bar looks.
 
-  The MiniMessage color tags on the outside, `<#6b6f80>`, define the color of the entire frame which includes the square brackets at either end of the healthbar. `healthbar:` defines the start of a healthbar tag, `bar_component:|:` defines the character out of which a healthbar is made out of (`|`, or _pipe_, by our convention), `color_start:#dd3e28:` is the color of the healthbar when it's full, `color_end:#34bf25:` is the "target color", and `missing_color:gray` colors the bar components that represent lost health.
+  The MiniMessage color tags on the outside, `<#6b6f80>`, define the color of the entire frame which includes the square brackets at either end of the healthbar. `healthbar:` defines the start of a healthbar tag, `bar_component:|:` defines the string which a healthbar is made out of (a single character `|`, or _pipe_, by our convention), `color_start:#dd3e28:` is the color of the healthbar when it's full, `color_end:#34bf25:` is the "target color", and `missing_color:gray` colors the bar components that represent lost health.
 
   With each bar lost, the starting color degrades, through the spectrum like a gradient, into the target color (the color that it would have when health is empty).
 
@@ -374,7 +374,7 @@ This skill plays a sound in two different ways depending on the state of the `br
 
 - `selector`: The selector is used to choose the origin of a sound effect.
 
-  If `broadcast` is set to false, only the selector's target will hear the sound (and also be its origin). In this case, the selector should always aim for players since there's no point for mobs to have the sound played to them.
+  If `broadcast` is set to false, only the selector's target will hear the sound. In this case, the selector should always aim for players since there's no point for mobs to have the sound played to them.
 
   If `broadcast` is set to true, the sound is sent to everyone and players will hear it originate from the selector. Whether it's actually heard by them is dependent on the attenuation range.
 
@@ -388,7 +388,7 @@ This skill plays a sound in two different ways depending on the state of the `br
 
     Volume controls the actual volume up to the value of 1, which is default for most Minecraft sound effects, meaning that you can't make sounds louder other than through layering (i.e. firing multiple instances of the skill with the sound at the same time). Below 1, it only decreases it until its inaudible at 0.
 
-    Above 1, it only affects attenuation (the drop-off range) where attenuation = volume x 16.
+    Above 1, it only affects attenuation (the drop-off range) where attenuation = volume x 16 blocks.
 
   - `pitch`: This is a double value between 0.5 and 2 that controls the pitch of the sound. Values below 0.5 default to 0.5, and values above 2 default to 2.
 
@@ -396,7 +396,7 @@ This skill plays a sound in two different ways depending on the state of the `br
 
 - `broadcast`: This is a boolean value that controls whether a sound is sent to everyone or not. It defaults to true (sent to everyone).
 
-The following are valid values for source and when to use them:
+The following are valid values for `source` and when to use them:
 - `MASTER`: Never use this one. In order to turn off your effect, a player would have to mute Minecraft.
 - `MUSIC`: Never use this one, not even for musical compositions. A player should be able to turn off the OST independent of everything else.
 - `RECORD`: Use it for playing music discs and our homemade compositions.
@@ -478,7 +478,7 @@ This skill spawns a specified amount of a given particle at a location.
 ```yml
 type: mob.skill.potion
 selector:
-  type: mob.selector.last_hit
+  (some selector)
 potion:
   effect: minecraft:poison
   amplifier: 1
@@ -488,7 +488,7 @@ potion:
 
 This afflicts an entity with a potion effect. In Minestom, they don't have any function other than cosmetic (icons, GUI overlays, particles...) meaning that you would only apply them to a player most of the time, unless there is a situation where you'd want particles coming off a mob.
 
-- `selector`: The entity/ies to apply the effect to.
+- `selector`: The entity(es) to apply the effect to.
 
 - `potion`: The property whose children are used to customize the effect to apply.
 
@@ -510,6 +510,57 @@ This afflicts an entity with a potion effect. In Minestom, they don't have any f
 
   In general, you shouldn't rely too much on the GUI-changing effects to add a difficulty/mechanic, like Darkness and Blindness, since any client-side effect can be easily bypassed with cheats.
 
+Some potion effects have special conventions. These only apply if they're not an instance of a "map gimmick" or a consequence of a cursed perk:
+- `Weakness`: Used to indicate debuffed fire rate.
+- `Poison`: Used to indicate the `damage over time` skill.
+- `Wither`: Used to indicate stunted regeneration.
+
 ## Skills - Active Skills
 
 "Active skills" are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
+
+### Damage
+
+```yml
+type: mob.skill.damage
+selector:
+  (some selector)
+amount: 4
+knockback: 0.2
+bypassArmor: true
+```
+
+The damage skill is used to deal a flat amount of damage to all entities caught by the selector, regardless of their location relative to the caster.
+
+- `selector`: The entities to deal damage to.
+
+- `amount`: The amount of damage to deal to selected targets, where 1 is equivalent to a half-heart. Accepts a double value; you are allowed to deal damage that equals <1 half-heart in Minecraft, but it just won't display until the total "excess" equals half a heart or over.
+
+- `knockback`: The amount of knockback to deal with each cast. The direction is the opposite of that towards the caster's position.
+
+- `bypassArmor`: A boolean determining whether the damage dealt should ignore an entity's armor or not. Defaults to false (the damage takes armor into account).
+
+This skill is the primary way of dealing damage for a non-gun projectile, as those kinds of entities cannot have goal setters which renders melee damage useless. Like many other skills on such, it must be used in conjuction with an `ATTACK` trigger and a last hit selector to emulate the effect of a hit.
+
+### Radial Damage
+
+```yml
+type: mob.skill.radial_damage
+selector:
+  (some selector)
+damage: 4
+knockback: 0.2
+bypassArmor: true
+range: 3
+```
+
+The radial damage skill is similar to the above Damage skill, with the key difference being that it implements a damage fall-off. Some properties are changed to enable that effect:
+
+- `selector`: While it will always select all given entities, it does not guarantee that those entities will receive damage. For this reason, it's recommended that any instances of the area selector should search within a range equal to or lower than the below `range` property.
+
+- `range`: This new property describes the possible radius around the caster that the skill can affect, measured as a double value in blocks. The center of the circle is always the caster, where the damage inflicted upon the selected targets is the highest which gradually lowers towards the outer edge of the area. Entities outside of the range won't be affected.
+
+### Damage Over Time
+
+```yml
+```
