@@ -502,7 +502,7 @@ This afflicts an entity with a potion effect. In Minestom, they don't have any f
 
   - `effect`: The exact effect to inflict upon an entity. [Can be anything from here.](https://minecraft.wiki/w/Effect#Effect_list)
 
-  - `amplifier`: The level of the effect. It should be a whole number in the range between 1 and 255.
+  - `amplifier`: The level of the effect. It should be a whole number in the range between 1 and 255 inclusive.
 
   - `duration`: The duration of the effect. Whole number in ticks.
 
