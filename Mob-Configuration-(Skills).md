@@ -520,7 +520,7 @@ This afflicts an entity with a potion effect. In Minestom, they don't have any f
 
 Some potion effects have special conventions. These only apply if they're not an instance of a "map gimmick" nor a consequence of a cursed perk:
 - `Weakness`: Used to indicate debuffed fire rate.
-- `Poison`: Used to indicate the `damage over time` skill.
+- `Poison`: Used to indicate the `damage_over_time` skill.
 - `Wither`: Used to indicate stunted regeneration.
 
 ### Apply Fire
@@ -533,7 +533,7 @@ selector:
 
 This simple skill shrouds a given entity in fire, which has no effect on its own other than "decorating" an entity's model and, when used on players, covering their GUI with a fire overlay.
 
-By default, it lasts until the end of the game. To force a limit on it, you must use it as a delegate of the `Temporal` skill -- it's recommended to always do this when players are expected to be targeted.
+By default, it lasts until the end of the game. To force a limit on it, you must use it as a delegate of the `temporal` skill -- it's recommended to always do this when players are expected to be targeted.
 
 ## Skills - Active Skills
 
@@ -550,7 +550,7 @@ knockback: 0.2
 bypassArmor: true
 ```
 
-The damage skill is used to deal a flat amount of damage to all entities caught by the selector, regardless of their location relative to the caster.
+The Damage skill is used to deal a flat amount of damage to all entities caught by the selector, regardless of their location relative to the caster.
 
 - `selector`: The entities to deal damage to.
 
@@ -574,7 +574,7 @@ bypassArmor: true
 range: 3
 ```
 
-This skill is similar to the above Damage skill, with the key difference being that it implements a damage fall-off. Some properties are changed to enable that effect:
+This skill is similar to the above `damage` skill, with the key difference being that it implements a damage fall-off. Some properties are changed to enable that effect:
 
 - `selector`: While it will always select all given entities, it does not guarantee that those entities will receive damage. For this reason, it's recommended that any instances of the area selector should search within a range equal to or lower than the below `range` property.
 
@@ -593,15 +593,15 @@ damageInterval: 20
 damageTime: 100
 ```
 
-In practice, this skill inflicts selected entities with a recurring Damage skill. Despite that, some property names differ as the skill hasn't yet been ported to the new standard for configuration:
+In practice, this skill inflicts selected entities with a recurring `damage` skill. Despite that, some property names differ as the skill hasn't yet been ported to the new standard for configuration:
 
 - `selector`: The entities to deal damage to.
 
 - `validator`: When targeting players, you must include an additional validator (preferably [the common alivePlayers validator](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills)#validate-player-states---common-configuration)) to prevent them from receiving damage in a state where it makes no sense to do so, such as when they're dead or knocked down.
 
-- `damageAmount`: Equivalent to `amount` in the Damage skill.
+- `damageAmount`: Equivalent to `amount` in the `damage` skill.
 
-- `bypassArmor`: Equivalent to the property of the same name in Damage.
+- `bypassArmor`: Equivalent to the property of the same name in `damage`.
 
 - `damageInterval`: The time between each recurrence of damage as a whole number in ticks.
 
@@ -639,7 +639,7 @@ This skill is used to push the targets either to or away from the caster, which 
 
 - `selectors`: The entities affected by the push.
 
-- `power`: The speed of the _horizontal_ push, using the same unit (double value) as the `strength` in the Leap skill. If this is a positive value, it pushes the targets away from the caster; if it's negative, it _pulls_ towards the caster instead.
+- `power`: The speed of the _horizontal_ push, using the same unit (double value) as the `strength` in the `leap` skill. If this is a positive value, it pushes the targets away from the caster; if it's negative, it _pulls_ towards the caster instead.
 
 - `vertical`: The speed of the _vertical_ push, where a positive value works against gravity, while a negative value adds towards it.
 
