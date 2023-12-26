@@ -475,7 +475,7 @@ This skill spawns a specified amount of a given particle on a location.
 
       If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity; one of its corners originates from it instead.
 
-### Potion Effect
+### Potion
 
 ```yml
 type: mob.skill.potion
