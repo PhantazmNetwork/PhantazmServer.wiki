@@ -61,6 +61,14 @@ type: mob.selector.last_hit
 
 This targets the last enemy on which the mob performed a melee attack, or collided with in case of a projectile. Has no additional properties.
 
+### Pathfinding Target Selector
+
+```yml
+type: mob.selector.pathfinding_target
+```
+
+This targets the current subject of the `follow_entity` goal. Has no additional properties.
+
 ### Area Selector
 
 ```yml
@@ -123,7 +131,7 @@ type: mob.validator.distance
 distance: 10
 ```
 
-In limited-range projectiles, it's used as an additional safeguard by validating that the target is within a certain distance of the shooting point, if the projectile death countdown can't be relied on. It has one modifier:
+In limited-range projectiles, it's used as an additional safeguard by validating that the target is within a certain distance of the shooting point if the projectile death countdown can't be relied on. It has one modifier:
 
 - `distance`: Double value in blocks, measuring that the hit target isn't out of a projectile's range.
 
@@ -443,7 +451,7 @@ This skill spawns a specified amount of a given particle at a location.
 
 - `particle`: This property houses the rest of the configuration as it pertains to the settings of a single particle.
 
-  - `type`: This property specifies how the particle is constructed in the program. `particle.wrapper` is the only value you'd use.
+  - `type`: `particle.wrapper` is the only value you can use here. This property exists for internal purposes.
 
   - `particle`: This is the ID of the particle you want to use. Can be anything from [here.](https://minecraft.wiki/w/Particles_(Java_Edition)) 
 
@@ -589,7 +597,7 @@ In practice, this skill inflicts selected entities with a recurring Damage skill
 
 - `selector`: The entities to deal damage to.
 
-- `validator`: When targeting players, you must include a validator (preferably the common alivePlayers validator) to prevent them from receiving damage in a state where it makes no sense to do so, such as when they're dead or knocked down.
+- `validator`: When targeting players, you must include an additional validator (preferably [the common alivePlayers validator](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Skills)#validate-player-states---common-configuration)) to prevent them from receiving damage in a state where it makes no sense to do so, such as when they're dead or knocked down.
 
 - `damageAmount`: Equivalent to `amount` in the Damage skill.
 
@@ -599,3 +607,81 @@ In practice, this skill inflicts selected entities with a recurring Damage skill
 
 - `damageTime`: The period of time over which the target suffers from reocurring damage. Whole number in ticks.
 
+### Leap
+
+```yml
+type: mob.skill.leap
+selector:
+  (some selector)
+strength: 50
+angle: 5
+```
+
+This skill enables the casting mob to emulate a jump towards the selected target.
+
+- `selector`: An entity to leap towards. This can actually target multiple entities, in which case the mob would instead jump towards the average point between all of the targeted entities.
+
+- `strength`: The speed of the jump, also affects lift-off to an extent. It accepts a double value, but the unit (used by our platform) is not entirely understood; from our own configuration, we have determined that the number must be fairly large to cause a visible change.
+
+- `angle`: The angle off the ground at which the leap is performed, using the caster as a reference point. Accepts a double value in degrees.
+
+### Push
+
+```yml
+type: mob.skill.push
+selector:
+  (some selector)
+power: 24
+vertical: 8
+```
+
+This skill is used to push the targets either to or away from the caster, which is always used as the focal point.
+
+- `selectors`: The entities affected by the push.
+
+- `power`: The speed of the _horizontal_ push, using the same unit (double value) as the `strength` in the Leap skill. If this is a positive value, it pushes the targets away from the caster; if it's negative, it _pulls_ towards the caster instead.
+
+- `vertical`: The speed of the _vertical_ push, where a positive value works against gravity, while a negative value adds towards it.
+
+  Avoid setting this property to 0 in a standard usage of this skill, as that would result in an awkward "sliding" effect and the entity being pushed could be stopped by obstacles of any height. Similarly, avoid setting it to a value that is too high as it can enable map exploits.
+
+### Spawn Mob
+
+```yml
+type: mob.skill.spawn_mob
+selector:
+  (some selector)
+callback:
+  type: zombies.mob.skill.spawn_mob.callback.add_to_round
+identifier: phantazm:some_zombie
+spawnAmount: 1
+maxSpawn: 2
+```
+
+This skill spawns mobs of a given type that could either be part of the round or outside of it.
+
+- `selector`: This defines the location(s) on which the mobs could spawn.
+
+- `callback`: Depending on the type of callback passed in, this is used to add the mobs to the mob counter (or not).
+
+Currently available mob callback types are:
+
+```yml
+type: zombies.mob.skill.spawn_mob.callback.add_to_round
+```
+The above adds all of the spawned mobs to the mob counter for the round, meaning that all spawned mobs must be killed in order to advance the round;
+
+```yml
+type: mob.skill.spawn_mob.callback.none
+```
+The above _doesn't_ add any of spawned mobs to the counter for the round, meaning that spawned mobs do not need to be killed to advance the round.
+
+- `identifier`: The Phantazm key of the entity you want to spawn. Do not use generic Minecraft mobs as they lack pathfinding of any kind, unless in exceptional circumstances where you want them as (killable) decoration. In that case, they should be used together with the `none` callback.
+
+- `spawnAmount`: How many mobs to spawn on each execution of this skill. Whole number.
+
+- `maxSpawn`: The maximum amount of _alive_ mobs across all executions of this skill; the mobs that die are cleared from the internal counter and open spaces for more mobs to be spawned. This property can sometimes override `spawnAmount`, i.e. reduce it in circumstances where it'd exceed the total allowance of alive mobs, using a simple formula: actual spawn amount = maxSpawn - internal counter. Whole number.
+
+  Though doing otherwise wouldn't error because of the above mechanic, `maxSpawn` should be equal to or higher than `spawnAmount` for sake of consistency.
+
+### Shoot Projectile
