@@ -332,7 +332,7 @@ selector:
   (some selector)
 ```
 
-This skill sends a message in chat of all selected entities using the MiniMessage format.
+This skill sends a message in chat to all selected entities using the MiniMessage format.
 
 - `message`: The message in question. It does not need to be enclosed in quotes.
 
@@ -388,7 +388,7 @@ This skill plays a sound in two different ways depending on the state of the `br
 
     Volume controls the actual volume up to the value of 1, which is default for most Minecraft sound effects, meaning that you can't make sounds louder other than through layering (i.e. firing multiple instances of the skill with the sound at the same time). Below 1, it only decreases it until its inaudible at 0.
 
-    Above 1, it only affects attenuation (the drop-off range).
+    Above 1, it only affects attenuation (the drop-off range) where attenuation = volume x 16.
 
   - `pitch`: This is a double value between 0.5 and 2 that controls the pitch of the sound. Values below 0.5 default to 0.5, and values above 2 default to 2.
 
@@ -426,18 +426,18 @@ particle:
   offsetZ: 0.0
   data: 0.0
   particleCount: 60
-  bounds:
-    origin:
-      x: 0.0
-      y: 1.0
-      z: 0.0
-    lengths:
-      x: 0.0
-      y: 0.0
-      z: 0.0
+bounds:
+  origin:
+    x: 0.0
+    y: 1.0
+    z: 0.0
+  lengths:
+    x: 0.0
+    y: 0.0
+    z: 0.0
 ```
 
-This skill spawns a specified amount of a given particle on a location.
+This skill spawns a specified amount of a given particle at a location.
 
 - `selector`: The selector is used to choose the origin of the particle group that is then refined through other properties.
 
@@ -455,7 +455,7 @@ This skill spawns a specified amount of a given particle on a location.
 
     - `block`: This property is only present if you are working with a `block`/`block_marker` particle and is otherwise omitted. It accepts any valid Minecraft block ID, complete with the `minecraft:` key -- for `block_marker`, only barrier and light will work.
 
-  - `distance`: If set to `true`, particles can render outside of a 16-block limit. If set to `false`, they cannot.
+  - `distance`: If set to `true`, particles render at a 512 block visibility limit. If set to `false`, they render at 32.
 
   - `offsetX`, `offsetY`, `offsetZ`: These properties add random variation for particle spread in whichever axis they correspond to. It accepts a double value and the exact formula these variables are used in is not entirely understood. Defaults to 0 (no spread).
 
@@ -463,17 +463,15 @@ This skill spawns a specified amount of a given particle on a location.
 
   - `particleCount`: How many particles to spawn in defined bounds with each execution of this skill. Whole number.
 
-  - `bounds`: Particles are either sent as a single point or along the perimeter of a (bounding) box, which then has spread variation. This property houses all the settings for it.
+- `bounds`: Particles are either sent as a single point or along the perimeter of a (bounding) box, which then has spread variation. This property houses all the settings for it.
 
-    It's recommended to make use of this feature whenever you can, instead of sending particles as individual points, as it reduces strain on network bandwidth.
+  - `origin`: Has X, Y, Z coordinates as its child properties. This defines the origin offset of either the bounding box or the point from the selector. All default to 0.
 
-    - `origin`: Has X, Y, Z coordinates as its child properties. This defines the origin offset of either the bounding box or the point from the selector. All default to 0.
+    One quirk to be wary of is that if the selector chooses an entity, and all origin offset coordinates are 0, the particles will spawn on the entity's feet (lower bounds). Commonly, the Y value is set to 1 for this reason.
 
-      One quirk to be wary of is that if the selector chooses an entity, and all origin offset coordinates are 0, the particles will spawn on the entity's feet (lower bounds). Commonly, the Y value is set to 1 for this reason.
+  - `lengths`: Has X, Y, Z coordinates as its child properties. This defines the length of the particle box (if all are set to 0, then particles spawn on a point).
 
-    - `lengths`: Has X, Y, Z coordinates as its child properties. This defines the length of the particle box (if all are set to 0, then particles spawn on a point).
-
-      If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity; one of its corners originates from it instead.
+    If you want particles to show up in an area around an entity, you need to offset the origin as well. Otherwise, the box is not centered around the entity; one of its corners originates from it instead.
 
 ### Potion
 
@@ -488,7 +486,7 @@ potion:
   flags: 6
 ```
 
-This afflicts an entity with a potion effect. In Minestom, they don't have any function other than cosmetic (icons, GUI overlays, particles)... meaning that you would only apply them to a player most of the time, unless you want particles coming off a mob for whatever reason.
+This afflicts an entity with a potion effect. In Minestom, they don't have any function other than cosmetic (icons, GUI overlays, particles...) meaning that you would only apply them to a player most of the time, unless there is a situation where you'd want particles coming off a mob.
 
 - `selector`: The entity/ies to apply the effect to.
 
@@ -514,4 +512,4 @@ This afflicts an entity with a potion effect. In Minestom, they don't have any f
 
 ## Skills - Active Skills
 
-Active skills are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
+"Active skills" are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
