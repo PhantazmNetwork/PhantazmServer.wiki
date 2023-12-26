@@ -465,7 +465,7 @@ This skill spawns a specified amount of a given particle at a location.
 
   - `distance`: If set to `true`, particles render at a 512 block visibility limit. If set to `false`, they render at 32.
 
-  - `offsetX`, `offsetY`, `offsetZ`: These properties add random variation for particle spread in whichever axis they correspond to. It accepts a double value and the exact formula these variables are used in is not entirely understood. Defaults to 0 (no spread).
+  - `offsetX`, `offsetY`, `offsetZ`: These properties add random variation for particle spread in whichever axis they correspond to. They accept a double value and the exact formula these variables are used in is not entirely understood. Defaults to 0 (no spread).
 
   - `data`: The effect of this property is unknown, but is included in the config as it's part of the particle packet as defined by Minecraft. Accepts a double value, but should be kept as 0.
 
