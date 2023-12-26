@@ -515,6 +515,18 @@ Some potion effects have special conventions. These only apply if they're not an
 - `Poison`: Used to indicate the `damage over time` skill.
 - `Wither`: Used to indicate stunted regeneration.
 
+### Apply Fire
+
+```yml
+type: mob.skill.apply_fire
+selector:
+  (some selector)
+```
+
+This simple skill shrouds a given entity in fire, which has no effect on its own other than "decorating" an entity's model and, when used on players, covering their GUI with a fire overlay.
+
+By default, it lasts until the end of the game. To force a limit on it, you must use it as a delegate of the `Temporal` skill -- it's recommended to always do this when players are expected to be targeted.
+
 ## Skills - Active Skills
 
 "Active skills" are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
@@ -554,7 +566,7 @@ bypassArmor: true
 range: 3
 ```
 
-The radial damage skill is similar to the above Damage skill, with the key difference being that it implements a damage fall-off. Some properties are changed to enable that effect:
+This skill is similar to the above Damage skill, with the key difference being that it implements a damage fall-off. Some properties are changed to enable that effect:
 
 - `selector`: While it will always select all given entities, it does not guarantee that those entities will receive damage. For this reason, it's recommended that any instances of the area selector should search within a range equal to or lower than the below `range` property.
 
@@ -563,4 +575,27 @@ The radial damage skill is similar to the above Damage skill, with the key diffe
 ### Damage Over Time
 
 ```yml
+type: mob.skill.damage_over_time
+selector:
+  (some selector)
+validator: /alivePlayers
+damageAmount: 1
+bypassArmor: true
+damageInterval: 20
+damageTime: 100
 ```
+
+In practice, this skill inflicts selected entities with a recurring Damage skill. Despite that, some property names differ as the skill hasn't yet been ported to the new standard for configuration:
+
+- `selector`: The entities to deal damage to.
+
+- `validator`: When targeting players, you must include a validator (preferably the common alivePlayers validator) to prevent them from receiving damage in a state where it makes no sense to do so, such as when they're dead or knocked down.
+
+- `damageAmount`: Equivalent to `amount` in the Damage skill.
+
+- `bypassArmor`: Equivalent to the property of the same name in Damage.
+
+- `damageInterval`: The time between each recurrence of damage as a whole number in ticks.
+
+- `damageTime`: The period of time over which the target suffers from reocurring damage. Whole number in ticks.
+
