@@ -685,3 +685,70 @@ The above _doesn't_ add any of spawned mobs to the counter for the round, meanin
   Though doing otherwise wouldn't error because of the above mechanic, `maxSpawn` should be equal to or higher than `spawnAmount` for sake of consistency.
 
 ### Shoot Projectile
+
+```yml
+type: mob.skill.shoot_projectile
+selector:
+  type: mob.selector.pathfinding_target
+hitValidator:
+  type: mob.validator.and
+  validators: [ /alivePlayers, /distanceCheck ]
+callback:
+  type: mob.skill.spawn_mob.callback.none
+entity: some_projectile
+power: 1
+spread: 0
+gravity: false
+```
+
+This skill launches another entity as a projectile. While it can be used to launch other mobs as well, it's recommended to use an entity that's been specifically configured to exist as a projectile; especially since the entities die upon impact.
+
+- `selector`: This decides the target at which the caster should shoot. For this skill, you'd typically use the pathfinding target selector, so that the player that the mob is pathfinding to will be the one shot at. Recommended practice for ranged mobs.
+
+- `hitValidator`: This ensures that the entity the projectile impacted is valid. As with the melee attack goal, you'd want to use alivePlayers as one of the validators, which you may sometimes want to pair up with a distance check.
+
+  Line of sight validation currently doesn't work for this.
+
+- `callback`: This property uses the same callback system as `spawn_mob` above (which has a list of all callback types). For projectiles, you'd nearly always use `none` since, in most cases, adding them to the round would be anomalous behavior.
+
+- `entity`: The key of the entity to launch.
+
+- `power`: This takes an unknown unit expressed as a double value, and uses it to determine the speed with which the projectile sails through the air. Values below 1 tend to be slow, and values above 2 tend to be fast enough to sometimes cause issues with projectiles clipping through blocks.
+
+- `spread`: This determines whether the mob has a pinpoint accuracy on the target's current position (if spread is 0) or there's some variation in their aim. Takes a double value representing an unknown unit.
+
+- `gravity`: Boolean value that decides whether the projectile is bound to gravity (upward velocity drops off if true) or not. Defaults to false.
+
+### Attribute Modifying
+
+```yml
+type: mob.skill.attribute_modifying
+selector:
+  (some selector)
+attribute: generic.movement_speed
+amount: -0.1
+attributeOperation: ADDITION
+stage: zombies_game
+```
+
+This skill is used to modify an entity's attribute in some way. It can be either a generic Minecraft attribute or one provided by Phantazm, as long as it's applicable to your target, i.e. changing a "player's" `horse.jump_strength` has no effect. [Read more about mob attributes here.](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Overview)#attributes)
+
+**NOTE:** By default, this skill's effect is permanent. While permanent changes can be desirable (highly not recommended for players), you must invoke it as a delegate of the `temporal` skill to set a time limit.
+
+- `selector`: The target(s) of this skill.
+
+- `attribute`: The attribute you want to change with the cast.
+
+- `amount`: A double value that can be either negative or positive. This is by how much the attribute will be changed for the duration of the skill -- the exact formula depends on the property below.
+
+- `attributeOperation`: This property determines the formula used in calculating the new attribute value. Possible settings include:
+
+  - `ADDITION`: The flat `amount` value will be added on top of the attribute's current value.
+
+  - `MULTIPLY_BASE`: attributeValue += attributeValue * `amount`, where attributeValue is a mob's default value for that attribute as defined in the configuration.
+
+  - `MULTIPLY_TOTAL`: attributeValue += attributeValue * `amount`, where attributeValue is a mob's current value for that attribute at the time of the skill's execution, with all ongoing attribute modifiers taken into account.
+
+- `stage`: In a Zombies game, you can only use `zombies_game` as a value for this property. This is to specify that the use case is appropriate for the minigame, because this skill is versatile and may have applications in other projects.
+
+  This property is unnecessary when the only targets are other mobs, and can be safely omitted in that case.
