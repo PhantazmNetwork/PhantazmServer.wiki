@@ -523,6 +523,9 @@ Some potion effects have special conventions. These only apply if they're not an
 - `Poison`: Used to indicate the `damage_over_time` skill.
 - `Wither`: Used to indicate stunted regeneration.
 
+Some potions have undesirable side effects to watch out for:
+- `Nausea`: Refreshing it doesn't _just_ refresh its timer, but the whole "progression" of the swirling overlay starts anew.
+
 ### Apply Fire
 
 ```yml
