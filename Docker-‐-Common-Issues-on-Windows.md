@@ -58,8 +58,38 @@ This means that you don't have enough free memory in your system to commit pre-a
 
 ### Solution
 
+This solution will only work if your RAM is able to support both the baseline Windows system and Docker itself.
+
 Close all non-critical running applications and services, and let the Docker Engine finish launching before you consider reopening them. The last step is not recommended if you'd hit the system max doing so.
 
 IntelliJ in particular should be restarted after every pull that causes Gradle to rebuild the project model, because the memory that it reserves typically doesn't get released until you do.
 
-## Launching Through IntelliJ — 
+## Launching Through IntelliJ — Frozen Terminal Output
+
+If the run terminal stops updating for a prolonged amount of time, this doesn't mean that Docker is stuck/unable to set up your containers. IntelliJ sometimes stops auto-refreshing it for an unknown reason.
+
+Bear in mind that Gradle generally does take a bit of time to build the project on Docker, so this is not a problem if you notice it stalling for a couple of minutes. Stalling for longer than 15-20 minutes, or _appearing_ like it does, might indicate a problem with your terminal window.
+
+### Solution
+
+Click on the terminal or write something in it if you can. This causes IntelliJ to refresh it and continue printing out the rest of the logs.
+
+If this doesn't work, Docker Desktop lets you see the history of console logs of a running container. It's worth taking a look there and determining whether Docker's logs are stuck on the same process. If they are, that indicates a different kind of issue.
+
+## Unjoinable Server, Unkillable Container
+
+If your Minecraft multiplayer screen is stuck pinging your LOCALHOST server forever, that's usually an issue with the Minestom server not starting properly. This has happened before we set up Docker, but it's now a bit trickier to terminate in Docker itself as it's capable of making its entire container unkillable.
+
+If `docker stop [container name]` and `docker kill [container name]` don't work for you and send you an error message like `Error response from daemon: Could not kill running container [container ID], cannot remove - tried to kill container, but did not receive an exit event`, you're likely having this issue. Another symptom is the Minestom server container not being assigned a local IP.
+
+The `stop` command (not the Docker one) not working is expected for any server-related issue; it's reliant on the Minestom server shutting itself down first, which it often can't while it's erroring.
+
+### Solution
+
+The only solution we found that works is to restart the entire Docker Engine.
+
+## Misc — Common Culprit
+
+If you're having one of the above issues but the respective solution didn't work for you, Windows Defender's Real-Time Protection feature is known in the Docker community to cause problems.
+
+You can't disable it through Windows settings. To _actually_ disable it, follow a guide online for the Local Group Policy Editor method (if you have a Professional edition) or alternatively, the Registry Editor method.
