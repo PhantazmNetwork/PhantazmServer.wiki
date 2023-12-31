@@ -92,4 +92,4 @@ The only solution we found that works is to restart the entire Docker Engine.
 
 If you're having one of the above issues but the respective solution didn't work for you, Windows Defender's Real-Time Protection feature is known in the Docker community to cause problems.
 
-You can't disable it through Windows settings. To _actually_ disable it, follow a guide online for the Local Group Policy Editor method (if you have a Professional edition) or alternatively, the Registry Editor method.
+No matter what it says, you can't disable it through Windows settings. To _actually_ disable it, follow a guide online for the Local Group Policy Editor method (if you have a Professional edition) or alternatively, the Registry Editor method.
