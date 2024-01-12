@@ -659,6 +659,7 @@ callback:
 identifier: phantazm:some_zombie
 spawnAmount: 1
 maxSpawn: 2
+useLocalCount: false
 ```
 
 This skill spawns mobs of a given type that could either be part of the round or outside of it.
@@ -686,6 +687,8 @@ The above _doesn't_ add any of spawned mobs to the counter for the round, meanin
 - `maxSpawn`: The maximum amount of _alive_ mobs across all executions of this skill; the mobs that die are cleared from the internal counter and open spaces for more mobs to be spawned. This property can sometimes override `spawnAmount`, i.e. reduce it in circumstances where it'd exceed the total allowance of alive mobs, using a simple formula: actual spawn amount = maxSpawn - internal counter. Whole number.
 
   Though doing otherwise wouldn't error because of the above mechanic, `maxSpawn` should be equal to or higher than `spawnAmount` for sake of consistency.
+
+- `useLocalCount`: Whether the internal counter is shared across every entity with the caster's key, or is unique to the casting entity. Defaults to false (shared across the caster's entity key).
 
 ### Shoot Projectile
 
