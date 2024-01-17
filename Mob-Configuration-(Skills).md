@@ -163,6 +163,20 @@ type: mob.validator.or
 validators: [ /validator1, /validator2 ]
 ```
 
+### Validate Mob Keys
+
+```yml
+type: mob.validator.mob_type
+types: []
+blacklist: false
+```
+
+This validator is used when you need to target (or avoid targeting) a specific type of mob. Do not include it if it's empty.
+
+- `types`: List of mob keys for consideration. Though they don't have to be, they should always be prefixed with `phantazm:` for consistency purposes.
+
+- `blacklist`: This toggles whether the `types` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `types` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
+
 ### Validate Player States
 
 ```yml
@@ -181,7 +195,7 @@ In its baseline form, this validator ensures filtering of players that are part 
   - `zombies.player.state.dead`: Targets dead players.
   - `zombies.player.state.quit`: Targets players that quit the match.
  
-- `blacklist`: This toggles whether the `states` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `states` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
+- `blacklist`: This toggles whether the `states` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `states` criteria (whitelist). If you change it to true, it will look for players that _don't_ fit any of the criteria (blacklist).
 
 ### Validate Player States - Common Configuration
 
@@ -322,6 +336,28 @@ Don't use it for skills that already accept a list of delegates. `weighted_rando
 Don't use it in cases where there's only one delegate unless you plan to expand the ability later in development.
 
 To prevent config duplication and desynchronization, it's highly preferred to use one timer with this skill as its delegate, instead of several concurrent timers that are all functionally the same.
+
+### Own Health Conditional
+
+```yml
+type: mob.skill.own_health_conditional
+triggerCondition: LESS_THAN
+amountType: FLAT
+amount: 10
+triggersAutomatically: true
+delegate:
+  (another skill to be activated)
+```
+
+This skill, when executed, evaluates the current health of its caster. It executes its delegate only if the evaluation succeeds (returns true).
+
+- `triggerCondition`: The boolean operator to use. Can be `LESS_THAN` (current health < `amount`), `EQUAL_TO` (current health = `amount`) or `GREATER_THAN` (current health > `amount`).
+
+- `amountType`: This determines whether the `amount` property represents a flat amount of health (10 HP in this example) or a percentage of the entity's maximum health. Specify `FLAT` for the former, but you don't need to specify `PERCENTAGE` for the latter because that's the value it defaults to. **Note:** When using `PERCENTAGE`, the `amount` passed in must be a decimal value between 0 and 1 to represent a percentage.
+
+- `amount`: This accepts a positive number with additional constraints depending on the `amountType` you set. This is the health (or value to derive it with) to evaluate against.
+
+- `triggersAutomatically`: Boolean which defaults to false, meaning that this skill won't act as a trigger of its own. Set it to true if you want to create a conditional one-time trigger -- if you do, this skill should be in the root of the skill list, have no additional trigger, and not be a child of another to avoid odd behavior.
 
 ## Skills - Cosmetic Skills
 
