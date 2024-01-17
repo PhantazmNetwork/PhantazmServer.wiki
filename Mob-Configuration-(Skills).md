@@ -104,6 +104,34 @@ This targets entities in a given spherical area based on the criteria defined wi
 
 - `limitSelf`: Whether this mob is exempt from targeting itself, in case that the selector deems it valid. Defaults to true (exempt).
 
+### LOS-Based Offset Selector
+
+```yml
+type: mob.selector.line_of_sight_offset
+distance: 10
+ignorePitch: true
+ignoreYaw: false
+delegate:
+  (some delegate)
+```
+
+This selector offsets another (the delegate) based on the caster's line of sight.
+
+- `distance`: Double value; how many blocks away to offset from the direction the mob is looking in.
+
+- `ignorePitch`: Boolean; determines whether pitch (the head tilt of the mob) is considered, ignored if true. Defaults to false.
+
+- `ignoreYaw`: Boolean; determines whether yaw (the horizontal rotation of the mob's head) is considered, ignored if true. Defaults to false.
+
+### Group Selector
+
+```yml
+type: mob.selector.group
+delegates: []
+```
+
+This is a 'meta' selector that does nothing on its own. It accepts a list of selectors that are combined as one for purposes of selecting targets based on multiple criteria.
+
 ## Skill Validators
 
 Validators carry out additional filtering in case of selectors, and are used by some skills to continually validate that their target is in an allowed state.
@@ -131,9 +159,9 @@ type: mob.validator.distance
 distance: 10
 ```
 
-In limited-range projectiles, it's used as an additional safeguard by validating that the target is within a certain distance of the shooting point if the projectile death countdown can't be relied on. It has one modifier:
+The most common use of this validator is for mobs that shoot projectiles, to prevent them from shooting them at too long of a range. It has one modifier:
 
-- `distance`: Double value in blocks, measuring that the hit target isn't out of a projectile's range.
+- `distance`: Double value in blocks, measuring that the hit target is within a certain range.
 
 ### Validate Line of Sight
 
@@ -358,6 +386,27 @@ This skill, when executed, evaluates the current health of its caster. It execut
 - `amount`: This accepts a positive number with additional constraints depending on the `amountType` you set. This is the health (or value to derive it with) to evaluate against.
 
 - `triggersAutomatically`: Boolean which defaults to false, meaning that this skill won't act as a trigger of its own. Set it to true if you want to create a conditional one-time trigger -- if you do, this skill should be in the root of the skill list, have no additional trigger, and not be a child of another to avoid odd behavior.
+
+### Lingering
+
+```yml
+type: mob.skill.lingering
+selector: 
+  type: mob.selector.self
+targetSkills: 
+  - (some skill)
+
+  - (some skill)
+lifetime: 100
+```
+
+This skill spawns an invisible armor stand that executes skills passed into it. Though an entity, it's effectively not part of the game in the sense that players can't interact with it, can't shoot it and is never considered as part of a round.
+
+- `selector`: The location(s) to spawn the armor stand on.
+
+- `targetSkills`: List of skills that the armor stand entity should use, with the exact same formatting rules as for a regular mob. Some features that usually apply to the caster, e.g. specific triggers, `mob.selector.self`, etc. will only be applied to the summoned entity and never the caster, i.e. `mob.selector.self` within these skills will always be the armor stand.
+
+- `lifetime`: How long the armor stand should last for. Expiry counts towards any DEATH triggers. Whole number in ticks.
 
 ## Skills - Cosmetic Skills
 
