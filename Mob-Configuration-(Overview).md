@@ -142,7 +142,11 @@ The current child properties are:
 
 - `isInvisible`: This is a boolean that toggles a mob's permanent invisibility on and off. It defaults to `false` (no invisibility). This invisibility is present since the mob spawns and lasts until it dies.
 
-- `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies.
+- `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies. Use this one with caution, as we have found that having a significant number of glowing entities alive causes noticeable FPS lag.
+
+- `itemStack`: Only used for item entities; this is how you select the rotating item that it displays. This specific property doesn't accept anything except another child property.
+
+  - `material`: The Minecraft ID of the item you want to use.
 
 ### Convention
 
