@@ -623,6 +623,28 @@ This simple skill shrouds a given entity in fire, which has no effect on its own
 
 By default, it lasts until the end of the game. To force a limit on it, you must use it as a delegate of the `temporal` skill -- it's recommended to always do this when players are expected to be targeted.
 
+### Change Equipment
+
+```yml
+type: mob.skill.change_equipment
+selector:
+  (some selector)
+equipment:
+  - key: MAIN_HAND
+    value: 
+      material: minecraft:cobblestone
+```
+
+This skill changes an entity's equipment depending on the slot selected and whether the given item is supported by it.
+
+- `selector`: The entity or entities to target. Players are also accepted, but take care to adjust their armor attribute if it's not meant to be just cosmetic -- armor values are separate from armor in Minestom.
+
+- `equipment`: List of key/value pairs used in targeting and changing equipment slots.
+
+  - `key`: The equipment slot you want to change. [Can be anything from here, and should ideally be in that order if multiple slots are being changed.](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Mob-Configuration-(Overview)#equipment)
+
+  - `value`: The item to replace whatever is currently occupying that equipment slot.
+
 ## Skills - Active Skills
 
 "Active skills" are defined as having a direct effect on gameplay through means other than (just) changing a player's GUI.
