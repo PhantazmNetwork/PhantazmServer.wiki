@@ -146,7 +146,7 @@ The current child properties are:
 
 - `itemStack`: Only used for item entities; this is how you select the rotating item that it displays. This specific property doesn't accept anything except another child property.
 
-  - `material`: The Minecraft ID of the item you want to use.
+  - `material`: The Minecraft ID of the item you want to use. You must specify this because it's nothing by default.
 
 ### Convention
 
