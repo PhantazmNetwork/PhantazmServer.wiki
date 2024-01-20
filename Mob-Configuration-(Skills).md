@@ -706,6 +706,7 @@ bypassArmor: true
 damageInterval: 20
 damageTime: 100
 exceedMobLifetime: false
+sound: { name: 'minecraft:entity.lightning_bolt.thunder', source: PLAYER, volume: 100.0, pitch: 1.0 }
 ```
 
 In practice, this skill inflicts selected entities with a recurring `damage` skill. Despite that, some property names differ as the skill hasn't yet been ported to the new standard for configuration:
@@ -723,6 +724,8 @@ In practice, this skill inflicts selected entities with a recurring `damage` ski
 - `damageTime`: The period of time over which the target suffers from reocurring damage. Whole number in ticks.
 
 - `exceedMobLifetime`: Whether the skill should continue ticking if the mob dies. Defaults to true (false = skill ends when mob dies).
+
+- `sound`: The sound to play to just the target every time damage is dealt. Uses the same formatting as `sound` in `play_sound`. Defaults to null (no sound is played).
 
 ### Leap
 
