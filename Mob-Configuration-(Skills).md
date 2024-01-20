@@ -249,6 +249,7 @@ type: mob.skill.timer
 interval: 200
 requiresActivation: true
 resetOnActivation: true
+exceedMobLifetime: true
 repeat: 1
 delegate:
   (another skill to be activated)
@@ -264,6 +265,8 @@ Its modifiers are the following:
 
 - `resetOnActivation`: Boolean that toggles whether the countdown is reset every time the skill is activated, without activating the delegate. Defaults to false (no), otherwise `requiresActivation` must be set to true as well.
 
+- `exceedMobLifetime`: Boolean that toggles whether the skill should continue repeating after a mob's death. Defaults to false (all repetitions end by force on the caster's death), but setting it to `true` won't work specifically in case of infinitely repeating timers. To introduce abilities that loop for the rest of the game, use the `lingering` skill with an infinite lifetime.
+
 - `repeat`: A whole number that represents how many times a timer can loop after being activated. Defaults to -1 (unlimited).
 
 - `delegate`: The skill that is activated at the end of each countdown. Accepts a single skill as a block (not a list).
@@ -276,6 +279,7 @@ minInterval: 200
 maxInterval: 250
 requiresActivation: true
 resetOnActivation: true
+exceedMobLifetime: true
 repeat: 1
 delegate:
   (another skill to be activated)
@@ -291,7 +295,7 @@ Besides its structure, the key difference between a timer and a random timer is 
 
 If you find yourself in a situation where you want to set `minInterval` and `maxInterval` to the same number, use the normal timer instead.
 
-Avoid using it too much and with too high of an interval range, as having some predictability is a good thing overall.
+Avoid using it too much and with too high of an interval range, as having some predictability is a good thing overall. Recommended usage for this skill is in varying cosmetic delegates to make them appear more "natural" instead of completely synchronized.
 
 ### Random (Chance)
 
@@ -406,7 +410,7 @@ This skill spawns an invisible armor stand that executes skills passed into it. 
 
 - `targetSkills`: List of skills that the armor stand entity should use, with the exact same formatting rules as for a regular mob. Some features that usually apply to the caster, e.g. specific triggers, `mob.selector.self`, etc. will only be applied to the summoned entity and never the caster, i.e. `mob.selector.self` within these skills will always be the armor stand.
 
-- `lifetime`: How long the armor stand should last for. Expiry counts towards any DEATH triggers. Whole number in ticks.
+- `lifetime`: How long the armor stand should last for. Expiry counts towards any DEATH triggers. Whole number in ticks, but set it to -1 if you want it to last infinitely (use with care).
 
 ## Skills - Cosmetic Skills
 
