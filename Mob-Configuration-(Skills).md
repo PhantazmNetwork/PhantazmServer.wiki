@@ -701,6 +701,7 @@ damageAmount: 1
 bypassArmor: true
 damageInterval: 20
 damageTime: 100
+exceedMobLifetime: false
 ```
 
 In practice, this skill inflicts selected entities with a recurring `damage` skill. Despite that, some property names differ as the skill hasn't yet been ported to the new standard for configuration:
@@ -716,6 +717,8 @@ In practice, this skill inflicts selected entities with a recurring `damage` ski
 - `damageInterval`: The time between each recurrence of damage as a whole number in ticks.
 
 - `damageTime`: The period of time over which the target suffers from reocurring damage. Whole number in ticks.
+
+- `exceedMobLifetime`: Whether the skill should continue ticking if the mob dies. Defaults to true (false = skill ends when mob dies).
 
 ### Leap
 
