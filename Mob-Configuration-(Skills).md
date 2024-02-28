@@ -379,7 +379,7 @@ delegate:
   (another skill to be activated)
 ```
 
-The Conditional skills only activates its delegate if a certain `condition` is met (evaluated only when this skill is triggered). All the possible are:
+The Conditional skills only activates its delegate if a certain `condition` is met (evaluated only when this skill is triggered). All the possible conditions are:
 
 ```yml
 type: mob.skill.condition.distance
@@ -389,8 +389,8 @@ type: mob.skill.condition.distance
     type: mob.selector.pathfinding_target
   behavior: WITHIN
   distance: 10
-  multiPointHandling: EXACTLY_N_MATCH
   matchCount: 1
+  multiPointHandling: EXACTLY_N_MATCH
 ```
 
 This condition evaluates whether the target(s) are inside or outside a certain range from the origin points, depending on its settings.
@@ -401,11 +401,23 @@ This condition evaluates whether the target(s) are inside or outside a certain r
 
 - `behavior`: This property determines whether the check is done inside or outside the distance sphere. Has two possible values: `WITHIN` and `WITHOUT` -- `WITHIN` is default, so it should be omitted from any skills that check within the range.
 
-E.g. with the current setting (`WITHIN`) in the above example, the condition succeeds if the pathfinding target is found within <=10 blocks radius of the casting entity, but not >10. If it was inverted (`WITHOUT`), the condition _fails_ (delegate is not executed) if the target is found within <=10 blocks, and _succeeds_ if it's >10.
+  E.g. with the current setting (`WITHIN`) in the above example, the condition succeeds if the pathfinding target is found within <=10 blocks radius of the casting entity, but not >10. If it was inverted (`WITHOUT`), the condition _fails_ (delegate is not executed) if the target is found within <=10 blocks, and _succeeds_ if it's >10.
 
 - `distance`: This is the radius of the sphere against which the check is made, measured in blocks.
 
-- `multiPointHandling`
+The following properties are only applicable in case where there are multiple origin points and should be omitted if there is only one, e.g. self selector as in the example; however, in this circumstance, it serves to illustrate the convention. This is because every origin point is independent and makes its separate evaluation, so you can further restrict the skill to only execute the delegate if a specific number of origin points passes the distance evaluation.
+
+- `matchCount`: Measured in the total amount of _successful_ evaluations across all origin points, this property is used to perform an evaluation between the _real_ total of successful evaluations and the _expected_ total (value supplied to `matchCount`). The exact operation depends on the `multiPointHandling` field.
+
+- `multiPointHandling`: The equality/inequality operation performed between the aforementioned figures for total. Possible values include:
+
+  - `ALL_MATCH`: To execute the delegate, all origin points must pass the evaluation. This is the default value, and also doesn't make use of the value in `matchCount`: if you plan on using the default behavior, omit both of these properties.
+
+  - `EXACTLY_N_MATCH`: To execute the delegate, the real amount of successes must be _the same_ as the expected amount of successes.
+
+  - `LT_N_MATCH`: To execute the delegate, the real amount of successes must be _less than_ the expected amount of successes.
+
+  - `GT_N_MATCH`: To execute the delegate, the real amount of successes must be _greater than_ the expected amount of successes.
 
 ### Own Health Conditional
 
