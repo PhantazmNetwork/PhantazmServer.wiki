@@ -35,7 +35,7 @@ The following is a list of all the currently available triggers:
 - `TICK`: A skill is executed 20 times per second.
 
 
-**Note:** `null` is not a "legitimate" trigger, but the value an empty trigger resolves to in cases where you have skills without explicit triggers. You cannot define this in the config.
+**Note:** `null` is not a "legitimate" trigger, but the value an empty trigger resolves to in cases where you have skills without explicit triggers. You _can_ define this in the config, but you should never in practice.
 
 ### Convention
 
@@ -368,6 +368,44 @@ Don't use it for skills that already accept a list of delegates. `weighted_rando
 Don't use it in cases where there's only one delegate unless you plan to expand the ability later in development.
 
 To prevent config duplication and desynchronization, it's highly preferred to use one timer with this skill as its delegate, instead of several concurrent timers that are all functionally the same.
+
+### Conditional
+
+```yml
+type: mob.skill.conditional
+condition:
+  (some condition)
+delegate:
+  (another skill to be activated)
+```
+
+The Conditional skills only activates its delegate if a certain `condition` is met (evaluated only when this skill is triggered). All the possible are:
+
+```yml
+type: mob.skill.condition.distance
+  originSelector:
+    type: mob.selector.self
+  targetSelector:
+    type: mob.selector.pathfinding_target
+  behavior: WITHIN
+  distance: 10
+  multiPointHandling: EXACTLY_N_MATCH
+  matchCount: 1
+```
+
+This condition evaluates whether the target(s) are inside or outside a certain range from the origin points, depending on its settings.
+
+- `originSelector`: A selector that chooses the origin(s) of the distance radius. Each origin point evaluates a sphere (based on `distance`) around itself, independent of each other.
+
+- `targetSelector`: This selector chooses mobs to evaluate against the given distance radius, e.g. if the selected entity in above example is within a sphere with radius 10 of the casting mob, this will cause the `conditional` skill to execute its delegate. If it's _outside_ of it (i.e. it's 11 blocks away), the evaluation has failed and the delegate is not executed.
+
+- `behavior`: This property determines whether the check is done inside or outside the distance sphere. Has two possible values: `WITHIN` and `WITHOUT` -- `WITHIN` is default, so it should be omitted from any skills that check within the range.
+
+E.g. with the current setting (`WITHIN`) in the above example, the condition succeeds if the pathfinding target is found within <=10 blocks radius of the casting entity, but not >10. If it was inverted (`WITHOUT`), the condition _fails_ (delegate is not executed) if the target is found within <=10 blocks, and _succeeds_ if it's >10.
+
+- `distance`: This is the radius of the sphere against which the check is made, measured in blocks.
+
+- `multiPointHandling`
 
 ### Own Health Conditional
 
