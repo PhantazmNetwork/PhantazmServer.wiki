@@ -138,8 +138,8 @@ This is a 'meta' selector that does nothing on its own. It accepts a list of sel
 type: mob.selector.limiting
 originSelector:
   type: mob.selector.self
-delegate: {} # selector whose results will be manipulated based on distance from the point returned by the originSelector
-behavior: CLOSEST # can also be FARTHEST (self-explanatory) or RANDOM (will randomly pick at most `amount` targets from the delegate)
+delegate: {}
+behavior: CLOSEST
 amount: 10
 ```
 
