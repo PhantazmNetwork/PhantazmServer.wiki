@@ -132,6 +132,27 @@ delegates: []
 
 This is a 'meta' selector that does nothing on its own. It accepts a list of selectors that are combined as one for purposes of selecting targets based on multiple criteria.
 
+### Limiting
+
+```yml
+type: mob.selector.limiting
+originSelector:
+  type: mob.selector.self
+delegate: {} # selector whose results will be manipulated based on distance from the point returned by the originSelector
+behavior: CLOSEST # can also be FARTHEST (self-explanatory) or RANDOM (will randomly pick at most `amount` targets from the delegate)
+amount: 10
+```
+
+This is a 'meta' selector that does nothing on its own. It's used to customize the targets (within reason) selected by selectors that have a `limit` property, where applicable.
+
+- `originSelector`: The "center" from which the `behavior` property is evaluated. May be different to the center used by its delegate selector.
+
+- `delegate`: The selector to impose the limit modification on.
+
+- `behavior`: The manner in which the targets are picked. Possible values are `CLOSEST` (closest targets to _this_ skill's center), `FARTHEST`, and `RANDOM` (no pattern).
+
+- `amount`: The amount of targets to select. If it's under the delegate skill's limit, the latter will compensate for the rest using its own algorithm. If it's over the limit, some targets may end up being ignored.
+
 ## Skill Validators
 
 Validators carry out additional filtering in case of selectors, and are used by some skills to continually validate that their target is in an allowed state.
