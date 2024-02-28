@@ -419,27 +419,22 @@ The following properties are only applicable in case where there are multiple or
 
   - `GT_N_MATCH`: To execute the delegate, the real amount of successes must be _greater than_ the expected amount of successes.
 
-### Own Health Conditional
-
 ```yml
-type: mob.skill.own_health_conditional
-triggerCondition: LESS_THAN
-amountType: FLAT
-amount: 10
-triggersAutomatically: true
-delegate:
-  (another skill to be activated)
+type: mob.skill.condition.health
+selector:
+  type: mob.selector.self
+condition: LESS_THAN
+amountType: PERCENTAGE
+amount: 0.1
 ```
 
-This skill, when executed, evaluates the current health of its caster. It executes its delegate only if the evaluation succeeds (returns true).
+This condition replaced the deprecated `own_health_conditional` skill. It evaluates the current health of selected entities and executes the delegate if it passes.
 
-- `triggerCondition`: The boolean operator to use. Can be `LESS_THAN` (current health < `amount`), `EQUAL_TO` (current health = `amount`) or `GREATER_THAN` (current health > `amount`).
+- `condition`: Not to be confused with the parent `condition` property, this is the boolean operator to use. Can be `LESS_THAN` (current health < `amount`), `EQUAL_TO` (current health = `amount`) or `GREATER_THAN` (current health > `amount`).
 
 - `amountType`: This determines whether the `amount` property represents a flat amount of health (10 HP in this example) or a percentage of the entity's maximum health. Specify `FLAT` for the former, but you don't need to specify `PERCENTAGE` for the latter because that's the value it defaults to. **Note:** When using `PERCENTAGE`, the `amount` passed in must be a decimal value between 0 and 1 to represent a percentage.
 
 - `amount`: This accepts a positive number with additional constraints depending on the `amountType` you set. This is the health (or value to derive it with) to evaluate against.
-
-- `triggersAutomatically`: Boolean which defaults to false, meaning that this skill won't act as a trigger of its own. Set it to true if you want to create a conditional one-time trigger -- if you do, this skill should be in the root of the skill list, have no additional trigger, and not be a child of another to avoid odd behavior.
 
 ### Lingering
 
