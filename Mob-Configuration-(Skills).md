@@ -801,6 +801,21 @@ In practice, this skill inflicts selected entities with a recurring `damage` ski
 
 - `sound`: The sound to play to just the target every time damage is dealt. Uses the same formatting as `sound` in `play_sound`. Defaults to null (no sound is played).
 
+### Heal
+
+```yml
+type: mob.skill.heal
+selector: 
+  type: mob.selector.self
+amount: 1
+```
+
+This skill heals the targeted entities by a certain amount. **Note:** never use any of the `damage` skills with a negative value, as it still sends a damage packet.
+
+- `selector`: The entities to heal.
+
+- `amount`: The amount to heal selected entities with. Accepts a double value.
+
 ### Leap
 
 ```yml
