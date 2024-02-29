@@ -265,6 +265,8 @@ We also add some of our own. In general, they are prefixed by `phantazm.`:
 
 - `phantazm.headshot_multiplier`: This determines the damage taken by a mob on a headshot. Its value is a percentage as decimal. Defaults to 1.
 
+- `phantazm.attack_speed_multiplier`: This determines the attack speed of a mob where it governs the number of attacks within its given attack cooldown. Defaults to 1.
+
 One thing of note is that our server has a much higher cap for the armor and health attributes than what's listed on the wiki.
 
 ### Convention
