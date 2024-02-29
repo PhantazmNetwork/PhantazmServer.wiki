@@ -402,6 +402,8 @@ delegate:
 
 The Conditional skills only activates its delegate if a certain `condition` is met (evaluated only when this skill is triggered). All the possible conditions are:
 
+### Conditional - Distance
+
 ```yml
 type: mob.skill.condition.distance
   originSelector:
@@ -418,7 +420,7 @@ This condition evaluates whether the target(s) are inside or outside a certain r
 
 - `originSelector`: A selector that chooses the origin(s) of the distance radius. Each origin point evaluates a sphere (based on `distance`) around itself, independent of each other.
 
-- `targetSelector`: This selector chooses mobs to evaluate against the given distance radius, e.g. if the selected entity in above example is within a sphere with radius 10 of the casting mob, this will cause the `conditional` skill to execute its delegate. If it's _outside_ of it (i.e. it's 11 blocks away), the evaluation has failed and the delegate is not executed.
+- `targetSelector`: This selector chooses entities or points to evaluate against the given distance radius, e.g. if the selected entity in above example is within a sphere with radius 10 of the casting mob, this will cause the `conditional` skill to execute its delegate. If it's _outside_ of it (i.e. it's 11 blocks away), the evaluation has failed and the delegate is not executed.
 
 - `behavior`: This property determines whether the check is done inside or outside the distance sphere. Has two possible values: `WITHIN` and `WITHOUT` -- `WITHIN` is default, so it should be omitted from any skills that check within the range.
 
@@ -428,7 +430,7 @@ This condition evaluates whether the target(s) are inside or outside a certain r
 
 The following properties are only applicable in case where there are multiple origin points and should be omitted if there is only one, e.g. self selector as in the example; however, in this circumstance, it serves to illustrate the convention. This is because every origin point is independent and makes its separate evaluation, so you can further restrict the skill to only execute the delegate if a specific number of origin points passes the distance evaluation.
 
-- `matchCount`: Measured in the total amount of _successful_ evaluations across all origin points, this property is used to perform an evaluation between the _real_ total of successful evaluations and the _expected_ total (value supplied to `matchCount`). The exact operation depends on the `multiPointHandling` field.
+- `matchCount`: Measured in the total amount of _successful_ matches across all origin points, this property is used to perform an evaluation between the _real_ total of successful matches and the _expected_ total (value supplied to `matchCount`). The exact operation depends on the `multiPointHandling` field, e.g. if `matchCount` is set to 5, and the value passed to `multiPointHandling` is `EXACTLY_N_MATCH`, the condition must find *exactly* 5 successful matches in practice or else it won't execute the delegate.
 
 - `multiPointHandling`: The equality/inequality operation performed between the aforementioned figures for total. Possible values include:
 
@@ -440,6 +442,8 @@ The following properties are only applicable in case where there are multiple or
 
   - `GT_N_MATCH`: To execute the delegate, the real amount of successes must be _greater than_ the expected amount of successes.
 
+### Conditional - Health
+
 ```yml
 type: mob.skill.condition.health
 selector:
@@ -449,7 +453,7 @@ amountType: PERCENTAGE
 amount: 0.1
 ```
 
-This condition replaced the deprecated `own_health_conditional` skill. It evaluates the current health of selected entities and executes the delegate if it passes.
+This condition replaced the removed `own_health_conditional` skill. It evaluates the current health of selected entities and executes the delegate if it passes.
 
 - `condition`: Not to be confused with the parent `condition` property, this is the boolean operator to use. Can be `LESS_THAN` (current health < `amount`), `EQUAL_TO` (current health = `amount`) or `GREATER_THAN` (current health > `amount`).
 
