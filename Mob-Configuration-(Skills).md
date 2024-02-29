@@ -406,14 +406,14 @@ The Conditional skills only activates its delegate if a certain `condition` is m
 
 ```yml
 type: mob.skill.condition.distance
-  originSelector:
-    type: mob.selector.self
-  targetSelector:
-    type: mob.selector.pathfinding_target
-  behavior: WITHIN
-  distance: 10
-  matchCount: 1
-  multiPointHandling: EXACTLY_N_MATCH
+originSelector:
+  type: mob.selector.self
+targetSelector:
+  type: mob.selector.pathfinding_target
+behavior: WITHIN
+distance: 10
+matchCount: 1
+multiPointHandling: EXACTLY_N_MATCH
 ```
 
 This condition evaluates whether the target(s) are inside or outside a certain range from the origin points, depending on its settings.
