@@ -436,7 +436,7 @@ The following properties are only applicable in case where there are multiple or
 
   - `ANY_MATCH`: To execute the delegate, _at least_ one origin point must pass the evaluation. The value in `matchCount` is made obsolete.
 
-  This is the default value, so if you plan on using default behavior, include neither this field nor `matchCount`. 
+    This is the default value, so if you plan on using default behavior, include neither this field nor `matchCount`. 
 
   - `ALL_MATCH`: To execute the delegate, all origin points must pass the evaluation. The value in `matchCount` is made obsolete, so that property must be omitted.
 
