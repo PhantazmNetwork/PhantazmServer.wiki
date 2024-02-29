@@ -434,7 +434,11 @@ The following properties are only applicable in case where there are multiple or
 
 - `multiPointHandling`: The equality/inequality operation performed between the aforementioned figures for total. Possible values include:
 
-  - `ALL_MATCH`: To execute the delegate, all origin points must pass the evaluation. This is the default value, and also doesn't make use of the value in `matchCount`: if you plan on using the default behavior, omit both of these properties.
+  - `ANY_MATCH`: To execute the delegate, _at least_ one origin point must pass the evaluation. The value in `matchCount` is made obsolete.
+
+  This is the default value, so if you plan on using default behavior, include neither this field nor `matchCount`. 
+
+  - `ALL_MATCH`: To execute the delegate, all origin points must pass the evaluation. The value in `matchCount` is made obsolete, so that property must be omitted.
 
   - `EXACTLY_N_MATCH`: To execute the delegate, the real amount of successes must be _the same_ as the expected amount of successes.
 
