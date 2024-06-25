@@ -28,6 +28,16 @@ All damage types (excepting the default) have three kinds of resistances: `.addi
 
 `.addition` represents a _flat resistance_, where the incoming damage is always reduced by the same number. For example, with a `damage.fire.addition` set to -2, a mob would _always_ resist 2 of the damage, e.g. 10 is reduced to 8 and 20 is reduced to 18. This resistance defaults to 0.
 
-`.multiply_base` is a _scalable resistance_, and the number passed to it represents a percentage change from 1 (100% damage taken). For example, with a `damage.fire.multiply_base` set to -0.5, the incoming damage is reduced by 50% — remember, the formula for multiply_base is `original_value += original_value * supplied_value`. This means that the mob would take 5 damage out of 10 incurred, 10 damage out of 20, and so on.
+`.multiply_base` is a _scalable resistance_, and the number passed to it represents a percentage change from 1 (100% damage taken). For example, with a `damage.fire.multiply_base` set to -0.5, the incoming damage is reduced by 50% — remember, the formula for multiply_base is `original_value += original_value * supplied_value`. This means that the mob would take 5 damage out of 10 incurred, 10 damage out of 20, and so on. Defaults to 0.
 
-`multiply_total` is another kind of _scalable resistance_, where the number passed to it directly multiplies the current value — the formula is `original_value = original_value * supplied_value`. For example, with a `damage.fire.multiply_total` set to 0, 0% of the incoming damage is incurred.
+`multiply_total` is another kind of _scalable resistance_ that works in a similar way to `multiply_base`. For example, with a `damage.fire.multiply_total` set to -0.5, 50% of the incoming damage is resisted. What makes it differ from `multiply_base` is the order of operations. Defaults to 0.
+
+If you have multiple of these defined, the order of operations is:
+
+```
+damage * (1 + 1 * multiply_base) = modified_damage
+modified_damage + addition = modified_damage_2
+modified_damage_2 * (1 + 1 * multiply_total) = modified_damage_3
+```
+
+`modified_damage_3` is the amount of damage that an entity will actually receive.
