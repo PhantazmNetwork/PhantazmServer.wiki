@@ -36,6 +36,6 @@ If you have multiple of these defined, the order of operations is:
 
 1. incoming damage is multiplied by the resultants of all `multiply_base` calls
 2. all `addition` is added to the damage modified by step 1
-3. incoming damage modified by step 2 is further multiplied by the resultants of all `multiply_total` calls
+3. incoming damage modified by step 2 is further multiplied by all `multiply_total` calls
 
 The amount left after step 3 is the damage that an entity will actually receive.
