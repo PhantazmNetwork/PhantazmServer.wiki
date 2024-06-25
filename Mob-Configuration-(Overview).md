@@ -149,9 +149,13 @@ The current child properties are:
 
 - `size`: This is a whole numerical value that determines the size of a mob that has multiple forms, where available. Mostly used for slimes. It defaults to 0. If a mob has no differing sizes, this does nothing.
 
+- `isSmall`: This is a boolean specific to armor stands that toggles its size. Default is `false` (the armor stand uses the ~2 block tall model).
+
 - `isInvisible`: This is a boolean that toggles a mob's permanent invisibility on and off. It defaults to `false` (no invisibility). This invisibility is present since the mob spawns and lasts until it dies.
 
 - `isGlowing`: This is a boolean that toggles a mob's permanent glow effect on and off. It defaults to `false` (no glow). It's present since the mob spawns and lasts until it dies. Use this one with caution, as we have found that having a significant number of glowing entities alive causes noticeable FPS lag.
+
+- `hasGravity`: This is a boolean that toggles whether an entity has gravity, but is intended to only be used for static (non-moving) armor stands. Defaults to `true` (entity is subject to downward velocity).
 
 - `itemStack`: Only used for item entities; this is how you select the rotating item that it displays. This specific property doesn't accept anything except another child property.
 
@@ -194,6 +198,8 @@ The current child properties are:
 
 - `resistFire`: A boolean value that toggles immunity to fire-based attacks and perks such as Fire Bullets. It defaults to `false` (no immunity).
 
+  There is an alternate way of achieving this through resistances, although it doesn't guarantee full immunity in certain circumstances: [link]
+
 - `resistSlowDown`: A boolean value that toggles immunity to perks such as Frozen Bullets. It defaults to `false` (no immunity).
 
 - `announceKill`: A boolean value that toggles whether this mob's demise gets broadcast to other players. Defaults to `false`, but all bosses should have set it to `true`.
@@ -201,6 +207,8 @@ The current child properties are:
 - `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 6000 (5 minutes). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
 
   It's possible to disable it by setting the value to -1, but you should never do this unless you have a very good reason for it. Anything that would enable a game to stall infinitely should be avoided.
+
+- `partOfRound`: A boolean value that determines whether a mob of this type spawned by the `spawn_mob` skill, with the `add_to_round` callback, is added to the round counter or not. Defaults to `true` (they count towards the # of mobs left in the round and must be killed for the round to advance).
 
 - `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
 
