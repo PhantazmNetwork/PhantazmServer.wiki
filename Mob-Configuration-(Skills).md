@@ -217,12 +217,15 @@ validators: [ /validator1, /validator2 ]
 ```yml
 type: mob.validator.mob_type
 types: []
+tags: []
 blacklist: false
 ```
 
 This validator is used when you need to target (or avoid targeting) a specific type of mob. Do not include it if it's empty.
 
-- `types`: List of mob keys for consideration. Though they don't have to be, they should always be prefixed with `phantazm:` for consistency purposes.
+- `types`: List of mob keys for consideration. Though they don't have to be, they should always be prefixed with `phantazm:` for consistency purposes. Defaults to empty.
+
+- `tags`: List of mob tags for consideration. These don't target a single mob type, but rather a group of mob types (if applicable) based on whether they have a matching tag in their list. Defaults to empty.
 
 - `blacklist`: This toggles whether the `types` property is used as a blacklist instead of a whitelist. It defaults to false, meaning that the validator would look for entities that fit the `types` criteria (whitelist). If you change it to true, it will look for mobs that _don't_ fit any of the criteria (blacklist).
 
@@ -734,6 +737,7 @@ type: mob.skill.damage
 selector:
   (some selector)
 amount: 4
+damageType: damage.fire
 knockback: 0.2
 bypassArmor: true
 ```
@@ -743,6 +747,8 @@ The Damage skill is used to deal a flat amount of damage to all entities caught 
 - `selector`: The entities to deal damage to.
 
 - `amount`: The amount of damage to deal to selected targets, where 1 is equivalent to a half-heart. Accepts a double value; you are allowed to deal damage that equals <1 half-heart in Minecraft, but it just won't display until the total "excess" equals half a heart or over.
+
+- `damageType`: What damage source, if any, an application of this skill should count towards. Part of the [Damage API](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Damage-API). Optional.
 
 - `knockback`: The amount of knockback to deal with each cast. The direction is the opposite of that towards the caster's position.
 
@@ -757,6 +763,7 @@ type: mob.skill.radial_damage
 selector:
   (some selector)
 damage: 4
+damageType: damage.fire
 knockback: 0.2
 bypassArmor: true
 range: 3
@@ -776,6 +783,7 @@ selector:
   (some selector)
 validator: /alivePlayers
 damageAmount: 1
+damageType: damage.fire
 bypassArmor: true
 damageInterval: 20
 damageTime: 100
@@ -866,6 +874,7 @@ identifier: phantazm:some_zombie
 spawnAmount: 1
 maxSpawn: 2
 useLocalCount: false
+offset: { x: 0.0, y: 0.0, z: 0.0 }
 ```
 
 This skill spawns mobs of a given type that could either be part of the round or outside of it.
@@ -879,12 +888,12 @@ Currently available mob callback types are:
 ```yml
 type: zombies.mob.skill.spawn_mob.callback.add_to_round
 ```
-The above adds all of the spawned mobs to the mob counter for the round, meaning that all spawned mobs must be killed in order to advance the round;
+The above adds all of the spawned mobs to the round and its mob counter, meaning that all spawned mobs must be killed in order to advance the round (unless the mobs' `partOfRound` is set to false);
 
 ```yml
 type: mob.skill.spawn_mob.callback.none
 ```
-The above _doesn't_ add any of spawned mobs to the counter for the round, meaning that spawned mobs do not need to be killed to advance the round.
+The above _doesn't_ add any of spawned mobs to the counter for the round, meaning that spawned mobs do not need to be killed to advance the round. However, those same mobs can't be interacted with, so do not use this for mobs that are part of the round but not the counter.
 
 - `identifier`: The Phantazm key of the entity you want to spawn. Do not use generic Minecraft mobs as they lack pathfinding of any kind, unless in exceptional circumstances where you want them as (killable) decoration. In that case, they should be used together with the `none` callback.
 
@@ -895,6 +904,10 @@ The above _doesn't_ add any of spawned mobs to the counter for the round, meanin
   Though doing otherwise wouldn't error because of the above mechanic, `maxSpawn` should be equal to or higher than `spawnAmount` for sake of consistency.
 
 - `useLocalCount`: Whether the internal counter is shared across every entity with the caster's key, or is unique to the casting entity. Defaults to false (shared across the caster's entity key).
+
+- `offset`: How displaced should the spawned mobs be from their caster. Accepts a relative X, Y, Z coordinate as doubles. Defaults to 0, 0, 0.
+
+  Note: the commas and spaces should be kept as in the example due to some limitations of YAML.
 
 ### Shoot Projectile
 
