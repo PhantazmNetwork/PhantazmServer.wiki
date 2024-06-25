@@ -34,10 +34,8 @@ All damage types (excepting the default) have three kinds of resistances: `.addi
 
 If you have multiple of these defined, the order of operations is:
 
-```
-damage * (1 + 1 * multiply_base) = modified_damage
-modified_damage + addition = modified_damage_2
-modified_damage_2 * (1 + 1 * multiply_total) = modified_damage_3
-```
+1. incoming damage is multiplied by the resultants of all `multiply_base` calls
+2. all `addition` is added to the damage modified by step 1
+3. incoming damage modified by step 2 is further multiplied by the resultants of all `multiply_total` calls
 
-`modified_damage_3` is the amount of damage that an entity will actually receive.
+The amount left after step 3 is the damage that an entity will actually receive.
