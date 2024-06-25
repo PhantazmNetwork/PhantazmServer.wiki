@@ -198,9 +198,9 @@ The current child properties are:
 
 - `announceKill`: A boolean value that toggles whether this mob's demise gets broadcast to other players. Defaults to `false`, but all bosses should have set it to `true`.
 
-- `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
-
 - `ticksUntilDeath`: This is a whole number in ticks that counts down until the mob self-destructs, defaulting to 6000 (5 minutes). It's **mandatory** to include it in projectile files, as projectiles that fly out of bounds (through barriers) may not despawn otherwise, causing lag. We typically set it to 200 but it can be anything so long as it's reasonable.
+
+- `bypassEndlessScaling`: This is a boolean value that toggles whether a mob's attributes are affected by Endless scaling. It defaults to `false`, and it's usually projectiles, which are also a mob type, that have it set to otherwise.
 
   It's possible to disable it by setting the value to -1, but you should never do this unless you have a very good reason for it. Anything that would enable a game to stall infinitely should be avoided.
 
@@ -211,6 +211,16 @@ The next three are almost never included (changed), but you're free to do so if 
 - `speedupInterval`: This is the time in between each speed-up increment. It's a whole number that represent a time in ticks, and defaults to 1200 (60 seconds).
 
 - `speedupAmount`: This is the amount of speed-up in each increment. It's multiplicative, `movement_speed += movement_speed * speedupAmount`, so it accepts a percentage in its decimal form. Default is 0.1.
+
+Finally, the next few are specific to Endless and are used to overwrite the default mob scaling (the one defined in a map's endless.yml file) in cases where the default is incompatible with a mob's design. The formulae are defined in exactly the same way as the scaling in endless.yml.
+
+These (and the defaults) are ignored if `bypassEndlessScaling` is set to true.
+
+- `endlessHealthScaling`: Controls a mob's health scaling.
+
+- `endlessDamageScaling`: Controls a mob's damage scaling.
+
+- `endlessSpeedScaling`: Controls a mob's speed scaling.
 
 ### Convention
 
