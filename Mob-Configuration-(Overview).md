@@ -77,11 +77,11 @@ Currently, in both the mob spawning skill and the Endless config, you must inclu
 
 ## Mob Tags
 
-The `tags` property is used to sort mobs into categories. It accepts a list of arbitrary words.
+The `tags` property is used to sort mobs into categories. It accepts a list of arbitrary words, with the same character set as mob keys.
 
-On its own, this property doesn't do anything. The idea behind is to enable quick and easy targeting of a group of mobs in validators/predicates used in the rest of config, where adding/removing a mob to a group is as simple as editing a tag in its file instead of having to make changes across multiple other places. The tags should also be used to communicate the "purpose" of a mob (such as whether it's a boss or not) and to enforce brevity in validators that target a specific group.
+On its own, this property doesn't do anything. The idea behind it is to enable quick and easy validation for groups of mobs in validators/predicates used elsewhere, where adding/removing a mob to a group is as simple as editing a tag in its file instead of having to make changes across multiple other places. The tags should also be used to communicate the "purpose" of a mob (such as whether it's a boss or not) and to enforce brevity in validators that target a specific group.
 
-For example, if you have a skill that affects mobs with specific "characteristics", e.g. fire-immune mobs, the preferred way of doing it is to add a tag to all of those mobs and target _it_ in appropriate validators/predicates, instead of the individual mob keys.
+For example, if you have a skill that affects mobs with specific "characteristics", e.g. fire-immune mobs, the preferred way of doing it is to add a tag to all of those mobs and include the tag rather than the mob type in appropriate validators/predicates.
 
 ## Mob Type
 
