@@ -24,8 +24,10 @@ In cases where a type isn't defined, there is a "default" source (such as what's
 
 This is slightly more complicated than labeling the incurred damage.
 
-All damage types (excepting the default) have two kinds of resistances: `.addition` and `.multiply_base`; e.g. `damage.fire.addition` and `damage.fire.multiply_base`.
+All damage types (excepting the default) have three kinds of resistances: `.addition`, `.multiply_base` and `multiply_total`; e.g. `damage.fire.addition`, `damage.fire.multiply_base` and `damage.fire.multiply_total`.
 
 `.addition` represents a _flat resistance_, where the incoming damage is always reduced by the same number. For example, with a `damage.fire.addition` set to -2, a mob would _always_ resist 2 of the damage, e.g. 10 is reduced to 8 and 20 is reduced to 18. This resistance defaults to 0.
 
-`.multiply_base` is a _scalable resistance_, and the number passed to it represents a percentage change from 1 (100% damage taken). For example, with a `damage.fire.multiply_base` set to -0.5, the incoming damage is reduced by 50% — remember, the formula for multiply_base is `original_value += original_value * supplied value`. This means that the mob would take 5 damage out of 10 incurred, 10 damage out of 20, and so on.
+`.multiply_base` is a _scalable resistance_, and the number passed to it represents a percentage change from 1 (100% damage taken). For example, with a `damage.fire.multiply_base` set to -0.5, the incoming damage is reduced by 50% — remember, the formula for multiply_base is `original_value += original_value * supplied_value`. This means that the mob would take 5 damage out of 10 incurred, 10 damage out of 20, and so on.
+
+`multiply_total` is another kind of _scalable resistance_, where the number passed to it directly multiplies the current value — the formula is `original_value = original_value * supplied_value`. For example, with a `damage.fire.multiply_total` set to 0, 0% of the incoming damage is incurred.
