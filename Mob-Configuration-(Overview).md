@@ -307,7 +307,7 @@ The typical convention for the `attributes` block is to follow it as outlined in
 
 This is part of the new [Damage API](https://github.com/PhantazmNetwork/PhantazmServer/wiki/Damage-API). Because of how it works, type resistances cannot be set to a specific number, but must go through the calculations defined in the above page.
 
-In order to emulate a set resistance, you can use `damage.[type].multiply_total = -[% as a decimal deducted]` and none of the other calculation methods. For example, a 100% resistance to fire would be `damage.fire.multiply_total = -1`, 25% is `= -0.25`, and so on. However, consider that this number mightn't be accurate if external sources modify it/one of the other methods.
+In order to emulate a set resistance, you can use `damage.[type].multiply_total = -[% as a decimal deducted]` and none of the other calculation methods. For example, a 100% resistance to fire would be `damage.fire.multiply_total = -1`, 25% is `= -0.25`, and so on. However, consider that this number mightn't be accurate if other modifiers are applied to the same attribute.
 
 A more complex formula with all three resistance methods can be found on the above page.
 
