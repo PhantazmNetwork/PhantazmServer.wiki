@@ -19,6 +19,7 @@ With the exception of `key`, `type` and `pathfinding`, any of the above can be o
 The following is a basic example that uses this convention:
 ```yml
 key: some_zombie
+tags: [ some_tag ]
 type: minecraft:zombie
 pathfinding:
   type: proxima.path_settings.ground
@@ -66,13 +67,21 @@ When configuring for Phantazm, all conventions should be followed to ensure cong
 
 Without the mob `key` property, there is no mob file. It determines the mob's internal ID and, for obvious reasons, it has no default and it must be unique for every mob file — otherwise, you have a conflict which will prevent the server from starting.
 
-In the rest of the configuration schema, the `key` is used in any circumstance where this particular mob needs to be referred to. Currently, that only includes various forms of the shooting ability (guns and the mob skill), mob spawning, as well as round configurations for both Endless and regular modes.
+In the rest of the configuration schema, the `key` is used in any circumstance where this particular mob needs to be referred to. Currently, that only includes the mob validator, various forms of the shooting ability (guns and the mob skill), mob spawning, as well as round configurations for both Endless and regular modes.
 
 ### Convention
 
-The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_rip`, to the end of the key. Mobs specific to an Endless instance of a map have `_endless-[map acronym]`, e.g. `some_zombie_endless-fg`, unless the map is Endless-only — in which case, this is not necessary to indicate.
+The key naming convention we use is all lowercase, separating individual words with underscores. Mobs for the default difficulty of a map do not need to have a suffix, otherwise you should append `_[difficulty]`, e.g. `some_zombie_rip`, to the end of the key. Mobs specific to an Endless instance of a map have `_[map + difficulty acronym]e`, e.g. `some_zombie_fge`, unless the map is Endless-only — in which case, this is not necessary to indicate.
 
 Currently, in both the mob spawning skill and the Endless config, you must include it with the `phantazm:` prefix, e.g. `phantazm:some_zombie`. In the shooting abilities and the regular round config, you _can_ use it with the prefix but you do not have to.
+
+## Mob Tags
+
+The `tags` property is used to sort mobs into categories. It accepts a list of arbitrary words.
+
+On its own, this property doesn't do anything. The idea behind is to enable quick and easy targeting of a group of mobs in validators/predicates used in the rest of config, where adding/removing a mob to a group is as simple as editing a tag in its file instead of having to make changes across multiple other places. The tags should also be used to communicate the "purpose" of a mob (such as whether it's a boss or not) and to enforce brevity in validators that target a specific group.
+
+For example, if you have a skill that affects mobs with specific "characteristics", e.g. fire-immune mobs, the preferred way of doing it is to add a tag to all of those mobs and target _it_ in appropriate validators/predicates, instead of the individual mob keys.
 
 ## Mob Type
 
